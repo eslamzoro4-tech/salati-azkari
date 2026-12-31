@@ -208,9 +208,9 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 }
 .paper-dot.active{border-color:var(--gold);color:#0A1F17;background:var(--gold2);}
 
-/* MUSHAF PAPER FRAME */
+/* MUSHAF PAPER FRAME & BOOK PAGES V3.7 */
 .mushaf-frame{
-  border-radius:22px;padding:16px 14px 20px;margin-bottom:12px;position:relative;
+  border-radius:22px;padding:14px 12px 16px;margin-bottom:12px;position:relative;
   transition:background .2s,color .2s;box-shadow:var(--shadow);
 }
 .mushaf-frame.paper-cream{
@@ -224,6 +224,44 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 .mushaf-frame.paper-oled{
   background:#000000;color:#EDEAE0;border:2px solid rgba(229,193,88,0.22);
 }
+.mushaf-inner-sheet{
+  position:relative;border-radius:16px;padding:12px 12px 14px;
+  min-height:56vh;display:flex;flex-direction:column;justify-content:space-between;
+}
+.mushaf-frame.book-mode .mushaf-inner-sheet{
+  border:1.5px solid rgba(158,114,11,0.38);
+  box-shadow:inset 0 0 0 3px rgba(158,114,11,0.08);
+}
+.paper-emerald.book-mode .mushaf-inner-sheet,.paper-oled.book-mode .mushaf-inner-sheet{
+  border-color:rgba(229,193,88,0.38);
+  box-shadow:inset 0 0 0 3px rgba(229,193,88,0.07);
+}
+.mushaf-corner{position:absolute;font-size:11px;opacity:0.55;pointer-events:none;line-height:1;}
+.mushaf-corner.tl{top:4px;left:6px;} .mushaf-corner.tr{top:4px;right:6px;}
+.mushaf-corner.bl{bottom:4px;left:6px;} .mushaf-corner.br{bottom:4px;right:6px;}
+.mushaf-page-footer{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:14px;padding-top:10px;border-top:1px dashed rgba(158,114,11,0.28);
+}
+.mushaf-page-medallion{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 16px;border-radius:999px;font-size:12px;font-weight:800;
+  border:1.5px solid rgba(158,114,11,0.45);background:rgba(158,114,11,0.1);
+}
+.paper-emerald .mushaf-page-medallion,.paper-oled .mushaf-page-medallion{
+  border-color:rgba(229,193,88,0.5);background:rgba(229,193,88,0.12);color:var(--gold2);
+}
+.mushaf-pager-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;
+}
+.page-jump-wrap{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.page-jump-slider{flex:1;accent-color:var(--gold);}
+@keyframes pageFlipFade{from{opacity:0.35;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.page-anim{animation:pageFlipFade .22s ease-out;}
+.offline-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border-soft);}
+.offline-row:last-child{border-bottom:none;}
+.offline-pill-ok{background:var(--emerald-dim);color:var(--emerald);border:1px solid var(--emerald);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
+.offline-pill-wait{background:var(--gold-dim);color:var(--gold);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
 .surah-banner{
   border:2px solid currentColor;border-radius:16px;padding:10px 12px;text-align:center;
   margin-bottom:12px;position:relative;
@@ -494,6 +532,7 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
   <div class="row-between mushaf-top-strip" style="margin-bottom:8px;">
     <button class="btn btn-xs" id="toggleReaderToolsBtn" onclick="toggleReaderTools()">⚙️ أدوات القارئ</button>
     <div class="row" style="gap:5px;">
+      <button class="btn btn-primary btn-xs" id="mushafPagedBtn" onclick="toggleMushafPaged()">📖 صفحات</button>
       <button class="btn btn-xs" onclick="openQuranSearchModal()">🔍 بحث</button>
       <button class="btn btn-xs" id="tajweedColorBtn" onclick="toggleTajweedColors()">🎨 تجويد</button>
       <button class="btn btn-emerald btn-xs" onclick="toggleFocusReading()">⛶ تركيز</button>
@@ -554,30 +593,44 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     </div>
   </div>
 
-  <div class="mushaf-frame paper-cream" id="mushafFrame">
-    <div class="mushaf-wahy-bar">
-      <span id="wahySurahCorner">سورة الفاتحة</span>
-      <span id="wahyJuzCorner">الجزء ١ • المصحف الشريف</span>
+  <div class="mushaf-frame paper-cream book-mode" id="mushafFrame">
+    <div class="mushaf-inner-sheet" id="mushafSheet">
+      <span class="mushaf-corner tl">❖</span><span class="mushaf-corner tr">❖</span>
+      <span class="mushaf-corner bl">❖</span><span class="mushaf-corner br">❖</span>
+      <div>
+        <div class="mushaf-wahy-bar">
+          <span id="wahySurahCorner">سورة الفاتحة</span>
+          <span id="wahyJuzCorner">الجزء ١ • المصحف الشريف</span>
+        </div>
+        <div class="surah-banner" id="surahBannerBox">
+          <div class="surah-banner-title" id="surahTitle">سورة الفاتحة</div>
+          <div class="surah-banner-meta" id="surahMeta">مكية • 7 آيات</div>
+        </div>
+        <div class="surah-bismillah" id="surahBismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="quran-body" id="quranBody"></div>
+      </div>
+      <div class="mushaf-page-footer" id="mushafPageFooter">
+        <span style="font-size:11px;opacity:0.65;">اسحب يميناً أو يساراً لتقليب الصفحات</span>
+        <span class="mushaf-page-medallion" id="mushafPageBadge">﴿ صفحة ١ من ١ ﴾</span>
+      </div>
     </div>
-    <div class="surah-banner">
-      <div class="surah-banner-title" id="surahTitle">سورة الفاتحة</div>
-      <div class="surah-banner-meta" id="surahMeta">مكية • 7 آيات</div>
+    <div class="page-jump-wrap" id="mushafPageJumpWrap" style="display:none;">
+      <span style="font-size:11px;opacity:0.75;">انتقال سريع:</span>
+      <input type="range" class="page-jump-slider" id="mushafPageSlider" min="1" max="1" value="1" oninput="jumpToMushafPage(parseInt(this.value,10)-1)">
     </div>
-    <div class="surah-bismillah" id="surahBismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="quran-body" id="quranBody"></div>
-    <div class="row-between" style="margin-top:16px;">
-      <button class="btn btn-sm" onclick="changeSurah(1)">← السورة التالية</button>
-      <button class="btn btn-xs" onclick="showToast('💡 اضغط على أي كلمة لمعاني مخلوف والتفاسير الـ 5')">💡 اضغط أي كلمة</button>
-      <button class="btn btn-sm" onclick="changeSurah(-1)">السابقة →</button>
+    <div class="mushaf-pager-bar" id="mushafPagerBar">
+      <button class="btn btn-primary btn-sm" id="mushafNextBtn" onclick="flipMushafPage(1)">← الصفحة التالية</button>
+      <button class="btn btn-xs" onclick="openLibrarySection('offline')">⬇ أوفلاين</button>
+      <button class="btn btn-sm" id="mushafPrevBtn" onclick="flipMushafPage(-1)">الصفحة السابقة →</button>
     </div>
   </div>
 </div>
 
 <!-- FOCUS READING EXIT BAR -->
 <div class="focus-exit-bar">
-  <button class="btn btn-xs" onclick="changeSurah(-1)">السابقة</button>
+  <button class="btn btn-xs" onclick="flipMushafPage(-1)">السابقة →</button>
   <button class="btn btn-primary btn-xs" onclick="toggleFocusReading()">إنهاء القراءة المركّزة ✕</button>
-  <button class="btn btn-xs" onclick="changeSurah(1)">التالية</button>
+  <button class="btn btn-xs" onclick="flipMushafPage(1)">← التالية</button>
 </div>
 
 <!-- ==================== TAB 3: SAKINAH LEARNING & LIBRARY ==================== -->
@@ -606,6 +659,12 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
       <div class="row-between">
         <div><div class="card-title">📊 خطة الختمة الذكية وعلاماتي</div><div class="card-sub">تابع وردك اليومي وتدبّراتك المحفوظة</div></div>
         <span class="btn btn-emerald btn-xs">افتح ←</span>
+      </div>
+    </div>
+    <div class="card card-gold" style="cursor:pointer;" onclick="openLibrarySection('offline')">
+      <div class="row-between">
+        <div><div class="card-title">📥 مركز التحميل الأوفلاين الشامل</div><div class="card-sub">حمّل الأحاديث الستة + التفاسير الـ 5 + التلاوات للعمل بدون نت نهائياً</div></div>
+        <span class="btn btn-primary btn-xs">إدارة ←</span>
       </div>
     </div>
   </div>
@@ -717,11 +776,71 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     <div class="card">
       <div class="card-head">
         <div class="card-title">📚 كتب السنة الشريفة</div>
-        <span class="badge" id="hadithCountBadge">الأربعون النووية</span>
+        <div class="row" style="gap:5px;">
+          <button class="btn btn-emerald btn-xs" id="dlAllHadithQuickBtn" onclick="downloadAllHadithOffline()">⬇ حفظ الكل أوفلاين</button>
+          <span class="badge" id="hadithCountBadge">الأربعون النووية</span>
+        </div>
       </div>
       <div class="tafsir-pills" id="hadithBookPills" style="margin-bottom:8px;"></div>
+      <div id="hadithDlProg" style="display:none;font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:8px;"></div>
       <input class="input" id="hadithSearchInput" placeholder="ابحث في أحاديث الكتاب..." oninput="renderHadithList()" style="margin-bottom:10px;">
       <div id="hadithListBox"></div>
+    </div>
+  </div>
+
+  <!-- SUB 5: UNIFIED OFFLINE DOWNLOADS CENTER V3.7 -->
+  <div id="hub-offline" style="display:none;">
+    <div class="card card-gold">
+      <div class="card-head">
+        <div class="card-title">📥 مركز التحميل الأوفلاين الشامل</div>
+        <span class="offline-pill-ok">يعمل بدون إنترنت</span>
+      </div>
+      <div class="card-sub" style="margin-bottom:10px;">نزّل كل اللي محتاجه مرة واحدة، وبعدها التطبيق كله هيشتغل معاك 100% أوفلاين بدون نت نهائياً.</div>
+      <div class="offline-row">
+        <div><div style="font-size:13.5px;font-weight:800;">📖 نص القرآن الكريم كاملاً</div><div style="font-size:11px;color:var(--muted);">114 سورة • 6,236 آية • بحث بدون تشكيل • معجم مخلوف</div></div>
+        <span class="offline-pill-ok">✓ محفوظ 114/114</span>
+      </div>
+      <div class="offline-row">
+        <div><div style="font-size:13.5px;font-weight:800;">📿 الأذكار والسبحة والقبلة والمواقيت والتجويد</div><div style="font-size:11px;color:var(--muted);">أذكار الصباح والمساء وجميع الأذكار الـ 8 مدمجة</div></div>
+        <span class="offline-pill-ok">✓ محفوظ بالكامل</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📜 كتب الأحاديث النبوية (7 كتب)</div>
+        <span class="badge" id="offHadithCount">1 / 7 محفوظ</span>
+      </div>
+      <div class="card-sub" style="margin-bottom:8px;">البخاري، مسلم، أبي داود، الترمذي، النسائي، ابن ماجه، والأربعون النووية.</div>
+      <button class="btn btn-primary btn-sm" id="offDlAllHadithBtn" style="width:100%;margin-bottom:8px;" onclick="downloadAllHadithOffline()">⬇ تحميل كل كتب الأحاديث الـ 7 أوفلاين</button>
+      <div id="offHadithProgress" style="display:none;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px;"></div>
+      <div id="offHadithList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📚 التفاسير الـ 5 المعتمدة</div>
+        <span class="badge" id="offTafsirCount">0 آية محفوظة</span>
+      </div>
+      <div class="card-sub" style="margin-bottom:8px;">الميسّر ⭐، الطبري ⭐، ابن عاشور، القرطبي، والجلالين — تُحفظ تلقائياً في قاعدة بيانات دائمة.</div>
+      <div class="row" style="gap:6px;margin-bottom:8px;">
+        <button class="btn btn-emerald btn-sm grow" onclick="downloadSurahTafsirOffline(curSurah)">⬇ تفاسير السورة الحالية</button>
+        <button class="btn btn-primary btn-sm grow" onclick="downloadJuzAmmaTafsirOffline()">⬇ تفاسير جزء عمّ (37 سورة)</button>
+      </div>
+      <div id="offTafsirProgress" style="display:none;font-size:12px;color:var(--gold);font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎧 التلاوات الصوتية للمصحف</div>
+        <span class="badge" id="offAudioCount">0 / 114 سورة</span>
+      </div>
+      <div class="card-sub" style="margin-bottom:8px;" id="offAudioReciterLbl">القارئ المختار حالياً</div>
+      <div class="row" style="gap:6px;">
+        <button class="btn btn-sm grow" onclick="downloadSurahRange(curSurah,curSurah)">⬇ السورة الحالية</button>
+        <button class="btn btn-emerald btn-sm grow" onclick="downloadSurahRange(78,114)">⬇ جزء عمّ</button>
+        <button class="btn btn-primary btn-sm grow" onclick="downloadSurahRange(1,114)">⬇ المصحف كاملاً</button>
+      </div>
     </div>
   </div>
 </div>
@@ -883,7 +1002,8 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
       <button class="btn btn-sm grow" onclick="testNativeZikr()">تجربة فقاعة الذكر</button>
       <button class="btn btn-sm grow" onclick="testNativeUnlock()">تجربة آية القفل</button>
     </div>
-    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:10px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 3.6 — سكينة)</button>
+    <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;" onclick="closeSettings();openLibrarySection('offline');">📥 مركز التحميل الأوفلاين (الأحاديث والتفاسير والصوتيات)</button>
+    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 3.7 — صفحات وأوفلاين)</button>
   </div>
 </div>
 
@@ -931,7 +1051,7 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 const DATA = window.APP_DATA || { cities:{}, reciters:[], surahs:[], quranText:{}, azkarCategories:[], azkarByCategory:{}, periodicAzkar:[], sebhaPhrases:[] };
 const DEFAULT_SET = {
   city:'qalyubia', theme:'sakinah', reciter:'afs', lastSurah:1,
-  fontSize:23, mushafMode:true, mushafPaper:'cream', tajweedColors:false,
+  fontSize:23, mushafMode:true, mushafPaged:true, mushafPaper:'cream', tajweedColors:false,
   azkarEveryMin:true, autoAdhan:true, prePrayer15:true, prePrayer5:true,
   floatingAzkar:true, azkarIntervalMin:5,
   floatingAyah:true, unlockAyah:true, prayerNotif:true,
@@ -1108,7 +1228,7 @@ function backToLibraryHome() {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'block';
   if (bar) bar.style.display = 'none';
-  ['khatmah','hifz','hadith','studio'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
+  ['khatmah','hifz','hadith','studio','offline'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
 }
 function openLibrarySection(sub, hifzSub) {
   switchTab('hifz', true);
@@ -1128,12 +1248,13 @@ function switchTab(id, keepLibSub) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (id === 'hifz' && !keepLibSub) { backToLibraryHome(); renderKhatmah(); renderHifz(); renderBookmarksList(); drawShareCard(); initHadithCorner(); }
   if (id === 'quran') pollDownloadStatus();
+  if (id === 'azkar') { renderAzkarCats(); renderAzkarList(); }
 }
 function switchHubSub(sub) {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'none';
   if (bar) bar.style.display = 'block';
-  ['khatmah','hifz','hadith','studio'].forEach(k => {
+  ['khatmah','hifz','hadith','studio','offline'].forEach(k => {
     const el = document.getElementById('hub-' + k);
     if (el) el.style.display = (k === sub) ? 'block' : 'none';
   });
@@ -1141,6 +1262,7 @@ function switchHubSub(sub) {
   if (sub === 'studio') drawShareCard();
   if (sub === 'hifz') renderHifz();
   if (sub === 'hadith') initHadithCorner();
+  if (sub === 'offline') renderOfflineCenter();
 }
 function updateSkyMood(hr) {
   const el = document.getElementById('skyHero'); if (!el) return;
@@ -1418,9 +1540,15 @@ function updatePrayerDashboard() {
 function openSmartAzkar() {
   const isMorning = new Date().getHours() >= 4 && new Date().getHours() < 15;
   const cats = DATA.azkarCategories || [];
-  const target = cats.find(c => isMorning ? c.includes('الصباح') : c.includes('المساء')) || cats[0];
-  if (target) { curAzkarCat = target; renderAzkarCats(); renderAzkarList(); }
+  const target = cats.find(c => {
+    const id = getAzkarCatId(c), lbl = getAzkarCatLabel(c);
+    return isMorning ? (id === 'morning' || lbl.includes('الصباح')) : (id === 'evening' || lbl.includes('المساء'));
+  }) || cats[0];
+  if (target) { curAzkarCat = getAzkarCatId(target); }
   switchTab('azkar');
+  switchAzkarSub('azkar');
+  renderAzkarCats();
+  renderAzkarList();
 }
 
 // ==================== NATIVE ANDROID + HTML5 AUDIO ====================
@@ -1609,6 +1737,13 @@ function highlightAyah(idx) {
   }
   lastHighlightIdx = idx;
   if (idx >= 0) {
+    if (S.mushafPaged !== false && curSurahPages.length > 1) {
+      const targetPg = curSurahPages.findIndex(pg => idx >= pg.start && idx <= pg.end);
+      if (targetPg >= 0 && targetPg !== curSurahPage) {
+        curSurahPage = targetPg;
+        renderCurrentMushafPage(false);
+      }
+    }
     const el = document.getElementById('ay-' + idx);
     if (el) {
       el.classList.add('playing');
@@ -1648,12 +1783,44 @@ setInterval(() => {
   }
 }, 450);
 
-// ==================== MODERN MUSHAF V3.5 (WAHY / AYAT / TARTEEL STYLE) ====================
+// ==================== MODERN PAGINATED MUSHAF V3.7 ====================
+let curSurahPages = [];
+let curSurahPage = 0;
 function setMushafPaper(paper) {
   S.mushafPaper = paper; saveSettings();
   const frame = document.getElementById('mushafFrame');
-  frame.className = 'mushaf-frame paper-' + paper;
+  frame.className = 'mushaf-frame paper-' + paper + (S.mushafPaged !== false ? ' book-mode' : '');
   document.querySelectorAll('.paper-dot').forEach(b => b.classList.toggle('active', b.dataset.paper === paper));
+}
+function toggleMushafPaged() {
+  S.mushafPaged = (S.mushafPaged === false) ? true : false;
+  saveSettings();
+  const btn = document.getElementById('mushafPagedBtn');
+  if (btn) {
+    btn.textContent = S.mushafPaged ? '📖 صفحات' : '📜 متواصل';
+    btn.className = S.mushafPaged ? 'btn btn-primary btn-xs' : 'btn btn-xs';
+  }
+  loadSurah(curSurah);
+  showToast(S.mushafPaged ? '📖 تم تفعيل وضع صفحات المصحف' : '📜 تم التبديل للعرض المتواصل');
+}
+function buildSurahPages(ayahs) {
+  const pages = [];
+  if (!ayahs || !ayahs.length) return [{ start:0, end:-1 }];
+  const scale = 23 / Math.max(17, Math.min(34, S.fontSize || 23));
+  const maxChars = Math.max(260, Math.round(580 * scale));
+  let start = 0, chars = 0;
+  for (let i = 0; i < ayahs.length; i++) {
+    const len = (ayahs[i] || '').length + 8;
+    const firstPagePenalty = (pages.length === 0) ? 140 : 0;
+    if (i > start && (chars + len + firstPagePenalty) > maxChars) {
+      pages.push({ start, end: i - 1 });
+      start = i; chars = len;
+    } else {
+      chars += len;
+    }
+  }
+  pages.push({ start, end: ayahs.length - 1 });
+  return pages;
 }
 function toggleFocusReading() { document.body.classList.toggle('focus-reading'); }
 function toggleReaderTools() {
@@ -1697,7 +1864,91 @@ function renderTappableAyahWords(text, sNum, aIdx) {
     return `<span class="q-word" onclick="event.stopPropagation();openWordSheet(${sNum},${aIdx},'${safeW}','word',this)">${colorizeTajweedWord(w)}</span>`;
   }).join(' ');
 }
-function loadSurah(num, scrollAyahIdx) {
+function renderCurrentMushafPage(animate) {
+  const meta = DATA.surahs[curSurah - 1] || { name:'', type:'', ayahs:0 };
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  const body = document.getElementById('quranBody');
+  const paged = (S.mushafPaged !== false);
+  const banner = document.getElementById('surahBannerBox');
+  const bism = document.getElementById('surahBismillah');
+  const footer = document.getElementById('mushafPageFooter');
+  const jumpWrap = document.getElementById('mushafPageJumpWrap');
+  const slider = document.getElementById('mushafPageSlider');
+  const badge = document.getElementById('mushafPageBadge');
+  const nextBtn = document.getElementById('mushafNextBtn');
+  const prevBtn = document.getElementById('mushafPrevBtn');
+
+  let startIdx = 0, endIdx = ayahs.length - 1;
+  if (paged && curSurahPages.length) {
+    curSurahPage = Math.max(0, Math.min(curSurahPages.length - 1, curSurahPage));
+    startIdx = curSurahPages[curSurahPage].start;
+    endIdx = curSurahPages[curSurahPage].end;
+    if (banner) banner.style.display = (curSurahPage === 0) ? 'block' : 'none';
+    if (bism) bism.style.display = (curSurahPage === 0 && curSurah !== 9 && curSurah !== 1) ? 'block' : 'none';
+    if (footer) footer.style.display = 'flex';
+    if (badge) badge.textContent = `﴿ صفحة ${toArNum(curSurahPage + 1)} من ${toArNum(curSurahPages.length)} ﴾`;
+    if (jumpWrap && slider) {
+      jumpWrap.style.display = curSurahPages.length > 1 ? 'flex' : 'none';
+      slider.max = curSurahPages.length;
+      slider.value = curSurahPage + 1;
+    }
+    if (nextBtn) nextBtn.textContent = (curSurahPage >= curSurahPages.length - 1) ? '← السورة التالية' : '← الصفحة التالية';
+    if (prevBtn) prevBtn.textContent = (curSurahPage <= 0) ? 'السورة السابقة →' : 'الصفحة السابقة →';
+  } else {
+    if (banner) banner.style.display = 'block';
+    if (bism) bism.style.display = (curSurah === 9 || curSurah === 1) ? 'none' : 'block';
+    if (footer) footer.style.display = 'none';
+    if (jumpWrap) jumpWrap.style.display = 'none';
+    if (nextBtn) nextBtn.textContent = '← السورة التالية';
+    if (prevBtn) prevBtn.textContent = 'السورة السابقة →';
+  }
+
+  const slice = [];
+  for (let i = startIdx; i <= endIdx && i < ayahs.length; i++) slice.push({ t: ayahs[i], i });
+  body.style.fontSize = S.fontSize + 'px';
+  if (S.mushafMode) {
+    body.innerHTML = slice.map(x =>
+      `<span class="ayah-inline" id="ay-${x.i}">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${x.i},'','tafsir')">﴿${toArNum(x.i + 1)}﴾</span></span>`
+    ).join(' ');
+  } else {
+    body.innerHTML = slice.map(x =>
+      `<div class="ayah-block" id="ay-${x.i}">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${x.i},'','tafsir')">﴿${toArNum(x.i + 1)}﴾</span></div>`
+    ).join('');
+  }
+  if (animate) {
+    const sheet = document.getElementById('mushafSheet');
+    if (sheet) { sheet.classList.remove('page-anim'); void sheet.offsetWidth; sheet.classList.add('page-anim'); }
+  }
+}
+function flipMushafPage(delta) {
+  if (S.mushafPaged === false) { changeSurah(delta); return; }
+  const nextP = curSurahPage + delta;
+  if (nextP >= curSurahPages.length) { loadSurah(curSurah + 1, undefined, 0); window.scrollTo({ top:0, behavior:'smooth' }); return; }
+  if (nextP < 0) { loadSurah(curSurah - 1, undefined, -1); window.scrollTo({ top:0, behavior:'smooth' }); return; }
+  curSurahPage = nextP;
+  renderCurrentMushafPage(true);
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function jumpToMushafPage(pgIdx) {
+  curSurahPage = Math.max(0, Math.min(curSurahPages.length - 1, pgIdx));
+  renderCurrentMushafPage(true);
+}
+function initMushafSwipe() {
+  const frame = document.getElementById('mushafFrame');
+  if (!frame || frame._swipeBound) return;
+  frame._swipeBound = true;
+  let sx = 0, sy = 0;
+  frame.addEventListener('touchstart', e => { if (e.touches && e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive:true });
+  frame.addEventListener('touchend', e => {
+    if (S.mushafPaged === false || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+      if (dx > 0) flipMushafPage(1); else flipMushafPage(-1);
+    }
+  }, { passive:true });
+}
+function loadSurah(num, scrollAyahIdx, startPageOpt) {
   curSurah = Math.max(1, Math.min(114, parseInt(num, 10) || 1));
   S.lastSurah = curSurah; saveSettings();
   const meta = DATA.surahs[curSurah - 1] || { name:'', type:'', ayahs:0 };
@@ -1707,24 +1958,23 @@ function loadSurah(num, scrollAyahIdx) {
   const wc1 = document.getElementById('wahySurahCorner'), wc2 = document.getElementById('wahyJuzCorner');
   if (wc1) wc1.textContent = `سورة ${meta.name}`;
   if (wc2) wc2.textContent = `الجزء ${toArNum(getSurahJuzApprox(curSurah))} • المصحف الشريف`;
-  document.getElementById('surahBismillah').style.display = (curSurah === 9 || curSurah === 1) ? 'none' : 'block';
   document.getElementById('audioStatusTitle').textContent = `سورة ${meta.name} — ${getReciter().name}`;
   document.getElementById('audioTotLabel').textContent = `من ${ayahs.length}`;
   const lf = document.getElementById('loopFrom'), lt = document.getElementById('loopTo');
   if (lf && lt) { lf.max = ayahs.length; lt.max = ayahs.length; if (parseInt(lt.value, 10) > ayahs.length) lt.value = Math.min(5, ayahs.length); }
-  const body = document.getElementById('quranBody');
-  body.style.fontSize = S.fontSize + 'px';
   setMushafPaper(S.mushafPaper || 'cream');
-  if (S.mushafMode) {
-    body.innerHTML = ayahs.map((t, i) =>
-      `<span class="ayah-inline" id="ay-${i}">${renderTappableAyahWords(t, curSurah, i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${i},'','tafsir')">﴿${toArNum(i + 1)}﴾</span></span>`
-    ).join(' ');
+  curSurahPages = buildSurahPages(ayahs);
+  if (typeof scrollAyahIdx === 'number' && scrollAyahIdx >= 0) {
+    const pg = curSurahPages.findIndex(p => scrollAyahIdx >= p.start && scrollAyahIdx <= p.end);
+    curSurahPage = pg >= 0 ? pg : 0;
+  } else if (startPageOpt === -1) {
+    curSurahPage = Math.max(0, curSurahPages.length - 1);
   } else {
-    body.innerHTML = ayahs.map((t, i) =>
-      `<div class="ayah-block" id="ay-${i}">${renderTappableAyahWords(t, curSurah, i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${i},'','tafsir')">﴿${toArNum(i + 1)}﴾</span></div>`
-    ).join('');
+    curSurahPage = 0;
   }
+  renderCurrentMushafPage(false);
   renderSurahChips();
+  initMushafSwipe();
   if (typeof scrollAyahIdx === 'number' && scrollAyahIdx >= 0) {
     setTimeout(() => {
       const el = document.getElementById('ay-' + scrollAyahIdx);
@@ -1736,11 +1986,13 @@ function changeSurah(delta) { loadSurah(curSurah + delta); window.scrollTo({ top
 function toggleMushafMode() {
   S.mushafMode = !S.mushafMode; saveSettings();
   document.getElementById('mushafModeBtn').textContent = S.mushafMode ? 'مصحف' : 'آيات';
-  loadSurah(curSurah);
+  renderCurrentMushafPage(false);
 }
 function changeFontSize(d) {
   S.fontSize = Math.max(17, Math.min(38, S.fontSize + d)); saveSettings();
-  document.getElementById('quranBody').style.fontSize = S.fontSize + 'px';
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  curSurahPages = buildSurahPages(ayahs);
+  renderCurrentMushafPage(false);
 }
 
 // ==================== WORD MEANING (MAKHLOUF) + 5 TAFSIRS BOTTOM SHEET ====================
@@ -1848,9 +2100,16 @@ async function loadTafsirForCtx() {
   if (metaEl) metaEl.textContent = TAFSIR_LABELS[ed] || '';
   if (!S.tafsirCache[key]) S.tafsirCache[key] = {};
   if (S.tafsirCache[key][ed]) { box.textContent = S.tafsirCache[key][ed]; return; }
+  const dbRec = await offlineDBGet('tafsir:' + key);
+  if (dbRec && dbRec[ed]) {
+    S.tafsirCache[key] = Object.assign(S.tafsirCache[key], dbRec);
+    box.textContent = dbRec[ed];
+    return;
+  }
   box.textContent = '⏳ جاري تحميل التفسير المعتمد...';
   try {
     let txt = '';
+    const merged = Object.assign({}, dbRec || {}, S.tafsirCache[key] || {});
     if (ed === 'ar-tafsir-al-tabari' || ed === 'ibn-ashur') {
       const slug = ed === 'ibn-ashur' ? await resolveIbnAshurSlug() : 'ar-tafsir-al-tabari';
       const u = TAFSIR_CDN_BASE + '/' + slug + '/' + wsCtx.sNum + '/' + (wsCtx.aIdx + 1) + '.json';
@@ -1865,13 +2124,15 @@ async function loadTafsirForCtx() {
       const json = await r.json();
       if (json && Array.isArray(json.data)) {
         json.data.forEach(item => {
-          if (item.edition && item.edition.identifier && item.text) S.tafsirCache[key][item.edition.identifier] = item.text;
+          if (item.edition && item.edition.identifier && item.text) merged[item.edition.identifier] = item.text;
         });
-        txt = S.tafsirCache[key][ed] || '';
+        txt = merged[ed] || '';
       }
     }
     if (txt) {
-      S.tafsirCache[key][ed] = txt;
+      merged[ed] = txt;
+      S.tafsirCache[key] = merged;
+      await offlineDBSet('tafsir:' + key, merged);
       const keys = Object.keys(S.tafsirCache);
       if (keys.length > 150) delete S.tafsirCache[keys[0]];
       saveSettings();
@@ -1880,7 +2141,7 @@ async function loadTafsirForCtx() {
       box.textContent = 'لا يتوفر نص لهذا التفسير للآية المحددة حالياً — جرّب التفسير الميسّر أو الطبري.';
     }
   } catch (e) {
-    box.textContent = 'التفسير الكامل يحتاج اتصالاً بالإنترنت أول مرة (يُحفظ تلقائياً للعمل بدون نت بعدها).';
+    box.textContent = 'التفسير الكامل يحتاج اتصالاً بالإنترنت أول مرة — يمكنك تحميل تفاسير السور من «مركز التحميل الأوفلاين» في المكتبة.';
   }
 }
 function playSelectedAyah() {
@@ -2298,6 +2559,12 @@ async function loadHadithBook(bookId) {
   if (hadithMemCache[bookId] && (bookId !== 'ara-nawawi' || hadithMemCache[bookId].length > 12)) {
     renderHadithList(); return;
   }
+  const savedBook = await offlineDBGet('hadith:' + bookId);
+  if (Array.isArray(savedBook) && savedBook.length) {
+    hadithMemCache[bookId] = savedBook;
+    renderHadithList();
+    return;
+  }
   if (bookId === 'ara-nawawi') renderHadithList();
   else listBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">⏳ جاري تحميل أحاديث ' + meta.name + '...</div>';
   try {
@@ -2306,15 +2573,16 @@ async function loadHadithBook(bookId) {
     if (r.ok) {
       const j = await r.json();
       if (j && Array.isArray(j.hadiths) && j.hadiths.length) {
-        hadithMemCache[bookId] = j.hadiths.filter(h => h.text && h.text.trim().length > 10).slice(0, 300).map(h => ({
+        hadithMemCache[bookId] = j.hadiths.filter(h => h.text && h.text.trim().length > 10).slice(0, 450).map(h => ({
           num: h.hadithnumber || '', text: h.text.trim(), ref: `${meta.name} • حديث ${h.hadithnumber || ''}`
         }));
+        await offlineDBSet('hadith:' + bookId, hadithMemCache[bookId]);
         if (curHadithBook === bookId) renderHadithList();
       }
     }
   } catch (e) {
     if (bookId !== 'ara-nawawi' && curHadithBook === bookId) {
-      listBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">تحميل هذا الكتاب يحتاج اتصالاً بالإنترنت — يمكنك قراءة الأربعين النووية بدون نت.</div>';
+      listBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;">الكتاب غير محمّل بعد — اضغط «⬇ حفظ الكل أوفلاين» وأنت متصل بالنت ليصبح متاحاً دائماً بدون نت.</div>';
     }
   }
 }
@@ -2356,20 +2624,235 @@ function shareDailyHadithCard() {
   shareHadithAsCard(d.text, d.ref);
 }
 
-// ==================== AZKAR ====================
-let curAzkarCat = (DATA.azkarCategories && DATA.azkarCategories[0]) || 'أذكار الصباح';
+// ==================== INDEXEDDB OFFLINE VAULT & DOWNLOADS CENTER V3.7 ====================
+let _offDbPromise = null;
+function openOfflineDB() {
+  if (_offDbPromise) return _offDbPromise;
+  _offDbPromise = new Promise(resolve => {
+    try {
+      const req = indexedDB.open('salati_offline_db', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  return _offDbPromise;
+}
+async function offlineDBGet(key) {
+  const db = await openOfflineDB();
+  if (!db) return null;
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('kv', 'readonly');
+      const r = tx.objectStore('kv').get(key);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+}
+async function offlineDBSet(key, val) {
+  const db = await openOfflineDB();
+  if (!db) return false;
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(val, key);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+async function offlineDBKeys() {
+  const db = await openOfflineDB();
+  if (!db) return [];
+  return new Promise(res => {
+    try {
+      const tx = db.transaction('kv', 'readonly');
+      const r = tx.objectStore('kv').getAllKeys();
+      r.onsuccess = () => res(r.result || []);
+      r.onerror = () => res([]);
+    } catch (e) { res([]); }
+  });
+}
+async function downloadSingleHadithOffline(bookId) {
+  const meta = HADITH_BOOKS.find(b => b.id === bookId);
+  if (!meta) return false;
+  try {
+    const url = HADITH_CDN_BASE + bookId + '.min.json';
+    const r = await fetch(url);
+    if (!r.ok) return false;
+    const j = await r.json();
+    if (j && Array.isArray(j.hadiths) && j.hadiths.length) {
+      const items = j.hadiths.filter(h => h.text && h.text.trim().length > 10).slice(0, 450).map(h => ({
+        num: h.hadithnumber || '', text: h.text.trim(), ref: `${meta.name} • حديث ${h.hadithnumber || ''}`
+      }));
+      hadithMemCache[bookId] = items;
+      await offlineDBSet('hadith:' + bookId, items);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+async function downloadAllHadithOffline() {
+  const p1 = document.getElementById('offHadithProgress');
+  const p2 = document.getElementById('hadithDlProg');
+  const setMsg = m => {
+    if (p1) { p1.style.display = 'block'; p1.textContent = m; }
+    if (p2) { p2.style.display = 'block'; p2.textContent = m; }
+  };
+  let ok = 0;
+  for (let i = 0; i < HADITH_BOOKS.length; i++) {
+    const b = HADITH_BOOKS[i];
+    setMsg(`⏳ جاري تحميل ${b.name} (${i + 1} / ${HADITH_BOOKS.length})...`);
+    const saved = await offlineDBGet('hadith:' + b.id);
+    if (Array.isArray(saved) && saved.length > 12) { ok++; continue; }
+    if (await downloadSingleHadithOffline(b.id)) ok++;
+  }
+  setMsg(`✓ تم حفظ ${ok} من ${HADITH_BOOKS.length} كتب حديث للعمل أوفلاين بالكامل!`);
+  showToast(`✓ تم حفظ ${ok} كتب حديث أوفلاين`);
+  renderOfflineCenter();
+  if (curHadithBook) renderHadithList();
+}
+async function downloadSurahTafsirOffline(sNum, silent) {
+  const pEl = document.getElementById('offTafsirProgress');
+  const meta = DATA.surahs[sNum - 1] || { name:String(sNum) };
+  if (!silent && pEl) { pEl.style.display = 'block'; pEl.textContent = `⏳ جاري تحميل التفاسير الـ 5 لسورة ${meta.name}...`; }
+  const perAyah = {};
+  try {
+    const u1 = ALQURAN_V1_BASE + '/surah/' + sNum + '/editions/ar.muyassar,ar.jalalayn,ar.qurtubi';
+    const r1 = await fetch(u1);
+    if (r1.ok) {
+      const j1 = await r1.json();
+      if (j1 && Array.isArray(j1.data)) {
+        j1.data.forEach(edObj => {
+          const edId = edObj.edition && edObj.edition.identifier;
+          if (edId && Array.isArray(edObj.ayahs)) {
+            edObj.ayahs.forEach(a => {
+              const n = a.numberInSurah;
+              if (!perAyah[n]) perAyah[n] = {};
+              if (a.text) perAyah[n][edId] = a.text;
+            });
+          }
+        });
+      }
+    }
+  } catch (e) {}
+  try {
+    const u2 = TAFSIR_CDN_BASE + '/ar-tafsir-al-tabari/' + sNum + '.json';
+    const r2 = await fetch(u2);
+    if (r2.ok) {
+      const j2 = await r2.json();
+      if (j2 && Array.isArray(j2.ayahs)) {
+        j2.ayahs.forEach(a => {
+          const n = a.ayah;
+          if (!perAyah[n]) perAyah[n] = {};
+          if (a.text) perAyah[n]['ar-tafsir-al-tabari'] = a.text.replace(/<[^>]+>/g, ' ').trim();
+        });
+      }
+    }
+  } catch (e) {}
+  try {
+    const ashurSlug = await resolveIbnAshurSlug();
+    const u3 = TAFSIR_CDN_BASE + '/' + ashurSlug + '/' + sNum + '.json';
+    const r3 = await fetch(u3);
+    if (r3.ok) {
+      const j3 = await r3.json();
+      if (j3 && Array.isArray(j3.ayahs)) {
+        j3.ayahs.forEach(a => {
+          const n = a.ayah;
+          if (!perAyah[n]) perAyah[n] = {};
+          if (a.text) perAyah[n]['ibn-ashur'] = a.text.replace(/<[^>]+>/g, ' ').trim();
+        });
+      }
+    }
+  } catch (e) {}
+  let count = 0;
+  for (const [aNum, obj] of Object.entries(perAyah)) {
+    const key = sNum + ':' + aNum;
+    const prev = (await offlineDBGet('tafsir:' + key)) || {};
+    await offlineDBSet('tafsir:' + key, Object.assign(prev, obj));
+    count++;
+  }
+  if (!silent) {
+    if (pEl) { pEl.style.display = 'block'; pEl.textContent = count ? `✓ تم حفظ تفاسير سورة ${meta.name} (${count} آية) للعمل أوفلاين!` : 'تعذر التحميل — تأكد من الاتصال بالإنترنت'; }
+    showToast(count ? `✓ تم حفظ تفاسير سورة ${meta.name} أوفلاين` : 'تأكد من الاتصال بالإنترنت');
+    renderOfflineCenter();
+  }
+  return count;
+}
+async function downloadJuzAmmaTafsirOffline() {
+  const pEl = document.getElementById('offTafsirProgress');
+  let totalAyahs = 0;
+  for (let s = 78; s <= 114; s++) {
+    const meta = DATA.surahs[s - 1] || { name:String(s) };
+    if (pEl) { pEl.style.display = 'block'; pEl.textContent = `⏳ تحميل تفاسير جزء عمّ: سورة ${meta.name} (${s - 77}/37)...`; }
+    totalAyahs += await downloadSurahTafsirOffline(s, true);
+  }
+  if (pEl) pEl.textContent = `✓ تم حفظ تفاسير جزء عمّ بالكامل (${totalAyahs} آية) أوفلاين!`;
+  showToast('✓ تم حفظ تفاسير جزء عمّ أوفلاين');
+  renderOfflineCenter();
+}
+async function renderOfflineCenter() {
+  const keys = await offlineDBKeys();
+  const hadithKeys = new Set(keys.filter(k => String(k).startsWith('hadith:')).map(k => String(k).slice(7)));
+  hadithKeys.add('ara-nawawi');
+  const tafsirCount = keys.filter(k => String(k).startsWith('tafsir:')).length;
+  const hc = document.getElementById('offHadithCount');
+  if (hc) hc.textContent = `${hadithKeys.size} / ${HADITH_BOOKS.length} محفوظ`;
+  const tc = document.getElementById('offTafsirCount');
+  if (tc) tc.textContent = `${tafsirCount} آية محفوظة`;
+  const hl = document.getElementById('offHadithList');
+  if (hl) {
+    hl.innerHTML = HADITH_BOOKS.map(b => {
+      const saved = hadithKeys.has(b.id);
+      return `<div class="offline-row">
+        <span style="font-size:13px;font-weight:700;">${b.name}</span>
+        ${saved ? '<span class="offline-pill-ok">✓ أوفلاين</span>' : `<button class="btn btn-xs" onclick="downloadSingleHadithOffline('${b.id}').then(ok=>{showToast(ok?'✓ تم الحفظ أوفلاين':'تأكد من النت');renderOfflineCenter();})">⬇ تحميل</button>`}
+      </div>`;
+    }).join('');
+  }
+  const recLbl = document.getElementById('offAudioReciterLbl');
+  if (recLbl) recLbl.textContent = `القارئ الحالي: ${getReciter().name}`;
+  if (hasNative() && window.AndroidAudio.getDownloadStatus) {
+    try {
+      const st = JSON.parse(window.AndroidAudio.getDownloadStatus(S.reciter));
+      const ac = document.getElementById('offAudioCount');
+      if (ac) ac.textContent = `${st.cached || 0} / 114 سورة`;
+    } catch (e) {}
+  }
+}
+
+// ==================== AZKAR (FIXED OBJECT/ID HANDLING V3.7) ====================
+const AZKAR_ICONS = { morning:'☀️', evening:'🌙', post_prayer:'🕌', sleep:'😴', wakeup:'🌅', mosque:'🕋', home:'🏠', duas:'🤲' };
+function getAzkarCatId(c) { return (c && typeof c === 'object') ? (c.id || c.key || '') : String(c || ''); }
+function getAzkarCatLabel(c) { return (c && typeof c === 'object') ? (c.name || c.title || c.id || '') : String(c || ''); }
+function getAzkarCatIcon(c) { const id = getAzkarCatId(c); return AZKAR_ICONS[id] || '📿'; }
+let curAzkarCat = getAzkarCatId((DATA.azkarCategories && DATA.azkarCategories[0]) || { id:'morning' });
 let azkarProgress = {};
+function selectAzkarCat(catId) { curAzkarCat = catId; renderAzkarCats(); renderAzkarList(); }
 function renderAzkarCats() {
   const cats = DATA.azkarCategories || [];
-  document.getElementById('azkarCats').innerHTML = cats.map(c =>
-    `<button class="surah-chip ${c === curAzkarCat ? 'active' : ''}" onclick="curAzkarCat='${c.replace(/'/g,"\\'")}';renderAzkarCats();renderAzkarList();">${c}</button>`
-  ).join('');
+  if (!curAzkarCat && cats.length) curAzkarCat = getAzkarCatId(cats[0]);
+  document.getElementById('azkarCats').innerHTML = cats.map(c => {
+    const id = getAzkarCatId(c);
+    const lbl = getAzkarCatLabel(c);
+    const ic = getAzkarCatIcon(c);
+    const safeId = id.replace(/'/g, "\\'");
+    return `<button class="surah-chip ${id === curAzkarCat ? 'active' : ''}" onclick="selectAzkarCat('${safeId}')">${ic} ${lbl}</button>`;
+  }).join('');
 }
 function renderAzkarList() {
-  document.getElementById('azkarCatTitle').textContent = curAzkarCat;
-  const list = (DATA.azkarByCategory && DATA.azkarByCategory[curAzkarCat]) || [];
+  const cats = DATA.azkarCategories || [];
+  const activeObj = cats.find(c => getAzkarCatId(c) === curAzkarCat) || cats[0];
+  const activeId = activeObj ? getAzkarCatId(activeObj) : curAzkarCat;
+  const activeLbl = activeObj ? (getAzkarCatIcon(activeObj) + ' ' + getAzkarCatLabel(activeObj)) : curAzkarCat;
+  document.getElementById('azkarCatTitle').textContent = activeLbl;
+  const list = (DATA.azkarByCategory && (DATA.azkarByCategory[activeId] || DATA.azkarByCategory[getAzkarCatLabel(activeObj)])) || [];
   document.getElementById('azkarList').innerHTML = list.map((z, i) => {
-    const key = `${curAzkarCat}_${i}`;
+    const key = `${activeId}_${i}`;
     const target = parseInt(z.count, 10) || 1;
     const done = azkarProgress[key] || 0;
     const pct = Math.min(100, Math.round((done / target) * 100));
@@ -2562,6 +3045,8 @@ function initApp() {
   document.getElementById('unlockAyahCheck').checked = S.unlockAyah !== false;
   document.getElementById('prayerNotifCheck').checked = S.prayerNotif !== false;
   document.getElementById('mushafModeBtn').textContent = S.mushafMode ? 'مصحف' : 'آيات';
+  const pgBtn = document.getElementById('mushafPagedBtn');
+  if (pgBtn) { pgBtn.textContent = S.mushafPaged !== false ? '📖 صفحات' : '📜 متواصل'; pgBtn.className = S.mushafPaged !== false ? 'btn btn-primary btn-xs' : 'btn btn-xs'; }
   const tjBtn = document.getElementById('tajweedColorBtn');
   if (tjBtn) { tjBtn.textContent = S.tajweedColors ? '🎨 تجويد: مفعّل' : '🎨 تجويد: إيقاف'; if (S.tajweedColors) tjBtn.className = 'btn btn-primary btn-xs'; }
 
