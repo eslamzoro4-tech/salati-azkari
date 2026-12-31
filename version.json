@@ -1,8 +1,8 @@
 {
-  "web_version": 4,
-  "apk_version_code": 5,
-  "apk_version_name": "2.1",
+  "web_version": 5,
+  "apk_version_code": 6,
+  "apk_version_name": "2.2",
   "update_data": false,
-  "notes": "الإصدار 2.1: إصلاح ترميز العنوان وإخفاء الشريط العلوي، مزامنة دقيقة 100% للآيات مع صوت القارئ آية بآية، وتصميم شفاف وأنيق لبطاقات الآيات والأذكار العائمة.",
+  "notes": "الإصدار 2.2: إصلاح جذري لتشغيل القرآن الكريم آية بآية بسيرفر Cloudflare فائق السرعة مع تشغيل فوري بدون تعليق ومزامنة دقيقة 100%.",
   "apk_url": "https://raw.githubusercontent.com/eslamzoro4-tech/salati-azkari/main/Salati_wa_Azkari.apk"
 }
