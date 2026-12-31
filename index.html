@@ -87,32 +87,32 @@ html, body {
 }
 .icon-btn:active { transform: scale(0.95); }
 
-/* Floating Azkar Toast */
+/* Floating Azkar Toast (Translucent Glass) */
 #azkarToast {
   position: fixed; top: calc(64px + env(safe-area-inset-top, 0px));
   left: 12px; right: 12px; z-index: 90;
-  background: var(--card); border: 1.5px solid var(--accent);
-  border-radius: 16px; padding: 12px 14px;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  background: rgba(6, 24, 19, 0.62); border: 1px solid rgba(229, 193, 88, 0.55);
+  border-radius: 16px; padding: 11px 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
   display: none; align-items: center; justify-content: space-between; gap: 10px;
 }
 #azkarToast.show { display: flex; animation: slideDown 0.25s ease; }
 @keyframes slideDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
 .toast-body { flex: 1; }
-.toast-label { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
-.toast-text { font-size: 14px; line-height: 1.55; font-weight: 600; }
-.toast-close { background: none; border: none; color: var(--text-muted); font-size: 18px; padding: 4px 6px; cursor: pointer; }
+.toast-label { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 2px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.toast-text { font-size: 14px; line-height: 1.55; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+.toast-close { background: none; border: none; color: #d0e6df; font-size: 18px; padding: 4px 6px; cursor: pointer; }
 
-/* Floating Active Quran Ayah Bar */
+/* Floating Active Quran Ayah Bar (Translucent Glass) */
 #floatingAyahBar {
   position: sticky; top: calc(57px + env(safe-area-inset-top, 0px)); z-index: 45;
-  background: var(--card); border-bottom: 1.5px solid var(--accent);
+  background: rgba(6, 24, 19, 0.62); border-bottom: 1px solid rgba(229, 193, 88, 0.55);
   padding: 8px 14px; display: none; flex-direction: column; gap: 4px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
 }
 #floatingAyahBar.show { display: flex; }
-.fab-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--accent); font-weight: 700; }
-.fab-ayah { font-size: 15px; line-height: 1.75; color: var(--text); text-align: center; font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif; }
+.fab-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--accent); font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.fab-ayah { font-size: 15.5px; line-height: 1.75; color: #fff; text-align: center; font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
 
 /* Main Content */
 main {
@@ -978,22 +978,32 @@ function changeFontSize(d) {
 function getReciter() { return DATA.reciters.find(r => r.id === S.reciter) || DATA.reciters[0]; }
 function onReciterChange() { S.reciter = document.getElementById('reciterSelect').value; saveSettings(); loadSurah(curSurah); pollDownloadStatus(); }
 
+const EVERY_AYAH_BASE = {
+  afs: 'https://everyayah.com/data/Alafasy_128kbps/',
+  husr: 'https://everyayah.com/data/Husary_128kbps/',
+  minsh: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/',
+  basit: 'https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/',
+  maher: 'https://everyayah.com/data/MaherAlMuaiqly128kbps/',
+  yasser: 'https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/'
+};
+let nativeAyahMode = false;
 function buildSurahAudioUrl(recId, surahNum) {
   const rec = DATA.reciters.find(r => r.id === recId) || DATA.reciters[0];
   const base = rec.base_url || rec.base || 'https://server8.mp3quran.net/afs/';
   return base + String(surahNum).padStart(3, '0') + '.mp3';
 }
-function playCurrentSurah(surahOverride) {
+function playCurrentSurah(surahOverride, startAyahIdx) {
   if (surahOverride) curSurah = surahOverride;
   const url = buildSurahAudioUrl(S.reciter, curSurah);
   const cacheKey = `${S.reciter}_${String(curSurah).padStart(3, '0')}.mp3`;
   const meta = DATA.surahs[curSurah - 1] || { name: '' };
   const ayahs = DATA.quranText[String(curSurah)] || [];
+  const loadKey = `${S.reciter}_${curSurah}`;
   if (hasNative()) {
     if (nativeMode === 'adhan') {
       document.getElementById('adhanBtn').textContent = '🕌 تشغيل / تجربة الأذان';
     }
-    if (nativeMode === 'quran' && nativeLoadedUrl === url) {
+    if (nativeMode === 'quran' && nativeLoadedUrl === loadKey && typeof startAyahIdx !== 'number') {
       if (nativePlaying) {
         window.AndroidAudio.pause();
         nativePlaying = false;
@@ -1007,13 +1017,19 @@ function playCurrentSurah(surahOverride) {
       }
       return;
     }
-    nativeMode = 'quran'; nativeLoadedUrl = url; nativePlaying = true;
+    nativeMode = 'quran'; nativeLoadedUrl = loadKey; nativePlaying = true;
     document.getElementById('playSurahBtn').textContent = '⏳ جاري التحميل...';
     document.getElementById('fabPlayBtn').textContent = '⏸ إيقاف';
     document.getElementById('floatingAyahBar').classList.add('show');
-    if (window.AndroidAudio.playQuran) {
+    if (window.AndroidAudio.playQuranAyahs) {
+      nativeAyahMode = true;
+      const eaBase = EVERY_AYAH_BASE[S.reciter] || EVERY_AYAH_BASE.afs;
+      window.AndroidAudio.playQuranAyahs(S.reciter, eaBase, curSurah, meta.name, JSON.stringify(ayahs), startAyahIdx || 0);
+    } else if (window.AndroidAudio.playQuran) {
+      nativeAyahMode = false;
       window.AndroidAudio.playQuran(url, cacheKey, curSurah, meta.name, JSON.stringify(ayahs));
     } else {
+      nativeAyahMode = false;
       window.AndroidAudio.playUrl(url, cacheKey);
     }
     return;
@@ -1055,7 +1071,11 @@ function stopAllAudio() {
   if (!adhanEl.paused) toggleAdhan();
 }
 function seekAudio(val) {
-  if (hasNative() && nativeDur > 0) {
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  if (hasNative() && nativeAyahMode && window.AndroidAudio.playAyahAt && ayahs.length > 0) {
+    const idx = Math.min(ayahs.length - 1, Math.floor((val / 100) * ayahs.length));
+    window.AndroidAudio.playAyahAt(idx);
+  } else if (hasNative() && nativeDur > 0) {
     window.AndroidAudio.seekTo(Math.round((val / 100) * nativeDur * 1000));
   } else if (quranEl.duration) {
     quranEl.currentTime = (val / 100) * quranEl.duration;
@@ -1063,7 +1083,13 @@ function seekAudio(val) {
 }
 function jumpToAyah(idx, total) {
   if (total <= 0) return;
-  if (hasNative() && nativeDur > 0) {
+  if (hasNative() && window.AndroidAudio.playQuranAyahs) {
+    if (nativeMode === 'quran' && nativeLoadedUrl === `${S.reciter}_${curSurah}` && window.AndroidAudio.playAyahAt) {
+      window.AndroidAudio.playAyahAt(idx);
+    } else {
+      playCurrentSurah(curSurah, idx);
+    }
+  } else if (hasNative() && nativeDur > 0) {
     window.AndroidAudio.seekTo(Math.round((idx / total) * nativeDur * 1000));
   } else if (quranEl.duration) {
     quranEl.currentTime = (idx / total) * quranEl.duration;
@@ -1074,6 +1100,16 @@ function fmtTime(sec) {
   const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
   return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
+function highlightExactAyah(idx) {
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  if (!ayahs.length || idx < 0 || idx >= ayahs.length) return;
+  const meta = DATA.surahs[curSurah - 1];
+  document.getElementById('fabSurahTitle').textContent = `📖 سورة ${meta.name} — آية ${idx + 1}`;
+  document.getElementById('fabAyahText').textContent = ayahs[idx];
+  document.querySelectorAll('.active-ayah').forEach(el => el.classList.remove('active-ayah'));
+  const ayEl = document.getElementById('ay-' + idx);
+  if (ayEl) ayEl.classList.add('active-ayah');
+}
 function syncAudioUI(cur, dur) {
   document.getElementById('audioCur').textContent = fmtTime(cur);
   document.getElementById('audioDur').textContent = fmtTime(dur);
@@ -1082,12 +1118,7 @@ function syncAudioUI(cur, dur) {
     const ayahs = DATA.quranText[String(curSurah)] || [];
     if (ayahs.length > 0) {
       const idx = Math.min(ayahs.length - 1, Math.floor((cur / dur) * ayahs.length));
-      const meta = DATA.surahs[curSurah - 1];
-      document.getElementById('fabSurahTitle').textContent = `📖 سورة ${meta.name} — آية ${idx + 1}`;
-      document.getElementById('fabAyahText').textContent = ayahs[idx];
-      document.querySelectorAll('.active-ayah').forEach(el => el.classList.remove('active-ayah'));
-      const ayEl = document.getElementById('ay-' + idx);
-      if (ayEl) ayEl.classList.add('active-ayah');
+      highlightExactAyah(idx);
     }
     if (hifzLoopActive && hifzLoopEnd > hifzLoopStart && cur >= hifzLoopEnd) {
       if (hasNative()) window.AndroidAudio.seekTo(Math.round(hifzLoopStart * 1000));
@@ -1129,13 +1160,22 @@ setInterval(() => {
       } else {
         document.getElementById('playSurahBtn').textContent = '▶ استماع';
       }
-      if (nativeDur > 0) syncAudioUI(nativePos, nativeDur);
+      if (st.ayahMode && typeof st.ayahIdx === 'number') {
+        highlightExactAyah(st.ayahIdx);
+        const tot = Math.max(1, st.ayahTotal || 1);
+        const frac = nativeDur > 0 ? Math.min(1, nativePos / nativeDur) : 0;
+        document.getElementById('audioSeek').value = Math.round(((st.ayahIdx + frac) / tot) * 100);
+        document.getElementById('audioCur').textContent = `آية ${st.ayahIdx + 1}`;
+        document.getElementById('audioDur').textContent = `من ${tot}`;
+      } else if (nativeDur > 0) {
+        syncAudioUI(nativePos, nativeDur);
+      }
     } else if (nativeMode === 'adhan' && !st.playing && !st.loading) {
       nativeMode = '';
       document.getElementById('adhanBtn').textContent = '🕌 تشغيل / تجربة الأذان';
     }
   } catch (e) {}
-}, 400);
+}, 350);
 
 // ==================== HIFZ & LEARNING MODE ====================
 let hifzSurah = 1, hifzFrom = 1, hifzTo = 7, hifzMode = 'hide';
