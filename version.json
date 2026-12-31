@@ -1,8 +1,8 @@
 {
-  "web_version": 5,
-  "apk_version_code": 6,
-  "apk_version_name": "2.2",
+  "web_version": 6,
+  "apk_version_code": 7,
+  "apk_version_name": "3.0",
   "update_data": false,
-  "notes": "الإصدار 2.2: إصلاح جذري لتشغيل القرآن الكريم آية بآية بسيرفر Cloudflare فائق السرعة مع تشغيل فوري بدون تعليق ومزامنة دقيقة 100%.",
+  "notes": "الإصدار 3.0 الثوري: تصميم عصري 2026 بالكامل، مصحف جديد بـ 3 أوضاع ورق قراءة، معنى كلمة كلمة باللمس، 3 تفاسير معتمدة (الميسّر والمختصر والجلالين)، بحث ذكي في القرآن كله، متابع الختمة الذكية، استوديو بطاقات الآيات لحالات واتساب، ومتابعة الصلوات اليومية.",
   "apk_url": "https://raw.githubusercontent.com/eslamzoro4-tech/salati-azkari/main/Salati_wa_Azkari.apk"
 }
