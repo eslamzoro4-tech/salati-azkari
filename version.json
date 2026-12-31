@@ -1,8 +1,8 @@
 {
-  "web_version": 2,
-  "apk_version_code": 3,
-  "apk_version_name": "1.2",
+  "web_version": 3,
+  "apk_version_code": 4,
+  "apk_version_name": "2.0",
   "update_data": false,
-  "notes": "?? ????? ??????? ???????? ?????? (OTA) ?????? ????? ?????? ?????????.",
-  "apk_url": ""
+  "notes": "الإصدار 2.0 الشامل: أذكار عائمة خارج التطبيق، شريط آيات عائم أثناء التلاوة، بطاقة آية عند فتح الشاشة (استماع وقراءة)، بوصلة قبلة بدون نت، تحميل جماعي للسور، أذان وإشعارات في الخلفية، وويدجت للشاشة الرئيسية.",
+  "apk_url": "https://raw.githubusercontent.com/eslamzoro4-tech/salati-azkari/main/Salati_wa_Azkari.apk"
 }

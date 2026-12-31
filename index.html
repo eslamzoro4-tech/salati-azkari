@@ -338,8 +338,17 @@ select option { background: #0c221b; color: #f3f7f4; }
   border-radius: 20px; padding: 16px; width: 100%; max-width: 420px;
   max-height: 85vh; overflow-y: auto;
 }
-.setting-row { margin-bottom: 12px; }
+.setting-row { margin-bottom: 11px; }
 .setting-row label { display: block; font-size: 12.5px; color: var(--accent); font-weight: 700; margin-bottom: 5px; }
+.setting-sep { border-top: 1px solid var(--border); margin: 12px 0 10px; padding-top: 10px; }
+.setting-head { font-size: 13.5px; font-weight: 900; color: var(--accent); margin-bottom: 8px; }
+.dl-panel { background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 13px; padding: 9px 11px; margin-bottom: 10px; }
+.dl-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 7px; }
+.qibla-wrap { position: relative; width: 220px; height: 220px; margin: 10px auto 14px; }
+.qibla-pointer { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); font-size: 20px; color: var(--accent); z-index: 3; }
+#compassDial { width: 220px; height: 220px; transition: transform 0.14s linear; }
+.qibla-status { font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 12px; background: var(--card-soft); color: var(--accent); margin-bottom: 10px; }
+.qibla-status.aligned { background: rgba(52,211,153,0.2); color: var(--ok); border: 1px solid var(--ok); }
 </style>
 </head>
 <body data-theme="emerald">
@@ -398,7 +407,8 @@ select option { background: #0c221b; color: #f3f7f4; }
       </div>
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn btn-primary" style="flex:1;" id="adhanBtn" onclick="toggleAdhan()">🕌 تشغيل / تجربة الأذان</button>
-        <button class="btn" onclick="showRandomZikrToast()">✨ ذِكر الآن</button>
+        <button class="btn" onclick="openQiblaModal()">🧭 القبلة</button>
+        <button class="btn" onclick="showRandomZikrToast()">✨ ذِكر</button>
       </div>
     </div>
 
@@ -430,6 +440,20 @@ select option { background: #0c221b; color: #f3f7f4; }
         </div>
         <input type="range" class="audio-seek" id="audioSeek" min="0" max="100" value="0" oninput="seekAudio(this.value)">
         <div class="audio-times"><span id="audioCur">00:00</span><span id="audioDur">00:00</span></div>
+      </div>
+
+      <div class="dl-panel">
+        <div class="dl-top">
+          <span style="color:var(--accent); font-weight:800;">📥 التحميل للاستماع بدون نت</span>
+          <span id="dlCountText" style="color:var(--text-muted);">0 / 114 سورة</span>
+        </div>
+        <div id="dlProgressText" style="font-size:11.5px; color:var(--ok); margin-bottom:6px; display:none;"></div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="downloadSurahRange(curSurah, curSurah)">⬇ السورة الحالية</button>
+          <button class="btn btn-sm" onclick="downloadSurahRange(78, 114)">⬇ جزء عمّ</button>
+          <button class="btn btn-sm" onclick="downloadSurahRange(1, 114)">⬇ المصحف كامل</button>
+          <button class="btn btn-danger btn-sm" id="dlStopBtn" style="display:none;" onclick="stopBulkDl()">⏹ إيقاف</button>
+        </div>
       </div>
 
       <div class="btn-row" style="justify-content:space-between; margin-bottom:10px;">
@@ -559,14 +583,87 @@ select option { background: #0c221b; color: #f3f7f4; }
     </div>
     <div class="setting-row">
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-        <input type="checkbox" id="autoAdhanCheck" onchange="saveSettings()" style="width:18px; height:18px;">
-        <span>تشغيل الأذان تلقائياً عند دخول وقت الصلاة</span>
+        <input type="checkbox" id="autoAdhanCheck" onchange="onNativePrefChange()" style="width:18px; height:18px;">
+        <span>تشغيل الأذان تلقائياً عند دخول وقت الصلاة (حتى في الخلفية)</span>
       </label>
     </div>
+
+    <div class="setting-sep">
+      <div class="setting-head">✨ مميزات خارج التطبيق (الإصدار 2.0)</div>
+      <div class="setting-row">
+        <button class="btn btn-sm" id="overlayPermBtn" style="width:100%;" onclick="requestOverlayPerm()">🔓 تفعيل إذن الظهور فوق التطبيقات الأخرى</button>
+      </div>
+      <div class="setting-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="floatingAzkarCheck" onchange="onNativePrefChange()" style="width:18px; height:18px;">
+          <span>أذكار عائمة خارج التطبيق فوق كل الشاشات</span>
+        </label>
+      </div>
+      <div class="setting-row" style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:12px; color:var(--text-muted);">التكرار كل:</span>
+        <select id="azkarIntervalSelect" onchange="onNativePrefChange()" style="flex:1; padding:6px 8px;">
+          <option value="1">1 دقيقة</option>
+          <option value="5">5 دقائق</option>
+          <option value="15">15 دقيقة</option>
+          <option value="30">30 دقيقة</option>
+        </select>
+        <button class="btn btn-sm" onclick="testNativeZikr()">تجربة ✨</button>
+      </div>
+      <div class="setting-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="floatingAyahCheck" onchange="onNativePrefChange()" style="width:18px; height:18px;">
+          <span>شريط الآيات العائم خارج التطبيق أثناء الاستماع</span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="unlockAyahCheck" onchange="onNativePrefChange()" style="width:18px; height:18px;">
+          <span>بطاقة آية كريمة عند كل فتح للموبايل (استماع وقراءة)</span>
+        </label>
+        <button class="btn btn-sm" style="margin-top:4px;" onclick="testNativeUnlock()">📖 تجربة بطاقة فتح الشاشة الآن</button>
+      </div>
+      <div class="setting-row">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="prayerNotifCheck" onchange="onNativePrefChange()" style="width:18px; height:18px;">
+          <span>إشعار دائم بالعدّ التنازلي للصلاة القادمة</span>
+        </label>
+      </div>
+    </div>
+
     <div class="btn-row" style="margin-top:8px;">
       <button class="btn" style="flex:1;" onclick="checkAppUpdatesManual()">🔄 فحص التحديثات</button>
       <button class="btn btn-primary" style="flex:1;" onclick="closeSettings()">حفظ وإغلاق</button>
     </div>
+  </div>
+</div>
+
+<!-- Qibla Compass Modal -->
+<div class="modal-bg" id="qiblaModal" onclick="if(event.target===this) closeQiblaModal()">
+  <div class="modal-box" style="text-align:center;">
+    <div class="card-title">
+      <span>🧭 بوصلة القبلة (بدون نت)</span>
+      <button class="btn btn-sm" onclick="closeQiblaModal()">✕</button>
+    </div>
+    <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;" id="qiblaCityInfo">القليوبية • زاوية القبلة: --°</div>
+    <div class="qibla-wrap">
+      <div class="qibla-pointer">▼</div>
+      <svg id="compassDial" viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="102" fill="rgba(6,24,19,0.95)" stroke="#e5c158" stroke-width="3"/>
+        <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(229,193,88,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="110" y="26" text-anchor="middle" fill="#f87171" font-size="15" font-weight="900">ش</text>
+        <text x="110" y="204" text-anchor="middle" fill="#9ec0b5" font-size="13" font-weight="700">ج</text>
+        <text x="198" y="115" text-anchor="middle" fill="#9ec0b5" font-size="13" font-weight="700">ق</text>
+        <text x="22" y="115" text-anchor="middle" fill="#9ec0b5" font-size="13" font-weight="700">غ</text>
+        <g id="qiblaArrowGroup">
+          <line x1="110" y1="110" x2="110" y2="34" stroke="#e5c158" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="30" r="14" fill="#e5c158"/>
+          <text x="110" y="35" text-anchor="middle" fill="#071f18" font-size="14" font-weight="900">🕋</text>
+        </g>
+        <circle cx="110" cy="110" r="7" fill="#e5c158"/>
+      </svg>
+    </div>
+    <div class="qibla-status" id="qiblaAlignText">أدر هاتفك أفقياً حتى تتطابق الكعبة مع السهم العلوي</div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeQiblaModal()">إغلاق البوصلة</button>
   </div>
 </div>
 
@@ -592,6 +689,7 @@ const DATA = window.APP_DATA || { cities:{}, reciters:[], surahs:[], quranText:{
 const DEFAULT_SET = {
   city: 'qalyubia', theme: 'emerald', reciter: 'afs', lastSurah: 1,
   fontSize: 22, mushafMode: true, azkarEveryMin: true, autoAdhan: true,
+  floatingAzkar: true, azkarIntervalMin: 5, floatingAyah: true, unlockAyah: true, prayerNotif: true,
   sebhaTotal: 0, hifz: { memorized: [], reps: 0, quizCorrect: 0, quizTotal: 0 }
 };
 let S = Object.assign({}, DEFAULT_SET, JSON.parse(localStorage.getItem('salati_mobile_v1') || '{}'));
@@ -609,8 +707,12 @@ function switchTab(id) {
   document.getElementById('nav-' + id).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (id === 'hifz') renderHifz();
+  if (id === 'quran') pollDownloadStatus();
 }
-function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+function openSettings() {
+  refreshOverlayPermUI();
+  document.getElementById('settingsModal').classList.add('open');
+}
 function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
 // ==================== OFFLINE PRAYER TIMES (EGYPTIAN SURVEY) ====================
@@ -760,7 +862,30 @@ function updatePrayerDashboard() {
       playAdhan(true);
     }
   }
+
+  // Sync prayer schedule to Native Service & Home Widget every minute
+  const syncMinKey = `${S.city}_${now.getDate()}_${now.getHours()}_${now.getMinutes()}`;
+  if (hasNative() && window.AndroidAudio.syncPrayerSchedule && lastPrayerSyncKey !== syncMinKey) {
+    lastPrayerSyncKey = syncMinKey;
+    const tom = new Date(now); tom.setDate(now.getDate() + 1);
+    const tomFajr = computePrayers(S.city, tom).fajr;
+    const allP = order.map(k => ({ key: k, name: todayP[k].name, time12: todayP[k].time12, ts: todayP[k].ts }));
+    allP.push({ key: 'fajr_tom', name: tomFajr.name, time12: tomFajr.time12, ts: tomFajr.ts });
+    const dailyAyahs = [
+      '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾',
+      '﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾',
+      '﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾',
+      '﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾',
+      '﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾',
+      '﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً ﴾'
+    ];
+    const dAyah = dailyAyahs[now.getDate() % dailyAyahs.length];
+    try {
+      window.AndroidAudio.syncPrayerSchedule(JSON.stringify({ hijri: hj, city: city.name, daily_ayah: dAyah, prayers: allP }));
+    } catch (e) {}
+  }
 }
+let lastPrayerSyncKey = '';
 
 // ==================== NATIVE ANDROID + HTML5 AUDIO ====================
 const adhanEl = document.getElementById('adhanAudio');
@@ -851,7 +976,7 @@ function changeFontSize(d) {
   document.getElementById('quranBody').style.fontSize = S.fontSize + 'px';
 }
 function getReciter() { return DATA.reciters.find(r => r.id === S.reciter) || DATA.reciters[0]; }
-function onReciterChange() { S.reciter = document.getElementById('reciterSelect').value; saveSettings(); loadSurah(curSurah); }
+function onReciterChange() { S.reciter = document.getElementById('reciterSelect').value; saveSettings(); loadSurah(curSurah); pollDownloadStatus(); }
 
 function buildSurahAudioUrl(recId, surahNum) {
   const rec = DATA.reciters.find(r => r.id === recId) || DATA.reciters[0];
@@ -862,6 +987,8 @@ function playCurrentSurah(surahOverride) {
   if (surahOverride) curSurah = surahOverride;
   const url = buildSurahAudioUrl(S.reciter, curSurah);
   const cacheKey = `${S.reciter}_${String(curSurah).padStart(3, '0')}.mp3`;
+  const meta = DATA.surahs[curSurah - 1] || { name: '' };
+  const ayahs = DATA.quranText[String(curSurah)] || [];
   if (hasNative()) {
     if (nativeMode === 'adhan') {
       document.getElementById('adhanBtn').textContent = '🕌 تشغيل / تجربة الأذان';
@@ -884,7 +1011,11 @@ function playCurrentSurah(surahOverride) {
     document.getElementById('playSurahBtn').textContent = '⏳ جاري التحميل...';
     document.getElementById('fabPlayBtn').textContent = '⏸ إيقاف';
     document.getElementById('floatingAyahBar').classList.add('show');
-    window.AndroidAudio.playUrl(url, cacheKey);
+    if (window.AndroidAudio.playQuran) {
+      window.AndroidAudio.playQuran(url, cacheKey, curSurah, meta.name, JSON.stringify(ayahs));
+    } else {
+      window.AndroidAudio.playUrl(url, cacheKey);
+    }
     return;
   }
   if (!adhanEl.paused) toggleAdhan();
@@ -1306,8 +1437,157 @@ function renderSebha() {
   document.getElementById('sebhaTotal').textContent = S.sebhaTotal;
 }
 
+// ==================== V2.0 OVERLAYS, QIBLA & BULK DOWNLOAD ====================
+function refreshOverlayPermUI() {
+  const btn = document.getElementById('overlayPermBtn');
+  if (!btn) return;
+  if (hasNative() && window.AndroidAudio.hasOverlayPermission) {
+    const ok = window.AndroidAudio.hasOverlayPermission();
+    btn.textContent = ok ? '✓ إذن الظهور فوق التطبيقات مفعّل' : '🔓 اضغط لتفعيل إذن الظهور فوق التطبيقات';
+    btn.className = ok ? 'btn btn-ok btn-sm' : 'btn btn-primary btn-sm';
+  } else {
+    btn.textContent = 'متاح في تطبيق الأندرويد المثبّت';
+  }
+}
+function requestOverlayPerm() {
+  if (hasNative() && window.AndroidAudio.requestOverlayPermission) {
+    window.AndroidAudio.requestOverlayPermission();
+    setTimeout(refreshOverlayPermUI, 1500);
+  } else {
+    showToast('هذه الميزة تعمل داخل تطبيق الأندرويد');
+  }
+}
+function syncNativePrefs() {
+  if (!hasNative() || !window.AndroidAudio.setOverlayPrefs) return;
+  try {
+    window.AndroidAudio.setOverlayPrefs(JSON.stringify({
+      floating_azkar: !!S.floatingAzkar,
+      azkar_interval_min: parseInt(S.azkarIntervalMin, 10) || 5,
+      floating_ayah: !!S.floatingAyah,
+      unlock_ayah: !!S.unlockAyah,
+      auto_adhan: !!S.autoAdhan,
+      prayer_notif: !!S.prayerNotif
+    }));
+  } catch (e) {}
+}
+function onNativePrefChange() {
+  S.autoAdhan = document.getElementById('autoAdhanCheck').checked;
+  S.floatingAzkar = document.getElementById('floatingAzkarCheck').checked;
+  S.azkarIntervalMin = parseInt(document.getElementById('azkarIntervalSelect').value, 10) || 5;
+  S.floatingAyah = document.getElementById('floatingAyahCheck').checked;
+  S.unlockAyah = document.getElementById('unlockAyahCheck').checked;
+  S.prayerNotif = document.getElementById('prayerNotifCheck').checked;
+  saveSettings();
+  syncNativePrefs();
+}
+function testNativeZikr() {
+  if (hasNative() && window.AndroidAudio.testFloatingZikr) {
+    if (window.AndroidAudio.hasOverlayPermission && !window.AndroidAudio.hasOverlayPermission()) {
+      showToast('فعّل إذن الظهور فوق التطبيقات أولاً من الزر الأعلى');
+      window.AndroidAudio.requestOverlayPermission();
+      return;
+    }
+    window.AndroidAudio.testFloatingZikr();
+  } else {
+    showRandomZikrToast();
+  }
+}
+function testNativeUnlock() {
+  if (hasNative() && window.AndroidAudio.testUnlockAyah) {
+    if (window.AndroidAudio.hasOverlayPermission && !window.AndroidAudio.hasOverlayPermission()) {
+      showToast('فعّل إذن الظهور فوق التطبيقات أولاً من الزر الأعلى');
+      window.AndroidAudio.requestOverlayPermission();
+      return;
+    }
+    window.AndroidAudio.testUnlockAyah();
+  } else {
+    showToast('متاحة داخل تطبيق الأندرويد');
+  }
+}
+
+// Offline Qibla Compass
+let qiblaBearing = 136;
+function computeQiblaBearing(lat, lng) {
+  const kLat = 21.4225 * Math.PI / 180, kLng = 39.8262 * Math.PI / 180;
+  const uLat = lat * Math.PI / 180, uLng = lng * Math.PI / 180;
+  const dLng = kLng - uLng;
+  const y = Math.sin(dLng);
+  const x = Math.cos(uLat) * Math.tan(kLat) - Math.sin(uLat) * Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function openQiblaModal() {
+  const city = DATA.cities[S.city] || DATA.cities.qalyubia || { name: 'القليوبية', lat: 30.1286, lng: 31.2422 };
+  qiblaBearing = computeQiblaBearing(city.lat, city.lng);
+  document.getElementById('qiblaCityInfo').textContent = `${city.name} • زاوية القبلة: ${Math.round(qiblaBearing)}° من الشمال`;
+  document.getElementById('qiblaArrowGroup').setAttribute('transform', `rotate(${qiblaBearing.toFixed(1)} 110 110)`);
+  document.getElementById('qiblaModal').classList.add('open');
+  if (hasNative() && window.AndroidAudio.startCompass) window.AndroidAudio.startCompass();
+}
+function closeQiblaModal() {
+  document.getElementById('qiblaModal').classList.remove('open');
+  if (hasNative() && window.AndroidAudio.stopCompass) window.AndroidAudio.stopCompass();
+}
+window.onCompassHeading = function(deg) {
+  const dial = document.getElementById('compassDial');
+  if (dial) dial.style.transform = `rotate(${(-deg).toFixed(1)}deg)`;
+  let diff = ((qiblaBearing - deg + 540) % 360) - 180;
+  const st = document.getElementById('qiblaAlignText');
+  if (st) {
+    if (Math.abs(diff) <= 8) {
+      st.textContent = '✓ أنت الآن باتجاه القبلة الشريفة!';
+      st.classList.add('aligned');
+    } else {
+      st.textContent = diff > 0 ? `أدر الهاتف يميناً ${Math.round(Math.abs(diff))}°` : `أدر الهاتف يساراً ${Math.round(Math.abs(diff))}°`;
+      st.classList.remove('aligned');
+    }
+  }
+};
+
+// Offline Bulk Quran Downloader
+let dlPollTimer = null;
+function downloadSurahRange(startS, endS) {
+  if (!hasNative() || !window.AndroidAudio.startBulkDownload) {
+    showToast('التحميل الجماعي متاح داخل تطبيق الأندرويد');
+    return;
+  }
+  const rec = getReciter();
+  const base = rec.base_url || rec.base || 'https://server8.mp3quran.net/afs/';
+  window.AndroidAudio.startBulkDownload(rec.id, base, startS, endS);
+  showToast(startS === endS ? '⬇ بدأ تحميل السورة للاستماع بدون نت' : '⬇ بدأ تحميل السور في الخلفية...');
+  pollDownloadStatus();
+  clearInterval(dlPollTimer);
+  dlPollTimer = setInterval(pollDownloadStatus, 1200);
+}
+function stopBulkDl() {
+  if (hasNative() && window.AndroidAudio.stopBulkDownload) window.AndroidAudio.stopBulkDownload();
+  pollDownloadStatus();
+}
+function pollDownloadStatus() {
+  if (!hasNative() || !window.AndroidAudio.getDownloadStatus) return;
+  try {
+    const st = JSON.parse(window.AndroidAudio.getDownloadStatus(S.reciter));
+    const cntEl = document.getElementById('dlCountText');
+    const prgEl = document.getElementById('dlProgressText');
+    const stpEl = document.getElementById('dlStopBtn');
+    if (cntEl) cntEl.textContent = `${st.cached || 0} / 114 سورة محمّلة`;
+    if (st.running) {
+      if (prgEl) { prgEl.style.display = 'block'; prgEl.textContent = `⏳ جاري التحميل: ${st.done || 0} من ${st.total || 0} سورة...`; }
+      if (stpEl) stpEl.style.display = 'inline-flex';
+    } else {
+      if (prgEl) prgEl.style.display = 'none';
+      if (stpEl) stpEl.style.display = 'none';
+      clearInterval(dlPollTimer);
+    }
+  } catch (e) {}
+}
+
+window.openSurahFromOutside = function(num) {
+  switchTab('quran');
+  loadSurah(parseInt(num, 10) || 1);
+};
+
 // ==================== INIT ====================
-function onCityChange() { S.city = document.getElementById('citySelect').value; saveSettings(); updatePrayerDashboard(); }
+function onCityChange() { S.city = document.getElementById('citySelect').value; lastPrayerSyncKey = ''; saveSettings(); updatePrayerDashboard(); }
 
 function initApp() {
   setTheme(S.theme);
@@ -1330,8 +1610,14 @@ function initApp() {
   // Settings checkboxes
   document.getElementById('azkarEveryMinCheck').checked = S.azkarEveryMin;
   document.getElementById('autoAdhanCheck').checked = S.autoAdhan;
+  document.getElementById('floatingAzkarCheck').checked = S.floatingAzkar !== false;
+  document.getElementById('azkarIntervalSelect').value = String(S.azkarIntervalMin || 5);
+  document.getElementById('floatingAyahCheck').checked = S.floatingAyah !== false;
+  document.getElementById('unlockAyahCheck').checked = S.unlockAyah !== false;
+  document.getElementById('prayerNotifCheck').checked = S.prayerNotif !== false;
   document.getElementById('mushafModeBtn').textContent = S.mushafMode ? 'وضع المصحف' : 'وضع الآيات';
 
+  syncNativePrefs();
   updatePrayerDashboard();
   setInterval(updatePrayerDashboard, 1000);
   loadSurah(curSurah);
@@ -1340,6 +1626,7 @@ function initApp() {
   renderAzkarList();
   renderSebha();
   startMinuteAzkar();
+  pollDownloadStatus();
 
   window.onOtaUpdateReady = function(ver, notes) {
     document.getElementById('updTitle').textContent = '🚀 تم تحميل تحديث جديد (الإصدار ' + ver + ')';
