@@ -262,6 +262,54 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 .offline-row:last-child{border-bottom:none;}
 .offline-pill-ok{background:var(--emerald-dim);color:var(--emerald);border:1px solid var(--emerald);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
 .offline-pill-wait{background:var(--gold-dim);color:var(--gold);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
+
+/* MADINAH MUSHAF / AYAT STYLE V3.8 */
+.mushaf-frame.paper-cream{background:#FFFFFF;color:#141414;border:1.5px solid #D5C9A8;padding:0;overflow:hidden;}
+.mushaf-frame.paper-emerald,.mushaf-frame.paper-oled{padding:0;overflow:hidden;}
+.madinah-top-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#E8E0C8,#DCD2B4);padding:7px 12px;border-bottom:1px solid #C8BC9A;color:#2E2616;}
+.paper-emerald .madinah-top-bar,.paper-oled .madinah-top-bar{background:#0E2C23;border-color:rgba(229,193,88,0.28);color:var(--gold2);}
+.madinah-menu-btn{background:rgba(255,255,255,0.65);border:1px solid #BFB390;border-radius:7px;padding:4px 9px;font-size:14px;font-weight:900;color:#2E2616;cursor:pointer;}
+.madinah-top-info{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;}
+.mushaf-frame.book-mode .mushaf-inner-sheet{border:none;box-shadow:none;padding:12px 14px 8px;min-height:54vh;}
+.ayah-inline.selected-ayah,.ayah-block.selected-ayah{background:rgba(155,205,232,0.42)!important;border-radius:6px;}
+.paper-emerald .ayah-inline.selected-ayah,.paper-oled .ayah-inline.selected-ayah{background:rgba(70,155,205,0.3)!important;}
+.madinah-arabesque-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:6px 0;border-top:2px double #7A633C;border-bottom:2px double #7A633C;background:repeating-linear-gradient(90deg,rgba(122,99,60,0.08) 0 10px,rgba(122,99,60,0.02) 10px 20px);}
+.madinah-orn-line{color:#7A633C;font-size:11px;letter-spacing:3px;opacity:0.85;}
+.madinah-page-num{background:#FFFFFF;border:1.5px solid #7A633C;border-radius:8px;padding:2px 16px;font-size:14px;font-weight:900;color:#2A1F0E;}
+.paper-emerald .madinah-page-num,.paper-oled .madinah-page-num{background:#09211A;color:var(--gold2);border-color:var(--gold);}
+.madinah-dock{background:linear-gradient(180deg,#E6DEC5,#D5CAA8);border-top:1px solid #C4B792;padding:8px 10px 10px;color:#262014;}
+.paper-emerald .madinah-dock,.paper-oled .madinah-dock{background:#0D2920;border-color:rgba(229,193,88,0.25);color:var(--text);}
+.madinah-dock-audio{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.md-audio-btn{width:40px;height:36px;border-radius:8px;border:1px solid #B9AC88;background:#D6CCA8;color:#2A2214;font-size:15px;font-weight:900;cursor:pointer;}
+.md-reciter-pill{flex:1;height:36px;border-radius:8px;border:1px solid #B9AC88;background:#D6CCA8;color:#2A2214;font-size:12.5px;font-weight:800;padding:0 10px;text-align:right;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.paper-emerald .md-audio-btn,.paper-emerald .md-reciter-pill,.paper-oled .md-audio-btn,.paper-oled .md-reciter-pill{background:#12382B;border-color:rgba(229,193,88,0.3);color:var(--gold2);}
+.madinah-dock-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.md-act-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px;border-radius:10px;border:1px solid #C2B692;background:rgba(255,255,255,0.45);color:#262014;font-size:11.5px;font-weight:800;cursor:pointer;}
+.paper-emerald .md-act-btn,.paper-oled .md-act-btn{background:rgba(255,255,255,0.06);border-color:rgba(229,193,88,0.22);color:var(--text);}
+.md-ic{font-size:16px;line-height:1;}
+
+/* AYAH JOURNEY GAME V3.8 */
+.game-stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:50vh;overflow-y:auto;padding:2px;}
+.stage-node{background:var(--card2);border:1.5px solid var(--border-soft);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;transition:transform .12s;}
+.stage-node:active{transform:scale(0.95);}
+.stage-node.current{border-color:var(--gold);background:var(--gold-dim);box-shadow:0 4px 12px rgba(184,134,11,0.18);}
+.stage-node.cleared{border-color:var(--emerald);background:var(--emerald-dim);}
+.stage-node.locked{opacity:0.52;filter:grayscale(0.5);}
+.sn-num{font-size:15px;font-weight:900;color:var(--gold);}
+.sn-name{font-size:10.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0;}
+.sn-stars{font-size:11px;}
+.game-q-prompt{font-family:var(--font-quran);font-size:22px;line-height:1.95;text-align:center;padding:12px 10px;border-radius:14px;background:var(--card2);border:1px solid var(--border-soft);margin-bottom:10px;}
+.game-opt-btn{width:100%;text-align:right;padding:11px 14px;margin-bottom:7px;border-radius:13px;border:1.5px solid var(--border-soft);background:var(--card);color:var(--text);font-family:var(--font-quran);font-size:19px;font-weight:700;cursor:pointer;}
+.game-opt-btn.correct{background:var(--emerald-dim);border-color:var(--emerald);color:var(--emerald);}
+.game-opt-btn.wrong{background:rgba(217,67,67,0.14);border-color:#D94343;color:#D94343;}
+.word-answer-slot{min-height:54px;padding:10px;border-radius:14px;border:1.5px dashed var(--gold);background:var(--card2);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:10px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.word-chip{padding:7px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:var(--font-quran);font-size:19px;font-weight:700;cursor:pointer;}
+.word-chip.active{background:var(--gold-dim);border-color:var(--gold);}
+.word-chip.used{opacity:0.32;}
+.stat-mini-box{background:var(--card2);border:1px solid var(--border-soft);border-radius:14px;padding:12px 8px;text-align:center;}
+.sm-v{font-size:20px;font-weight:900;color:var(--gold);}
+.sm-l{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700;}
 .surah-banner{
   border:2px solid currentColor;border-radius:16px;padding:10px 12px;text-align:center;
   margin-bottom:12px;position:relative;
@@ -518,6 +566,19 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     </div>
   </div>
 
+  <div class="card" style="background:linear-gradient(135deg,#E7F5EE,#FBF4DF);cursor:pointer;" onclick="openLibrarySection('stats')">
+    <div class="row-between">
+      <div class="row" style="gap:10px;">
+        <div id="hasanatTreeVisual" style="font-size:36px;line-height:1;">🌱</div>
+        <div>
+          <div style="font-size:13.5px;font-weight:900;color:#143B2E;">🌿 غرسة الحسنات: <span id="hasanatTreeStageLbl">بذرة طيبة</span></div>
+          <div id="hasanatTreeSub" style="font-size:11.5px;color:#476359;margin-top:2px;">صلِّ فرضاً أو اذكر الله لتنمو غرستك اليوم</div>
+        </div>
+      </div>
+      <button class="btn btn-emerald btn-xs" onclick="event.stopPropagation();openMosqueMode();">🕌 المسجد</button>
+    </div>
+  </div>
+
   <div class="card">
     <div class="card-head">
       <div class="card-title">🌙 النوافل والمواسم اليوم</div>
@@ -594,11 +655,13 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
   </div>
 
   <div class="mushaf-frame paper-cream book-mode" id="mushafFrame">
+    <div class="madinah-top-bar">
+      <button class="madinah-menu-btn" onclick="toggleReaderTools()">☰</button>
+      <div class="madinah-top-info">📖 <span id="madinahTopInfo">سورة: الفاتحة - آية: 1</span></div>
+    </div>
     <div class="mushaf-inner-sheet" id="mushafSheet">
-      <span class="mushaf-corner tl">❖</span><span class="mushaf-corner tr">❖</span>
-      <span class="mushaf-corner bl">❖</span><span class="mushaf-corner br">❖</span>
       <div>
-        <div class="mushaf-wahy-bar">
+        <div class="mushaf-wahy-bar" style="display:none;">
           <span id="wahySurahCorner">سورة الفاتحة</span>
           <span id="wahyJuzCorner">الجزء ١ • المصحف الشريف</span>
         </div>
@@ -609,19 +672,33 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
         <div class="surah-bismillah" id="surahBismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <div class="quran-body" id="quranBody"></div>
       </div>
-      <div class="mushaf-page-footer" id="mushafPageFooter">
-        <span style="font-size:11px;opacity:0.65;">اسحب يميناً أو يساراً لتقليب الصفحات</span>
-        <span class="mushaf-page-medallion" id="mushafPageBadge">﴿ صفحة ١ من ١ ﴾</span>
+      <div class="madinah-arabesque-bar" id="mushafPageFooter">
+        <span class="madinah-orn-line">◈ ❖ ◈ ❖ ◈</span>
+        <span class="madinah-page-num" id="madinahPageNum">١</span>
+        <span class="madinah-orn-line">◈ ❖ ◈ ❖ ◈</span>
       </div>
     </div>
-    <div class="page-jump-wrap" id="mushafPageJumpWrap" style="display:none;">
-      <span style="font-size:11px;opacity:0.75;">انتقال سريع:</span>
+    <div class="page-jump-wrap" id="mushafPageJumpWrap" style="display:none;padding:0 8px;">
+      <span class="mushaf-page-medallion" id="mushafPageBadge" style="font-size:11px;padding:2px 10px;">﴿ صفحة ١ من ١ ﴾</span>
       <input type="range" class="page-jump-slider" id="mushafPageSlider" min="1" max="1" value="1" oninput="jumpToMushafPage(parseInt(this.value,10)-1)">
     </div>
-    <div class="mushaf-pager-bar" id="mushafPagerBar">
-      <button class="btn btn-primary btn-sm" id="mushafNextBtn" onclick="flipMushafPage(1)">← الصفحة التالية</button>
+    <div class="mushaf-pager-bar" id="mushafPagerBar" style="padding:0 8px 6px;">
+      <button class="btn btn-primary btn-xs" id="mushafNextBtn" onclick="flipMushafPage(1)">← الصفحة التالية</button>
       <button class="btn btn-xs" onclick="openLibrarySection('offline')">⬇ أوفلاين</button>
-      <button class="btn btn-sm" id="mushafPrevBtn" onclick="flipMushafPage(-1)">الصفحة السابقة →</button>
+      <button class="btn btn-xs" id="mushafPrevBtn" onclick="flipMushafPage(-1)">الصفحة السابقة →</button>
+    </div>
+    <div class="madinah-dock">
+      <div class="madinah-dock-audio">
+        <button class="md-audio-btn" onclick="dockPlaySelectedAyah()">▶</button>
+        <button class="md-audio-btn" onclick="stopQuranAudio()">⏹</button>
+        <button class="md-reciter-pill" id="madinahReciterName" onclick="toggleReaderTools()">القارئ: مشاري العفاسي</button>
+      </div>
+      <div class="madinah-dock-actions">
+        <button class="md-act-btn" onclick="dockBookmarkAyah()"><span class="md-ic">🔖</span><span>علامة</span></button>
+        <button class="md-act-btn" onclick="dockTafsirAyah()"><span class="md-ic">💬</span><span>التفسير</span></button>
+        <button class="md-act-btn" onclick="dockCopyAyah()"><span class="md-ic">📋</span><span>نسخ</span></button>
+        <button class="md-act-btn" onclick="dockShareAyah()"><span class="md-ic">🔗</span><span>مشاركة</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -655,6 +732,12 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
         <div><div class="lib-t">استوديو بطاقات وحي</div><div class="lib-s">تصميم بطاقات HD ومشاركتها</div></div>
       </div>
     </div>
+    <div class="card card-gold" style="cursor:pointer;background:linear-gradient(135deg,#FBF2DA,#E4F3EC);" onclick="openLibrarySection('game')">
+      <div class="row-between">
+        <div><div class="card-title">🎮 رحلة الآيات — لعبة التحدي القرآني</div><div class="card-sub">114 مرحلة أوفلاين • أكمل الكلمة • رتّب الآية • نجوم وأوسمة</div></div>
+        <span class="btn btn-primary btn-xs">العب ←</span>
+      </div>
+    </div>
     <div class="card" style="cursor:pointer;" onclick="openLibrarySection('khatmah')">
       <div class="row-between">
         <div><div class="card-title">📊 خطة الختمة الذكية وعلاماتي</div><div class="card-sub">تابع وردك اليومي وتدبّراتك المحفوظة</div></div>
@@ -665,6 +748,18 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
       <div class="row-between">
         <div><div class="card-title">📥 مركز التحميل الأوفلاين الشامل</div><div class="card-sub">حمّل الأحاديث الستة + التفاسير الـ 5 + التلاوات للعمل بدون نت نهائياً</div></div>
         <span class="btn btn-primary btn-xs">إدارة ←</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;" onclick="openLibrarySection('stories')">
+      <div class="row-between">
+        <div><div class="card-title">📖 قصص الأنبياء والسيرة النبوية</div><div class="card-sub">قصص موثّقة أوفلاين + الدروس المستفادة + اختبار سريع</div></div>
+        <span class="btn btn-emerald btn-xs">اقرأ ←</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:pointer;" onclick="openLibrarySection('stats')">
+      <div class="row-between">
+        <div><div class="card-title">📊 إحصائياتك الأسبوعية والرمضانية</div><div class="card-sub">رسم بياني لنشاطك في القرآن والتسبيح ولعبة الآيات</div></div>
+        <span class="btn btn-xs">عرض ←</span>
       </div>
     </div>
   </div>
@@ -752,6 +847,7 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
       <div class="tafsir-pills" style="margin-bottom:10px;">
         <button class="tafsir-pill active" id="hm-hide" onclick="setHifzMode('hide')">👁 الإخفاء</button>
         <button class="tafsir-pill" id="hm-rep" onclick="setHifzMode('rep')">🎙 المعلّم</button>
+        <button class="tafsir-pill" id="hm-voice" onclick="setHifzMode('voice')">🎤 التسميع الصوتي</button>
         <button class="tafsir-pill" id="hm-sarda" onclick="setHifzMode('sarda')">📝 اختبار السرد</button>
         <button class="tafsir-pill" id="hm-muta" onclick="setHifzMode('muta')">🔗 المتشابهات</button>
         <button class="tafsir-pill" id="hm-taj" onclick="setHifzMode('taj')">🎓 أكاديمية التجويد</button>
@@ -841,6 +937,110 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
         <button class="btn btn-emerald btn-sm grow" onclick="downloadSurahRange(78,114)">⬇ جزء عمّ</button>
         <button class="btn btn-primary btn-sm grow" onclick="downloadSurahRange(1,114)">⬇ المصحف كاملاً</button>
       </div>
+    </div>
+  </div>
+
+  <!-- SUB 6: AYAH JOURNEY GAME + FAMILY BATTLE V3.9 -->
+  <div id="hub-game" style="display:none;">
+    <div class="sub-tabs" style="margin-bottom:10px;">
+      <button class="sub-tab active" id="gSub-solo" onclick="switchGameSubTab('solo')">🗺️ رحلة 114 مرحلة</button>
+      <button class="sub-tab" id="gSub-family" onclick="switchGameSubTab('family')">🏆 تحدي العائلة (لاعبين)</button>
+    </div>
+    <div id="gameSoloWrap">
+      <div id="gameMapView">
+        <div class="card card-gold">
+          <div class="card-head">
+            <div class="card-title">🎮 رحلة الآيات (114 مرحلة أوفلاين)</div>
+            <span class="badge" id="gameRankBadge">🌱 بداية الرحلة</span>
+          </div>
+          <div id="gameStatsLine" style="font-size:12px;color:var(--muted);margin-bottom:10px;">⭐ 0 نجمة • ⚡ 0 نقطة • مفتوح حتى مرحلة 1 / 114</div>
+          <div class="tafsir-pills" id="gameChapterPills" style="margin-bottom:10px;"></div>
+          <div class="game-stage-grid" id="gameStageGrid"></div>
+        </div>
+      </div>
+      <div id="gamePlayView" style="display:none;">
+        <div class="card card-gold">
+          <div class="row-between" style="margin-bottom:10px;">
+            <button class="btn btn-xs" onclick="initAyahGame()">→ الخريطة</button>
+            <span style="font-size:13px;font-weight:900;color:var(--gold);" id="gpStageTitle">مرحلة ١</span>
+            <span id="gpHearts" style="font-size:14px;">❤️❤️❤️</span>
+          </div>
+          <div class="row-between" style="margin-bottom:10px;">
+            <span class="badge" id="gpProg">سؤال ١ / ٥</span>
+            <button class="btn btn-emerald btn-xs" onclick="useGameHint()">💡 تلميح</button>
+          </div>
+          <div id="gameQuestionArea"></div>
+        </div>
+      </div>
+    </div>
+    <div id="gameFamilyWrap" style="display:none;">
+      <div class="card card-gold" id="famSetupCard">
+        <div class="card-title" style="margin-bottom:8px;">🏆 تحدي العائلة بالآيات (على نفس الموبايل)</div>
+        <div class="card-sub" style="margin-bottom:10px;">جولات سريعة بوقت 15 ثانية لكل دور — اختبر حفظك مع العائلة أو الأصدقاء بدون نت!</div>
+        <input class="input" id="famP1Name" placeholder="اسم اللاعب الأول" value="اللاعب الأول" style="margin-bottom:8px;">
+        <input class="input" id="famP2Name" placeholder="اسم اللاعب الثاني" value="اللاعب الثاني" style="margin-bottom:8px;">
+        <select class="select" id="famRoundsSel" style="margin-bottom:10px;">
+          <option value="6">6 جولات سريعة</option>
+          <option value="10" selected>10 جولات (ممتعة)</option>
+          <option value="14">14 جولة (تحدي كبير)</option>
+        </select>
+        <button class="btn btn-primary" style="width:100%;" onclick="startFamilyBattle()">⚔️ ابدأ التحدي الآن</button>
+      </div>
+      <div class="card card-gold" id="famArenaCard" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- SUB 7: PROPHET STORIES & SEERAH OFFLINE V3.9 -->
+  <div id="hub-stories" style="display:none;">
+    <div class="card card-gold">
+      <div class="card-head">
+        <div class="card-title">📖 قصص الأنبياء والسيرة النبوية</div>
+        <span class="offline-pill-ok">أوفلاين</span>
+      </div>
+      <div class="tafsir-pills" id="storiesPills" style="margin-bottom:10px;"></div>
+      <div id="storyContentBox"></div>
+    </div>
+  </div>
+
+  <!-- SUB 8: WEEKLY & RAMADAN STATS V3.9 -->
+  <div id="hub-stats" style="display:none;">
+    <div class="card card-gold">
+      <div class="card-head">
+        <div class="card-title">📊 إحصائياتك الأسبوعية والرمضانية</div>
+        <span class="badge">آخر 7 أيام</span>
+      </div>
+      <div id="weeklyBarsBox" style="display:flex;align-items:flex-end;gap:6px;padding:10px 4px 6px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">🏅 ملخص إنجازاتك</div>
+      <div id="weeklySummaryCards" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MOSQUE / KHUSHU MODE MODAL V3.9 -->
+<div class="modal-backdrop" id="mosqueModal" onclick="if(event.target===this)closeMosqueMode()">
+  <div class="modal-box">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div class="card-title">🕌 وضع المسجد والخشوع</div>
+      <button class="icon-btn" onclick="closeMosqueMode()">✕</button>
+    </div>
+    <div style="text-align:center;background:var(--emerald-dim);border-radius:16px;padding:12px;margin-bottom:10px;">
+      <div style="font-size:12px;color:var(--emerald);font-weight:800;">مؤقت الخشوع والتركيز داخل المسجد</div>
+      <div id="mosqueTimerDisp" style="font-size:32px;font-weight:900;color:var(--gold);margin:4px 0;">15:00</div>
+      <button class="btn btn-primary btn-sm" id="mosqueTimerBtn" onclick="startMosqueKhushuTimer()">▶ بدء مؤقت الخشوع (15 د)</button>
+    </div>
+    <div class="zikr-card" style="margin-bottom:8px;">
+      <div style="font-size:12px;font-weight:800;color:var(--emerald);margin-bottom:4px;">🚪 دعاء دخول المسجد</div>
+      <div class="zikr-text" style="font-size:17px;">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div>
+    </div>
+    <div class="zikr-card" style="margin-bottom:8px;">
+      <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:4px;">🚶 دعاء الخروج من المسجد</div>
+      <div class="zikr-text" style="font-size:17px;">اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ</div>
+    </div>
+    <div class="zikr-card">
+      <div style="font-size:12px;font-weight:800;color:var(--emerald);margin-bottom:4px;">📿 أذكار ما بعد الصلاة المفروضة</div>
+      <div style="font-size:13.5px;line-height:1.85;">أستغفر الله (٣ مرات) • اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام • آية الكرسي • سبحان الله (٣٣) والحمد لله (٣٣) والله أكبر (٣٣).</div>
     </div>
   </div>
 </div>
@@ -1228,7 +1428,7 @@ function backToLibraryHome() {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'block';
   if (bar) bar.style.display = 'none';
-  ['khatmah','hifz','hadith','studio','offline'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
+  ['khatmah','hifz','hadith','studio','offline','game','stories','stats'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
 }
 function openLibrarySection(sub, hifzSub) {
   switchTab('hifz', true);
@@ -1249,12 +1449,13 @@ function switchTab(id, keepLibSub) {
   if (id === 'hifz' && !keepLibSub) { backToLibraryHome(); renderKhatmah(); renderHifz(); renderBookmarksList(); drawShareCard(); initHadithCorner(); }
   if (id === 'quran') pollDownloadStatus();
   if (id === 'azkar') { renderAzkarCats(); renderAzkarList(); }
+  if (id === 'prayer') renderHasanatTree();
 }
 function switchHubSub(sub) {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'none';
   if (bar) bar.style.display = 'block';
-  ['khatmah','hifz','hadith','studio','offline'].forEach(k => {
+  ['khatmah','hifz','hadith','studio','offline','game','stories','stats'].forEach(k => {
     const el = document.getElementById('hub-' + k);
     if (el) el.style.display = (k === sub) ? 'block' : 'none';
   });
@@ -1263,6 +1464,9 @@ function switchHubSub(sub) {
   if (sub === 'hifz') renderHifz();
   if (sub === 'hadith') initHadithCorner();
   if (sub === 'offline') renderOfflineCenter();
+  if (sub === 'game') initAyahGame();
+  if (sub === 'stories') renderStoriesHub();
+  if (sub === 'stats') renderWeeklyStats();
 }
 function updateSkyMood(hr) {
   const el = document.getElementById('skyHero'); if (!el) return;
@@ -1905,20 +2109,498 @@ function renderCurrentMushafPage(animate) {
 
   const slice = [];
   for (let i = startIdx; i <= endIdx && i < ayahs.length; i++) slice.push({ t: ayahs[i], i });
+  if (selectedAyahIdx < startIdx || selectedAyahIdx > endIdx) selectedAyahIdx = startIdx;
   body.style.fontSize = S.fontSize + 'px';
   if (S.mushafMode) {
     body.innerHTML = slice.map(x =>
-      `<span class="ayah-inline" id="ay-${x.i}">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${x.i},'','tafsir')">﴿${toArNum(x.i + 1)}﴾</span></span>`
+      `<span class="ayah-inline ${x.i === selectedAyahIdx ? 'selected-ayah' : ''}" id="ay-${x.i}" onclick="selectMushafAyah(${x.i})">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="event.stopPropagation();selectMushafAyah(${x.i});openWordSheet(${curSurah},${x.i},'','tafsir')">۝${toArNum(x.i + 1)}</span></span>`
     ).join(' ');
   } else {
     body.innerHTML = slice.map(x =>
-      `<div class="ayah-block" id="ay-${x.i}">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="openWordSheet(${curSurah},${x.i},'','tafsir')">﴿${toArNum(x.i + 1)}﴾</span></div>`
+      `<div class="ayah-block ${x.i === selectedAyahIdx ? 'selected-ayah' : ''}" id="ay-${x.i}" onclick="selectMushafAyah(${x.i})">${renderTappableAyahWords(x.t, curSurah, x.i)}<span class="ayah-medallion" onclick="event.stopPropagation();selectMushafAyah(${x.i});openWordSheet(${curSurah},${x.i},'','tafsir')">۝${toArNum(x.i + 1)}</span></div>`
     ).join('');
   }
+  updateMadinahChrome();
   if (animate) {
     const sheet = document.getElementById('mushafSheet');
     if (sheet) { sheet.classList.remove('page-anim'); void sheet.offsetWidth; sheet.classList.add('page-anim'); }
   }
+}
+let selectedAyahIdx = 0;
+function selectMushafAyah(idx) {
+  selectedAyahIdx = Math.max(0, idx);
+  document.querySelectorAll('.selected-ayah').forEach(el => el.classList.remove('selected-ayah'));
+  const el = document.getElementById('ay-' + selectedAyahIdx);
+  if (el) el.classList.add('selected-ayah');
+  updateMadinahChrome();
+}
+function updateMadinahChrome() {
+  const meta = DATA.surahs[curSurah - 1] || { name:'' };
+  const topEl = document.getElementById('madinahTopInfo');
+  if (topEl) topEl.textContent = `سورة: ${meta.name} - آية: ${selectedAyahIdx + 1}`;
+  const recEl = document.getElementById('madinahReciterName');
+  if (recEl) recEl.textContent = 'القارئ: ' + getReciter().name;
+  const pgNum = document.getElementById('madinahPageNum');
+  if (pgNum) pgNum.textContent = toArNum((curSurahPage || 0) + 1);
+}
+function dockPlaySelectedAyah() { playCurrentSurah(curSurah, selectedAyahIdx); }
+function dockBookmarkAyah() {
+  const meta = DATA.surahs[curSurah - 1] || { name:'' };
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  const txt = ayahs[selectedAyahIdx] || '';
+  const key = `${curSurah}:${selectedAyahIdx + 1}`;
+  S.bookmarks = S.bookmarks.filter(b => !(b.key === key && b.tag === 'علامة'));
+  S.bookmarks.unshift({ key, sNum:curSurah, aIdx:selectedAyahIdx, surah:meta.name, text:txt.slice(0, 90), tag:'علامة', ts:Date.now() });
+  if (S.bookmarks.length > 60) S.bookmarks.pop();
+  saveSettings();
+  showToast(`🔖 تم حفظ علامة عند سورة ${meta.name} — آية ${selectedAyahIdx + 1}`);
+}
+function dockTafsirAyah() { openWordSheet(curSurah, selectedAyahIdx, '', 'tafsir'); }
+function dockCopyAyah() {
+  const meta = DATA.surahs[curSurah - 1] || { name:'' };
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  const txt = `﴿ ${ayahs[selectedAyahIdx] || ''} ﴾\n[سورة ${meta.name} - آية ${selectedAyahIdx + 1}]`;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  showToast('📋 تم نسخ الآية الكريمة');
+}
+function dockShareAyah() {
+  const meta = DATA.surahs[curSurah - 1] || { name:'' };
+  const ayahs = DATA.quranText[String(curSurah)] || [];
+  document.getElementById('cardAyahInput').value = ayahs[selectedAyahIdx] || '';
+  document.getElementById('cardRefInput').value = `سورة ${meta.name} • آية ${selectedAyahIdx + 1}`;
+  selectCardTpl('wahy');
+  openLibrarySection('studio');
+}
+
+// ==================== AYAH JOURNEY GAME (114 OFFLINE STAGES V3.8) ====================
+if (!S.game) S.game = { unlocked:1, stars:{}, xp:0, bestStreak:0 };
+let gameCtx = { stage:1, qs:[], qIdx:0, hearts:3, correct:0, streak:0, builtWords:[], poolWords:[] };
+const GAME_CHAPTERS = [
+  { name:'المرحلة ١–٣٧ • جزء عمّ', from:1, to:37 },
+  { name:'المرحلة ٣٨–٥٥ • جزء تبارك وقد سمع', from:38, to:55 },
+  { name:'المرحلة ٥٦–٨٥ • السور الوسطى والمنجيات', from:56, to:85 },
+  { name:'المرحلة ٨٦–١١٤ • تحدي السور الطوال والحفاظ', from:86, to:114 }
+];
+let curGameChapter = 0;
+function getGameRank(xp) {
+  if (xp >= 2500) return '👑 سفير القرآن';
+  if (xp >= 1200) return '🏆 حافظ متميز';
+  if (xp >= 500) return '🌟 قارئ متقن';
+  if (xp >= 150) return '📖 طالب علم مجتهد';
+  return '🌱 بداية الرحلة';
+}
+function seededRand(seed) {
+  let x = Math.sin(seed * 9999.13) * 10000;
+  return x - Math.floor(x);
+}
+function getStageSurahNum(stage) {
+  // Stage 1 starts at Surah 114 (Al-Nas) and goes backward through Juz Amma -> Al-Fatihah/Baqarah!
+  return Math.max(1, Math.min(114, 115 - stage));
+}
+function initAyahGame() {
+  if (!S.game) S.game = { unlocked:1, stars:{}, xp:0, bestStreak:0 };
+  document.getElementById('gameMapView').style.display = 'block';
+  document.getElementById('gamePlayView').style.display = 'none';
+  renderGameMap();
+}
+function renderGameMap() {
+  const g = S.game;
+  const totalStars = Object.values(g.stars || {}).reduce((a, b) => a + b, 0);
+  document.getElementById('gameRankBadge').textContent = getGameRank(g.xp || 0);
+  document.getElementById('gameStatsLine').textContent = `⭐ ${totalStars} نجمة • ⚡ ${g.xp || 0} نقطة • مفتوح حتى مرحلة ${g.unlocked || 1} / 114`;
+  const chTabs = document.getElementById('gameChapterPills');
+  if (chTabs) {
+    chTabs.innerHTML = GAME_CHAPTERS.map((ch, idx) =>
+      `<button class="tafsir-pill ${idx === curGameChapter ? 'active' : ''}" onclick="curGameChapter=${idx};renderGameMap();">${ch.name}</button>`
+    ).join('');
+  }
+  const ch = GAME_CHAPTERS[curGameChapter] || GAME_CHAPTERS[0];
+  const grid = document.getElementById('gameStageGrid');
+  let html = '';
+  for (let st = ch.from; st <= ch.to; st++) {
+    const sNum = getStageSurahNum(st);
+    const meta = DATA.surahs[sNum - 1] || { name:String(sNum) };
+    const unlocked = st <= (g.unlocked || 1);
+    const stars = (g.stars && g.stars[st]) || 0;
+    const isCur = st === (g.unlocked || 1);
+    const cls = !unlocked ? 'locked' : (isCur ? 'current' : (stars > 0 ? 'cleared' : ''));
+    const starStr = stars > 0 ? '⭐'.repeat(stars) : (unlocked ? '▶' : '🔒');
+    html += `<div class="stage-node ${cls}" onclick="${unlocked ? `startGameStage(${st})` : `showToast('أكمل المرحلة ${g.unlocked || 1} أولاً لفتح هذه المرحلة!')`}">
+      <div class="sn-num">${toArNum(st)}</div>
+      <div class="sn-name">${meta.name}</div>
+      <div class="sn-stars">${starStr}</div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+function buildStageQuestions(stage) {
+  const sNum = getStageSurahNum(stage);
+  const meta = DATA.surahs[sNum - 1] || { name:'' };
+  const ayahs = DATA.quranText[String(sNum)] || [];
+  const qs = [];
+  const totalQ = 5;
+  for (let qi = 0; qi < totalQ; qi++) {
+    const seed = stage * 31 + qi * 17 + 7;
+    const aIdx = Math.floor(seededRand(seed) * Math.max(1, ayahs.length));
+    const ay = (ayahs[aIdx] || '').trim();
+    const words = ay.split(/\s+/).filter(Boolean);
+    const modeCycle = qi % 4;
+
+    if (modeCycle === 0 && words.length >= 3) {
+      // Mode 1: Fill the missing word
+      const wIdx = Math.min(words.length - 1, Math.max(0, Math.floor(seededRand(seed + 3) * words.length)));
+      const ans = words[wIdx];
+      const masked = words.map((w, i) => i === wIdx ? '_______' : w).join(' ');
+      const opts = new Set([ans]);
+      let tries = 0;
+      while (opts.size < 4 && tries < 40) {
+        tries++;
+        const rs = Math.max(1, Math.min(114, Math.floor(seededRand(seed + tries * 13) * 114) + 1));
+        const rAyahs = DATA.quranText[String(rs)] || [];
+        const rAy = (rAyahs[Math.floor(seededRand(seed + tries * 5) * rAyahs.length)] || '').split(/\s+/).filter(w => w.length >= 3);
+        if (rAy.length) opts.add(rAy[Math.floor(seededRand(seed + tries * 7) * rAy.length)]);
+      }
+      const arr = Array.from(opts).sort((a, b) => seededRand(seed + a.length) - 0.5);
+      qs.push({ type:'mcq', badge:'🧩 أكمل الكلمة الناقصة', prompt:masked, hint:`من سورة ${meta.name} — آية ${aIdx + 1}`, options:arr, answer:ans });
+    } else if (modeCycle === 1 && words.length >= 3 && words.length <= 8) {
+      // Mode 2: Order the words of the ayah
+      const shuffled = words.map((w, idx) => ({ w, idx })).sort((a, b) => seededRand(seed + a.idx * 19) - 0.5);
+      qs.push({ type:'order', badge:'🔤 رتّب كلمات الآية', prompt:`سورة ${meta.name} • آية ${aIdx + 1}`, hint:`تبدأ بكلمة: «${words[0]}»`, words, shuffled });
+    } else if (modeCycle === 2 && aIdx + 1 < ayahs.length) {
+      // Mode 3: Complete the next ayah
+      const nextAy = (ayahs[aIdx + 1] || '').trim();
+      const opts = new Set([nextAy]);
+      let tries = 0;
+      while (opts.size < 4 && tries < 40) {
+        tries++;
+        const rs = tries < 12 ? sNum : (Math.floor(seededRand(seed + tries * 11) * 114) + 1);
+        const rAyahs = DATA.quranText[String(rs)] || [];
+        if (rAyahs.length) {
+          const cand = (rAyahs[Math.floor(seededRand(seed + tries * 23) * rAyahs.length)] || '').trim();
+          if (cand && cand !== ay && cand !== nextAy) opts.add(cand);
+        }
+      }
+      const arr = Array.from(opts).sort(() => seededRand(seed + 9) - 0.5);
+      qs.push({ type:'mcq', badge:'📖 أكمل الآية التالية', prompt:`﴿ ${ay} ﴾`, hint:`الآية رقم ${aIdx + 2} من سورة ${meta.name}`, options:arr, answer:nextAy });
+    } else {
+      // Mode 4: Identify the Surah
+      const opts = new Set([meta.name]);
+      let tries = 0;
+      while (opts.size < 4 && tries < 40) {
+        tries++;
+        const rs = Math.floor(seededRand(seed + tries * 29) * 114);
+        if (DATA.surahs[rs] && DATA.surahs[rs].name) opts.add(DATA.surahs[rs].name);
+      }
+      const arr = Array.from(opts).sort(() => seededRand(seed + 11) - 0.5);
+      qs.push({ type:'mcq', badge:'🕌 في أي سورة هذه الآية؟', prompt:`﴿ ${ay} ﴾`, hint:`سورة ${meta.type} وعدد آياتها ${meta.ayahs}`, options:arr, answer:meta.name });
+    }
+  }
+  return qs;
+}
+function startGameStage(stage) {
+  const sNum = getStageSurahNum(stage);
+  const meta = DATA.surahs[sNum - 1] || { name:'' };
+  gameCtx = { stage, sName:meta.name, qs:buildStageQuestions(stage), qIdx:0, hearts:3, correct:0, streak:0, builtWords:[], poolWords:[] };
+  document.getElementById('gameMapView').style.display = 'none';
+  document.getElementById('gamePlayView').style.display = 'block';
+  renderGameQuestion();
+}
+function renderGameQuestion() {
+  const q = gameCtx.qs[gameCtx.qIdx];
+  if (!q) { finishGameStage(); return; }
+  document.getElementById('gpStageTitle').textContent = `مرحلة ${toArNum(gameCtx.stage)} • سورة ${gameCtx.sName}`;
+  document.getElementById('gpHearts').textContent = '❤️'.repeat(Math.max(0, gameCtx.hearts)) + '🖤'.repeat(Math.max(0, 3 - gameCtx.hearts));
+  document.getElementById('gpProg').textContent = `سؤال ${toArNum(gameCtx.qIdx + 1)} / ${toArNum(gameCtx.qs.length)}`;
+  const area = document.getElementById('gameQuestionArea');
+  if (q.type === 'mcq') {
+    area.innerHTML = `<div class="badge" style="margin-bottom:8px;">${q.badge}</div>
+      <div class="game-q-prompt">${q.prompt}</div>
+      <div id="gameHintTxt" style="display:none;font-size:12px;color:var(--emerald);font-weight:700;margin-bottom:8px;">💡 ${q.hint}</div>
+      <div>${q.options.map((o, i) => `<button class="game-opt-btn" id="gopt-${i}" onclick="answerGameMCQ(${i})">${o}</button>`).join('')}</div>`;
+  } else {
+    gameCtx.builtWords = [];
+    gameCtx.poolWords = q.shuffled.map((item, idx) => ({ w:item.w, id:idx, used:false }));
+    renderWordOrderUI(q);
+  }
+}
+function renderWordOrderUI(q) {
+  const area = document.getElementById('gameQuestionArea');
+  area.innerHTML = `<div class="badge" style="margin-bottom:8px;">${q.badge}</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">${q.prompt}</div>
+    <div id="gameHintTxt" style="display:none;font-size:12px;color:var(--emerald);font-weight:700;margin-bottom:8px;">💡 ${q.hint}</div>
+    <div class="word-answer-slot" id="wordAnsSlot">${gameCtx.builtWords.length ? gameCtx.builtWords.map((b, i) => `<span class="word-chip active" onclick="removeOrderedWord(${i})">${b.w}</span>`).join('') : '<span style="opacity:0.55;font-size:13px;">اضغط على الكلمات بالترتيب الصحيح...</span>'}</div>
+    <div class="word-bank">${gameCtx.poolWords.map((p, i) => `<button class="word-chip ${p.used ? 'used' : ''}" ${p.used ? 'disabled' : ''} onclick="pickOrderedWord(${i})">${p.w}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px;gap:6px;">
+      <button class="btn btn-primary btn-sm grow" onclick="checkWordOrder()">تحقق من الترتيب ✓</button>
+      <button class="btn btn-sm" onclick="gameCtx.builtWords=[];gameCtx.poolWords.forEach(p=>p.used=false);renderWordOrderUI(gameCtx.qs[gameCtx.qIdx]);">مسح</button>
+    </div>`;
+}
+function pickOrderedWord(i) {
+  const p = gameCtx.poolWords[i];
+  if (!p || p.used) return;
+  p.used = true;
+  gameCtx.builtWords.push(p);
+  renderWordOrderUI(gameCtx.qs[gameCtx.qIdx]);
+}
+function removeOrderedWord(i) {
+  const b = gameCtx.builtWords.splice(i, 1)[0];
+  if (b) b.used = false;
+  renderWordOrderUI(gameCtx.qs[gameCtx.qIdx]);
+}
+function checkWordOrder() {
+  const q = gameCtx.qs[gameCtx.qIdx];
+  const userStr = gameCtx.builtWords.map(b => b.w).join(' ');
+  const rightStr = q.words.join(' ');
+  if (userStr === rightStr) {
+    gameCtx.correct++; gameCtx.streak++;
+    if (navigator.vibrate) navigator.vibrate(25);
+    showToast('✨ أحسنت! ترتيب صحيح تماماً +25 نقطة');
+    gameCtx.qIdx++;
+    setTimeout(renderGameQuestion, 450);
+  } else {
+    gameCtx.hearts--; gameCtx.streak = 0;
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+    showToast('حاول تاني! اضغط «تلميح» لو محتاج مساعدة');
+    if (gameCtx.hearts <= 0) setTimeout(finishGameStage, 500);
+    else { gameCtx.builtWords = []; gameCtx.poolWords.forEach(p => p.used = false); renderWordOrderUI(q); document.getElementById('gpHearts').textContent = '❤️'.repeat(gameCtx.hearts) + '🖤'.repeat(3 - gameCtx.hearts); }
+  }
+}
+function answerGameMCQ(optIdx) {
+  const q = gameCtx.qs[gameCtx.qIdx];
+  const chosen = q.options[optIdx];
+  const btn = document.getElementById('gopt-' + optIdx);
+  document.querySelectorAll('.game-opt-btn').forEach(b => b.disabled = true);
+  if (chosen === q.answer) {
+    if (btn) btn.classList.add('correct');
+    gameCtx.correct++; gameCtx.streak++;
+    if (navigator.vibrate) navigator.vibrate(25);
+    showToast('✓ إجابة صحيحة! +20 نقطة');
+  } else {
+    if (btn) btn.classList.add('wrong');
+    const rIdx = q.options.indexOf(q.answer);
+    const rb = document.getElementById('gopt-' + rIdx);
+    if (rb) rb.classList.add('correct');
+    gameCtx.hearts--; gameCtx.streak = 0;
+    if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+  }
+  setTimeout(() => {
+    if (gameCtx.hearts <= 0) finishGameStage();
+    else { gameCtx.qIdx++; renderGameQuestion(); }
+  }, 750);
+}
+function useGameHint() {
+  const h = document.getElementById('gameHintTxt');
+  if (h) h.style.display = 'block';
+}
+function finishGameStage() {
+  const passed = gameCtx.hearts > 0 && gameCtx.correct >= 3;
+  const stars = !passed ? 0 : (gameCtx.hearts === 3 ? 3 : (gameCtx.hearts === 2 ? 2 : 1));
+  const earnedXp = gameCtx.correct * 20 + (passed ? 30 : 0);
+  if (passed) {
+    S.game.xp = (S.game.xp || 0) + earnedXp;
+    S.game.stars[gameCtx.stage] = Math.max(S.game.stars[gameCtx.stage] || 0, stars);
+    if (gameCtx.stage >= (S.game.unlocked || 1) && gameCtx.stage < 114) S.game.unlocked = gameCtx.stage + 1;
+    saveSettings();
+  }
+  document.getElementById('gameQuestionArea').innerHTML = `<div style="text-align:center;padding:16px 8px;">
+    <div style="font-size:38px;margin-bottom:6px;">${passed ? '🎉' : '💪'}</div>
+    <div style="font-size:18px;font-weight:900;color:var(--gold);margin-bottom:4px;">${passed ? 'ممتاز! اجتزت المرحلة بنجاح' : 'محاولة رائعة — جرّب تاني!'}</div>
+    <div style="font-size:24px;margin:8px 0;">${passed ? '⭐'.repeat(stars) : '☆☆☆'}</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">الإجابات الصحيحة: ${gameCtx.correct} من ${gameCtx.qs.length} • كسبت ${earnedXp} نقطة</div>
+    <div class="row" style="gap:8px;">
+      ${passed && gameCtx.stage < 114 ? `<button class="btn btn-primary grow" onclick="startGameStage(${gameCtx.stage + 1})">المرحلة التالية (${toArNum(gameCtx.stage + 1)}) ←</button>` : `<button class="btn btn-primary grow" onclick="startGameStage(${gameCtx.stage})">إعادة المرحلة ↻</button>`}
+      <button class="btn" onclick="initAyahGame()">خريطة المراحل</button>
+    </div>
+  </div>`;
+  if (passed) { recordWeeklyActivity('stages', 1); renderHasanatTree(); }
+}
+
+// ==================== V3.9 SUITE: FAMILY BATTLE + HASANAT TREE + MOSQUE + STORIES + STATS ====================
+let famCtx = { p1:'اللاعب الأول', p2:'اللاعب الثاني', s1:0, s2:0, turn:0, total:8, cur:0, qs:[], timer:null, sec:15 };
+function switchGameSubTab(sub) {
+  document.getElementById('gameSoloWrap').style.display = (sub === 'solo') ? 'block' : 'none';
+  document.getElementById('gameFamilyWrap').style.display = (sub === 'family') ? 'block' : 'none';
+  document.getElementById('gSub-solo').classList.toggle('active', sub === 'solo');
+  document.getElementById('gSub-family').classList.toggle('active', sub === 'family');
+  if (sub === 'solo') initAyahGame();
+}
+function startFamilyBattle() {
+  famCtx.p1 = (document.getElementById('famP1Name').value || '').trim() || 'اللاعب الأول';
+  famCtx.p2 = (document.getElementById('famP2Name').value || '').trim() || 'اللاعب الثاني';
+  famCtx.total = parseInt(document.getElementById('famRoundsSel').value, 10) || 8;
+  famCtx.s1 = 0; famCtx.s2 = 0; famCtx.cur = 0; famCtx.turn = 0;
+  famCtx.qs = [];
+  for (let i = 0; i < famCtx.total; i++) {
+    const st = Math.floor(Math.random() * 45) + 1;
+    const built = buildStageQuestions(st).filter(q => q.type === 'mcq');
+    if (built.length) famCtx.qs.push(built[Math.floor(Math.random() * built.length)]);
+  }
+  document.getElementById('famSetupCard').style.display = 'none';
+  document.getElementById('famArenaCard').style.display = 'block';
+  renderFamilyTurn();
+}
+function renderFamilyTurn() {
+  clearInterval(famCtx.timer);
+  const q = famCtx.qs[famCtx.cur];
+  const arena = document.getElementById('famArenaCard');
+  if (!q) {
+    const win = famCtx.s1 > famCtx.s2 ? `🏆 الفائز: ${famCtx.p1}!` : (famCtx.s2 > famCtx.s1 ? `🏆 الفائز: ${famCtx.p2}!` : '🤝 تعادل رائع بين البطلين!');
+    arena.innerHTML = `<div style="text-align:center;padding:14px;">
+      <div style="font-size:40px;margin-bottom:6px;">🏆</div>
+      <div style="font-size:19px;font-weight:900;color:var(--gold);margin-bottom:8px;">${win}</div>
+      <div class="row" style="justify-content:center;gap:14px;margin-bottom:14px;font-size:15px;font-weight:800;">
+        <span>${famCtx.p1}: <b style="color:var(--emerald);">${famCtx.s1}</b></span>
+        <span>•</span>
+        <span>${famCtx.p2}: <b style="color:var(--emerald);">${famCtx.s2}</b></span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('famSetupCard').style.display='block';document.getElementById('famArenaCard').style.display='none';">جولة جديدة ↻</button>
+    </div>`;
+    return;
+  }
+  const activeName = famCtx.turn === 0 ? famCtx.p1 : famCtx.p2;
+  famCtx.sec = 15;
+  arena.innerHTML = `<div class="row-between" style="margin-bottom:8px;">
+      <span class="badge">${famCtx.p1}: ${famCtx.s1}</span>
+      <span class="badge" id="famTimerBadge">⏱ 15 ث</span>
+      <span class="badge">${famCtx.p2}: ${famCtx.s2}</span>
+    </div>
+    <div style="text-align:center;font-size:14px;font-weight:900;color:var(--emerald);margin-bottom:8px;">🎯 دور: ${activeName} (جولة ${famCtx.cur + 1}/${famCtx.qs.length})</div>
+    <div class="game-q-prompt">${q.prompt}</div>
+    <div>${q.options.map((o, i) => `<button class="game-opt-btn" id="fopt-${i}" onclick="answerFamilyOpt(${i})">${o}</button>`).join('')}</div>`;
+  famCtx.timer = setInterval(() => {
+    famCtx.sec--;
+    const tb = document.getElementById('famTimerBadge');
+    if (tb) tb.textContent = `⏱ ${famCtx.sec} ث`;
+    if (famCtx.sec <= 0) { clearInterval(famCtx.timer); showToast('⏰ انتهى الوقت!'); famCtx.cur++; famCtx.turn = 1 - famCtx.turn; renderFamilyTurn(); }
+  }, 1000);
+}
+function answerFamilyOpt(i) {
+  clearInterval(famCtx.timer);
+  const q = famCtx.qs[famCtx.cur];
+  const ok = q.options[i] === q.answer;
+  const btn = document.getElementById('fopt-' + i);
+  if (btn) btn.classList.add(ok ? 'correct' : 'wrong');
+  if (ok) { if (famCtx.turn === 0) famCtx.s1 += 10; else famCtx.s2 += 10; showToast('✓ +10 نقاط!'); }
+  else showToast('إجابة خاطئة!');
+  setTimeout(() => { famCtx.cur++; famCtx.turn = 1 - famCtx.turn; renderFamilyTurn(); }, 700);
+}
+
+// HASANAT TREE + WEEKLY STATS
+function getTodayIso() { return new Date().toISOString().slice(0, 10); }
+function recordWeeklyActivity(field, delta) {
+  if (!S.weeklyLog) S.weeklyLog = {};
+  const d = getTodayIso();
+  if (!S.weeklyLog[d]) S.weeklyLog[d] = { prayers:0, pages:0, sebha:0, stages:0 };
+  S.weeklyLog[d][field] = (S.weeklyLog[d][field] || 0) + delta;
+  saveSettings();
+}
+function renderHasanatTree() {
+  const treeBox = document.getElementById('hasanatTreeVisual');
+  const lblEl = document.getElementById('hasanatTreeStageLbl');
+  const subEl = document.getElementById('hasanatTreeSub');
+  if (!treeBox) return;
+  const donePrayers = Object.values((S.tracker && S.tracker.done) || {}).filter(Boolean).length;
+  const log = (S.weeklyLog && S.weeklyLog[getTodayIso()]) || {};
+  const score = donePrayers * 12 + Math.min(30, (log.pages || 0) * 10) + Math.min(20, Math.floor((S.sebhaTotal || 0) / 33) * 5) + Math.min(20, (log.stages || 0) * 10);
+  const stages = [
+    { min:0, ic:'🌱', name:'بذرة طيبة', tip:'صلِّ فرضاً أو اذكر الله لتنمو غرستك اليوم' },
+    { min:20, ic:'🌿', name:'شتلة خضراء', tip:'بداية مباركة! أضف صفحة قرآن أو أذكارك' },
+    { min:45, ic:'🌳', name:'شجرة يافعة', tip:'ما شاء الله! استمر لتزهر شجرة حسناتك' },
+    { min:75, ic:'🌸', name:'شجرة مزهرة', tip:'قربت من القمة! بارك الله في يومك' },
+    { min:100, ic:'🍎', name:'شجرة مثمرة مباركة', tip:'أتممت يومك بنور وطاعة — تقبل الله منك!' }
+  ];
+  let st = stages[0];
+  for (const s of stages) if (score >= s.min) st = s;
+  treeBox.textContent = st.ic;
+  if (lblEl) lblEl.textContent = `${st.name} (${Math.min(100, score)}%)`;
+  if (subEl) subEl.textContent = st.tip;
+}
+
+// MOSQUE / KHUSHU MODE
+let mosqueTimerInt = null, mosqueSecLeft = 900;
+function openMosqueMode() {
+  document.getElementById('mosqueModal').classList.add('open');
+  updateMosqueTimerDisp();
+}
+function closeMosqueMode() {
+  clearInterval(mosqueTimerInt); mosqueTimerInt = null;
+  document.getElementById('mosqueModal').classList.remove('open');
+}
+function startMosqueKhushuTimer() {
+  if (mosqueTimerInt) { clearInterval(mosqueTimerInt); mosqueTimerInt = null; document.getElementById('mosqueTimerBtn').textContent = '▶ بدء مؤقت الخشوع (15 د)'; return; }
+  mosqueSecLeft = 900;
+  document.getElementById('mosqueTimerBtn').textContent = '⏹ إيقاف المؤقت';
+  mosqueTimerInt = setInterval(() => {
+    mosqueSecLeft--;
+    updateMosqueTimerDisp();
+    if (mosqueSecLeft <= 0) { clearInterval(mosqueTimerInt); mosqueTimerInt = null; showToast('🕌 انتهى وقت الخشوع — لا تنسَ أذكار بعد الصلاة'); }
+  }, 1000);
+}
+function updateMosqueTimerDisp() {
+  const el = document.getElementById('mosqueTimerDisp');
+  if (!el) return;
+  const m = Math.floor(mosqueSecLeft / 60), s = mosqueSecLeft % 60;
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// PROPHET STORIES & SEERAH OFFLINE
+const PROPHET_STORIES = [
+  { id:'adam', cat:'الأنبياء', title:'سيدنا آدم عليه السلام — أبو البشر', body:'خلق الله آدم بيده ونفخ فيه من روحه وأسجد له الملائكة تكريماً للعلم الذي علّمه إياه. ثم ابتُلي بوسوسة إبليس فأكل من الشجرة، فسارع إلى التوبة والندم وتلقّى من ربه كلمات التوبة فتاب الله عليه وجعله خليفة في الأرض.', lesson:'المؤمن إذا أخطأ لا ييأس بل يسارع إلى التوبة والاستغفار كآدم عليه السلام.', q:'بماذا فضّل الله آدم عليه السلام على الملائكة؟', opts:['بالعلم ومعرفة الأسماء','بالقوة الجسدية','بكثرة المال'], ans:0 },
+  { id:'nuh', cat:'الأنبياء', title:'سيدنا نوح عليه السلام — شيخ المرسلين', body:'دعا نوح قومه إلى توحيد الله 950 عاماً سراً وجهاراً، فلم يؤمن معه إلا قليل. أمره الله بصنع السفينة في الصحراء فكان قومه يسخرون منه، حتى جاء أمر الله بالطوفان فأنجى الله نوحاً والمؤمنين وأغرق الظالمين.', lesson:'الثبات على الحق والصبر الطويل عاقبته النصر والنجاة بإذن الله.', q:'كم سنة لبث سيدنا نوح يدعو قومه؟', opts:['500 سنة','950 سنة','300 سنة'], ans:1 },
+  { id:'ibrahim', cat:'الأنبياء', title:'سيدنا إبراهيم عليه السلام — خليل الرحمن', body:'حطّم الأصنام بالحجة والعقل ليثبت لقومه أنها لا تنفع ولا تضر، فألقوه في النار فجعلها الله برداً وسلاماً عليه. وابتُلي بذبح ابنه إسماعيل فاستسلما لأمر الله ففداه الله بذبح عظيم، وبنيا معاً الكعبة المشرفة.', lesson:'التوكل التام على الله والتسليم لأمره يحوّل المحن إلى منح عظيمة.', q:'من الذي شارك سيدنا إبراهيم في رفع قواعد الكعبة؟', opts:['إسحاق عليه السلام','إسماعيل عليه السلام','لوط عليه السلام'], ans:1 },
+  { id:'yusuf', cat:'الأنبياء', title:'سيدنا يوسف عليه السلام — أحسن القصص', body:'ألقاه إخوته في البئر حسداً ثم بِيع بثمن بخس وابتُلي في بيت العزيز والسجن، فصبر وعفّ نفسه، حتى مكّنه الله على خزائن مصر، وعندما جاءه إخوته محتاجين عفا عنهم وقال: لا تثريب عليكم اليوم يغفر الله لكم.', lesson:'مع الصبر والعفة يأتي التمكين، والعفو عند المقدرة من شيم الكرام.', q:'ماذا قال يوسف لإخوته لما عرفوه في مصر؟', opts:['لا تثريب عليكم اليوم','اخرجوا من مصر','لن أسامحكم'], ans:0 },
+  { id:'musa', cat:'الأنبياء', title:'سيدنا موسى عليه السلام — كليم الله', body:'نجّاه الله وهو رضيع في اليم وتربّى في قصر فرعون نفسه! ثم أرسله الله بآية العصا واليد البيضاء لدعوة فرعون وإنقاذ بني إسرائيل. وعند البحر ظن قومه الهلاك فقال بثقة: كلا إن معي ربي سيهدين، فانفلق البحر ونجوا.', lesson:'اليقين بمعية الله يفتح لك طريقاً حتى وسط البحر المغلق.', q:'ماذا قال موسى عليه السلام عند البحر؟', opts:['إنا لمدركون','كلا إن معي ربي سيهدين','لن نعود إلى مصر'], ans:1 },
+  { id:'badr', cat:'السيرة', title:'غزوة بدر الكبرى — يوم الفرقان', body:'وقعت في 17 رمضان سنة 2 هـ، وكان المسلمون 313 رجلاً فقط أمام جيش قريش الذي تجاوز الألف. ألحّ النبي ﷺ في الدعاء لربه، فأمدّ الله المؤمنين بالملائكة وحققوا نصراً تاريخياً أعزّ الله به الإسلام.', lesson:'النصر من عند الله بالتوكل والدعاء والإخلاص لا بكثرة العدد وحده.', q:'في أي شهر وقعت غزوة بدر الكبرى؟', opts:['شوال','رمضان','محرم'], ans:1 },
+  { id:'hijrah', cat:'السيرة', title:'الهجرة النبوية الشريفة — بناء الأمة', body:'خرج النبي ﷺ مع صاحبه أبي بكر الصديق إلى غار ثور، ولما وصل المشركون لباب الغار قال له النبي ﷺ مطمئناً: لا تحزن إن الله معنا. واستقبله أهل المدينة بالفرح وبنى المسجد النبوي وآخى بين المهاجرين والأنصار.', lesson:'حسن التخطيط مع صدق التوكل على الله يصنعان أعظم التحولات.', q:'من كان رفيق النبي ﷺ في غار ثور؟', opts:['عمر بن الخطاب','أبو بكر الصديق','علي بن أبي طالب'], ans:1 },
+  { id:'fath', cat:'السيرة', title:'فتح مكة المكرمة — العفو الأعظم', body:'في رمضان سنة 8 هـ دخل النبي ﷺ مكة فاتحاً متواضعاً خافضاً رأسه شكراً لله، وحطّم الأصنام حول الكعبة، ثم جمع قريشاً الذين آذوه وأخرجوه وقال لهم: اذهبوا فأنتم الطلقاء، فدخل الناس في دين الله أفواجاً.', lesson:'التواضع عند النصر والرحمة بالناس هما أعظم أسباب فتح القلوب.', q:'ماذا قال النبي ﷺ لأهل مكة يوم الفتح؟', opts:['اذهبوا فأنتم الطلقاء','ادفعوا الفدية','اخرجوا من مكة'], ans:0 }
+];
+let curStoryIdx = 0;
+function renderStoriesHub() {
+  const pills = document.getElementById('storiesPills');
+  const box = document.getElementById('storyContentBox');
+  if (!pills || !box) return;
+  pills.innerHTML = PROPHET_STORIES.map((st, i) =>
+    `<button class="tafsir-pill ${i === curStoryIdx ? 'active' : ''}" onclick="curStoryIdx=${i};renderStoriesHub();">${st.cat === 'السيرة' ? '🕌' : '📖'} ${st.title.split('—')[0].trim()}</button>`
+  ).join('');
+  const s = PROPHET_STORIES[curStoryIdx] || PROPHET_STORIES[0];
+  box.innerHTML = `<div class="badge" style="margin-bottom:6px;">${s.cat} • متاح أوفلاين</div>
+    <div style="font-size:16.5px;font-weight:900;color:var(--gold);margin-bottom:8px;">${s.title}</div>
+    <div style="font-size:14.5px;line-height:1.95;margin-bottom:10px;">${s.body}</div>
+    <div style="background:var(--emerald-dim);border-right:3px solid var(--emerald);padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:12px;">💡 الدرس المستفاد: ${s.lesson}</div>
+    <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;">✅ سؤال سريع على القصة: ${s.q}</div>` +
+    s.opts.map((o, idx) => `<button class="btn btn-sm" style="width:100%;justify-content:flex-start;margin-bottom:6px;" onclick="showToast(${idx === s.ans ? "'🎉 إجابة صحيحة! أحسنت'" : "'جرّب إجابة تانية!'"})">${o}</button>`).join('');
+}
+
+// WEEKLY & RAMADAN STATS
+function renderWeeklyStats() {
+  const barsBox = document.getElementById('weeklyBarsBox');
+  const sumBox = document.getElementById('weeklySummaryCards');
+  if (!barsBox || !sumBox) return;
+  const daysAr = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const log = S.weeklyLog || {};
+  let totP = 0, totPg = 0, totSt = 0;
+  let barsHtml = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    const rec = log[iso] || {};
+    const val = (rec.prayers || 0) * 15 + (rec.pages || 0) * 10 + (rec.stages || 0) * 15;
+    totP += rec.prayers || 0; totPg += rec.pages || 0; totSt += rec.stages || 0;
+    const h = Math.max(12, Math.min(100, val));
+    barsHtml += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+      <div style="height:92px;width:100%;display:flex;align-items:flex-end;justify-content:center;">
+        <div style="width:68%;height:${h}%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--emerald),var(--gold));"></div>
+      </div>
+      <span style="font-size:10px;color:var(--muted);font-weight:700;">${daysAr[d.getDay()]}</span>
+    </div>`;
+  }
+  barsBox.innerHTML = barsHtml;
+  const totalStars = Object.values((S.game && S.game.stars) || {}).reduce((a, b) => a + b, 0);
+  sumBox.innerHTML = `
+    <div class="stat-mini-box"><div class="sm-v">${S.khatmah ? S.khatmah.currentPage : 1}</div><div class="sm-l">صفحات الختمة</div></div>
+    <div class="stat-mini-box"><div class="sm-v">${S.sebhaTotal || 0}</div><div class="sm-l">إجمالي التسبيح</div></div>
+    <div class="stat-mini-box"><div class="sm-v">${totalStars} ⭐</div><div class="sm-l">نجوم لعبة الآيات</div></div>
+    <div class="stat-mini-box"><div class="sm-v">${S.khatmah ? (S.khatmah.streak || 1) : 1} 🔥</div><div class="sm-l">أيام الاستمرار</div></div>`;
 }
 function flipMushafPage(delta) {
   if (S.mushafPaged === false) { changeSurah(delta); return; }
@@ -2397,11 +3079,66 @@ const MUTASHABIHAT_QUIZ = [
 function onHifzSurahChange() { hifzSurah = parseInt(document.getElementById('hifzSurahSelect').value, 10) || 1; hifzHideStep = 0; renderHifz(); }
 function setHifzMode(m) {
   hifzMode = m;
-  ['hide','rep','sarda','muta','taj'].forEach(k => {
+  ['hide','rep','sarda','muta','voice','taj'].forEach(k => {
     const el = document.getElementById('hm-' + k);
     if (el) el.classList.toggle('active', k === m);
   });
   renderHifz();
+}
+let voiceAyahIdx = 0, voiceRecog = null, voiceListening = false;
+function startVoiceRecitation() {
+  const ayahs = DATA.quranText[String(hifzSurah)] || [];
+  const target = ayahs[voiceAyahIdx] || '';
+  const stEl = document.getElementById('voiceRecStatus');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    if (stEl) stEl.textContent = 'الميكروفون غير مدعوم في هذا المتصفح — يمكنك كتابة الآية بالأسفل للتحقق الفوري.';
+    return;
+  }
+  if (voiceListening && voiceRecog) { try { voiceRecog.stop(); } catch (e) {} voiceListening = false; return; }
+  try {
+    voiceRecog = new SR();
+    voiceRecog.lang = 'ar-SA';
+    voiceRecog.interimResults = false;
+    voiceRecog.maxAlternatives = 1;
+    voiceListening = true;
+    if (stEl) stEl.textContent = '🎙️ استمع الآن... اقرأ الآية بصوت واضح';
+    voiceRecog.onresult = e => {
+      voiceListening = false;
+      const spoken = (e.results && e.results[0] && e.results[0][0]) ? e.results[0][0].transcript : '';
+      const inp = document.getElementById('voiceManualInput');
+      if (inp) inp.value = spoken;
+      evaluateVoiceRecitation(target, spoken);
+    };
+    voiceRecog.onerror = () => {
+      voiceListening = false;
+      if (stEl) stEl.textContent = 'لم يتم التقاط صوت — تأكد من إذن الميكروفون أو اكتب الآية بالأسفل للتحقق.';
+    };
+    voiceRecog.onend = () => { voiceListening = false; };
+    voiceRecog.start();
+  } catch (e) {
+    voiceListening = false;
+    if (stEl) stEl.textContent = 'تعذر فتح الميكروفون — استخدم مربع التسميع الكتابي بالأسفل.';
+  }
+}
+function evaluateVoiceRecitation(target, spoken) {
+  const resBox = document.getElementById('voiceDiffBox');
+  const stEl = document.getElementById('voiceRecStatus');
+  if (!resBox) return;
+  const tWords = target.trim().split(/\s+/).filter(Boolean);
+  const sNorm = stripTashkeel(spoken).split(/\s+/).filter(Boolean);
+  const sSet = new Set(sNorm);
+  let matched = 0;
+  const html = tWords.map((w, idx) => {
+    const nw = stripTashkeel(w);
+    const ok = sSet.has(nw) || (sNorm[idx] && sNorm[idx] === nw);
+    if (ok) matched++;
+    return `<span style="padding:2px 6px;border-radius:7px;margin:2px;display:inline-block;background:${ok ? 'var(--emerald-dim)' : 'rgba(217,67,67,0.16)'};color:${ok ? 'var(--emerald)' : '#C83A3A'};font-weight:800;">${w}</span>`;
+  }).join(' ');
+  const pct = tWords.length ? Math.round((matched / tWords.length) * 100) : 0;
+  if (stEl) stEl.textContent = pct >= 85 ? `🎉 ممتاز! نسبة التطابق ${pct}%` : `نسبة التطابق ${pct}% — الكلمات الحمراء تحتاج مراجعة`;
+  resBox.innerHTML = `<div style="font-family:var(--font-quran);font-size:21px;line-height:2.1;text-align:center;">${html}</div>`;
+  if (pct >= 80) recordWeeklyActivity('pages', 1);
 }
 function launchMuallimReciter(recId) {
   S.reciter = recId; saveSettings();
@@ -2416,6 +3153,29 @@ function renderHifz() {
   const ayahs = DATA.quranText[String(hifzSurah)] || [];
   const box = document.getElementById('hifzContainer');
   document.getElementById('hifzStatsBadge').textContent = `${(S.hifz.memorized || []).length} محفوظ`;
+  if (hifzMode === 'voice') {
+    voiceAyahIdx = Math.max(0, Math.min(ayahs.length - 1, voiceAyahIdx));
+    const curA = ayahs[voiceAyahIdx] || '';
+    box.innerHTML = `<div style="text-align:center;padding:6px;">
+      <div class="row-between" style="margin-bottom:8px;">
+        <button class="btn btn-xs" onclick="voiceAyahIdx=Math.max(0,voiceAyahIdx-1);renderHifz();">السابقة →</button>
+        <span class="badge">آية ${toArNum(voiceAyahIdx + 1)} من ${toArNum(ayahs.length)}</span>
+        <button class="btn btn-xs" onclick="voiceAyahIdx=Math.min(${ayahs.length - 1},voiceAyahIdx+1);renderHifz();">← التالية</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">اقرأ الآية غيباً بصوتك، وسيكشف التطبيق الكلمات الصحيحة باللون الأخضر والمفقودة بالأحمر</div>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:8px;padding:12px;" onclick="startVoiceRecitation()">🎤 ابدأ التسميع الصوتي الآن</button>
+      <div id="voiceRecStatus" style="font-size:12px;color:var(--gold);font-weight:800;margin-bottom:8px;">جاهز للتسميع</div>
+      <div id="voiceDiffBox" style="padding:10px;border-radius:14px;background:var(--card2);border:1px dashed var(--border);margin-bottom:10px;">
+        <span style="font-size:12.5px;color:var(--muted);">الآية مخفية للاختبار — ابدأ التسميع أو اضغط «كشف الآية»</span>
+      </div>
+      <textarea id="voiceManualInput" rows="2" placeholder="أو اكتب ما تحفظه هنا للتحقق بدون ميكروفون..." style="margin-bottom:6px;"></textarea>
+      <div class="row" style="gap:6px;">
+        <button class="btn btn-emerald btn-sm grow" onclick="evaluateVoiceRecitation((DATA.quranText[String(hifzSurah)]||[])[voiceAyahIdx]||'', document.getElementById('voiceManualInput').value)">✓ تحقق من التسميع</button>
+        <button class="btn btn-sm" onclick="document.getElementById('voiceDiffBox').innerHTML='<div style=\\'font-family:var(--font-quran);font-size:21px;line-height:2;\\'>'+((DATA.quranText[String(hifzSurah)]||[])[voiceAyahIdx]||'')+'</div>'">👁 كشف</button>
+      </div>
+    </div>`;
+    return;
+  }
   if (hifzMode === 'hide') {
     const frac = [0, 0.3, 0.65, 1.0][hifzHideStep % 4];
     const lbl = ['إظهار كامل', 'إخفاء 30%', 'إخفاء 65%', 'إخفاء كامل'][hifzHideStep % 4];
@@ -3057,6 +3817,7 @@ function initApp() {
   syncNativePrefs();
   updatePrayerDashboard();
   renderPrayerTracker();
+  renderHasanatTree();
   setInterval(updatePrayerDashboard, 1000);
   loadSurah(curSurah);
   onHifzSurahChange();
