@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ECF1EF">
-<title>صلاتي وأذكاري</title>
+<title>نور الوحي</title>
 <style>
 /* ===== SAKINAH v3.6 DESIGN SYSTEM (Material You / One UI Frosted Sky + Pastel Cards) ===== */
 :root, body[data-theme="sakinah"]{
@@ -208,84 +208,115 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 }
 .paper-dot.active{border-color:var(--gold);color:#0A1F17;background:var(--gold2);}
 
-/* MUSHAF PAPER FRAME & BOOK PAGES V3.7 */
+/* ROYAL MADINAH MUSHAF REDESIGN V4.3 */
 .mushaf-frame{
-  border-radius:22px;padding:14px 12px 16px;margin-bottom:12px;position:relative;
-  transition:background .2s,color .2s;box-shadow:var(--shadow);
+  border-radius:20px;padding:0;margin-bottom:12px;position:relative;overflow:hidden;
+  transition:background .25s,color .25s;
+  box-shadow:0 10px 28px rgba(34,26,12,0.14), 0 2px 6px rgba(34,26,12,0.08);
 }
 .mushaf-frame.paper-cream{
-  background:radial-gradient(circle at 50% 0%,#FFFDF7 0%,var(--paper-bg) 72%,#F2E8D0 100%);
-  color:var(--paper-text);border:2px solid var(--paper-border);
+  background:linear-gradient(180deg,#FDF9F0 0%,#F7EFE0 52%,#F3E7CF 100%);
+  color:#1E1912;border:2px solid #C6A45C;
 }
 .mushaf-frame.paper-emerald{
-  background:radial-gradient(circle at 50% 0%,#0E382C 0%,#07221B 80%);
-  color:#F5F0E1;border:2px solid rgba(229,193,88,0.34);
+  background:radial-gradient(circle at 50% 0%,#103E30 0%,#072119 85%);
+  color:#F6F0E0;border:2px solid rgba(229,193,88,0.45);
 }
 .mushaf-frame.paper-oled{
-  background:#000000;color:#EDEAE0;border:2px solid rgba(229,193,88,0.22);
+  background:linear-gradient(180deg,#080A09 0%,#000000 100%);
+  color:#EDE8DB;border:2px solid rgba(229,193,88,0.28);
 }
+.madinah-top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,#EFE5CE,#E4D6B5);
+  padding:8px 12px;border-bottom:1.5px solid #C7AD76;color:#2E2311;
+}
+.paper-emerald .madinah-top-bar,.paper-oled .madinah-top-bar{
+  background:linear-gradient(180deg,#0E3126,#09221A);
+  border-color:rgba(229,193,88,0.32);color:var(--gold2);
+}
+.madinah-menu-btn{
+  background:rgba(255,252,244,0.82);border:1px solid #BEA268;border-radius:9px;
+  padding:4px 10px;font-size:14px;font-weight:900;color:#2E2311;cursor:pointer;
+}
+.paper-emerald .madinah-menu-btn,.paper-oled .madinah-menu-btn{
+  background:rgba(229,193,88,0.12);border-color:rgba(229,193,88,0.38);color:var(--gold2);
+}
+.madinah-top-info{font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px;}
 .mushaf-inner-sheet{
-  position:relative;border-radius:16px;padding:12px 12px 14px;
+  position:relative;margin:10px;border-radius:14px;padding:16px 15px 12px;
   min-height:56vh;display:flex;flex-direction:column;justify-content:space-between;
 }
-.mushaf-frame.book-mode .mushaf-inner-sheet{
-  border:1.5px solid rgba(158,114,11,0.38);
-  box-shadow:inset 0 0 0 3px rgba(158,114,11,0.08);
+.mushaf-frame.paper-cream .mushaf-inner-sheet{
+  background:linear-gradient(90deg,rgba(181,146,76,0.08) 0%,rgba(255,253,248,0.72) 6%,rgba(255,253,248,0.72) 94%,rgba(181,146,76,0.10) 100%);
+  border:1.5px solid #B8934A;
+  box-shadow:inset 0 0 0 4px rgba(253,249,240,0.9), inset 0 0 0 5.5px rgba(184,147,74,0.42);
 }
-.paper-emerald.book-mode .mushaf-inner-sheet,.paper-oled.book-mode .mushaf-inner-sheet{
-  border-color:rgba(229,193,88,0.38);
-  box-shadow:inset 0 0 0 3px rgba(229,193,88,0.07);
+.paper-emerald .mushaf-inner-sheet,.paper-oled .mushaf-inner-sheet{
+  border:1.5px solid rgba(229,193,88,0.45);
+  box-shadow:inset 0 0 0 4px rgba(7,33,25,0.65), inset 0 0 0 5.5px rgba(229,193,88,0.22);
 }
-.mushaf-corner{position:absolute;font-size:11px;opacity:0.55;pointer-events:none;line-height:1;}
-.mushaf-corner.tl{top:4px;left:6px;} .mushaf-corner.tr{top:4px;right:6px;}
-.mushaf-corner.bl{bottom:4px;left:6px;} .mushaf-corner.br{bottom:4px;right:6px;}
-.mushaf-page-footer{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin-top:14px;padding-top:10px;border-top:1px dashed rgba(158,114,11,0.28);
-}
+.mushaf-corner{position:absolute;font-size:12px;color:#B8934A;opacity:0.85;pointer-events:none;line-height:1;}
+.mushaf-corner.tl{top:6px;left:8px;} .mushaf-corner.tr{top:6px;right:8px;}
+.mushaf-corner.bl{bottom:6px;left:8px;} .mushaf-corner.br{bottom:6px;right:8px;}
+.mushaf-page-footer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding-top:10px;}
 .mushaf-page-medallion{
   display:inline-flex;align-items:center;justify-content:center;
   padding:4px 16px;border-radius:999px;font-size:12px;font-weight:800;
-  border:1.5px solid rgba(158,114,11,0.45);background:rgba(158,114,11,0.1);
+  border:1.5px solid #B8934A;background:rgba(184,147,74,0.12);color:#5A3F0C;
 }
 .paper-emerald .mushaf-page-medallion,.paper-oled .mushaf-page-medallion{
-  border-color:rgba(229,193,88,0.5);background:rgba(229,193,88,0.12);color:var(--gold2);
+  border-color:rgba(229,193,88,0.55);background:rgba(229,193,88,0.12);color:var(--gold2);
 }
-.mushaf-pager-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;
-}
-.page-jump-wrap{display:flex;align-items:center;gap:8px;margin-top:8px;}
-.page-jump-slider{flex:1;accent-color:var(--gold);}
-@keyframes pageFlipFade{from{opacity:0.35;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-.page-anim{animation:pageFlipFade .22s ease-out;}
+.mushaf-pager-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;}
+.page-jump-wrap{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.page-jump-slider{flex:1;accent-color:#B8934A;}
+@keyframes pageFlipFade{from{opacity:0.3;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.page-anim{animation:pageFlipFade .24s ease-out;}
 .offline-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border-soft);}
 .offline-row:last-child{border-bottom:none;}
 .offline-pill-ok{background:var(--emerald-dim);color:var(--emerald);border:1px solid var(--emerald);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
 .offline-pill-wait{background:var(--gold-dim);color:var(--gold);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
-
-/* MADINAH MUSHAF / AYAT STYLE V3.8 */
-.mushaf-frame.paper-cream{background:#FFFFFF;color:#141414;border:1.5px solid #D5C9A8;padding:0;overflow:hidden;}
-.mushaf-frame.paper-emerald,.mushaf-frame.paper-oled{padding:0;overflow:hidden;}
-.madinah-top-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#E8E0C8,#DCD2B4);padding:7px 12px;border-bottom:1px solid #C8BC9A;color:#2E2616;}
-.paper-emerald .madinah-top-bar,.paper-oled .madinah-top-bar{background:#0E2C23;border-color:rgba(229,193,88,0.28);color:var(--gold2);}
-.madinah-menu-btn{background:rgba(255,255,255,0.65);border:1px solid #BFB390;border-radius:7px;padding:4px 9px;font-size:14px;font-weight:900;color:#2E2616;cursor:pointer;}
-.madinah-top-info{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;}
-.mushaf-frame.book-mode .mushaf-inner-sheet{border:none;box-shadow:none;padding:12px 14px 8px;min-height:54vh;}
-.ayah-inline.selected-ayah,.ayah-block.selected-ayah{background:rgba(155,205,232,0.42)!important;border-radius:6px;}
-.paper-emerald .ayah-inline.selected-ayah,.paper-oled .ayah-inline.selected-ayah{background:rgba(70,155,205,0.3)!important;}
-.madinah-arabesque-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:6px 0;border-top:2px double #7A633C;border-bottom:2px double #7A633C;background:repeating-linear-gradient(90deg,rgba(122,99,60,0.08) 0 10px,rgba(122,99,60,0.02) 10px 20px);}
-.madinah-orn-line{color:#7A633C;font-size:11px;letter-spacing:3px;opacity:0.85;}
-.madinah-page-num{background:#FFFFFF;border:1.5px solid #7A633C;border-radius:8px;padding:2px 16px;font-size:14px;font-weight:900;color:#2A1F0E;}
-.paper-emerald .madinah-page-num,.paper-oled .madinah-page-num{background:#09211A;color:var(--gold2);border-color:var(--gold);}
-.madinah-dock{background:linear-gradient(180deg,#E6DEC5,#D5CAA8);border-top:1px solid #C4B792;padding:8px 10px 10px;color:#262014;}
-.paper-emerald .madinah-dock,.paper-oled .madinah-dock{background:#0D2920;border-color:rgba(229,193,88,0.25);color:var(--text);}
+.ayah-inline.selected-ayah,.ayah-block.selected-ayah{background:rgba(56,163,219,0.22)!important;border-radius:8px;box-shadow:0 0 0 2px rgba(56,163,219,0.18);}
+.paper-emerald .ayah-inline.selected-ayah,.paper-oled .ayah-inline.selected-ayah{background:rgba(70,175,230,0.28)!important;}
+.madinah-arabesque-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:6px 8px;
+  border-top:1px solid rgba(184,147,74,0.45);border-bottom:1px solid rgba(184,147,74,0.45);
+  background:linear-gradient(90deg,transparent,rgba(184,147,74,0.12),transparent);
+}
+.madinah-orn-line{color:#A67E32;font-size:11px;letter-spacing:4px;opacity:0.9;}
+.madinah-page-num{
+  background:linear-gradient(135deg,#FDF8EC,#EFE3C6);border:1.5px solid #B8934A;border-radius:999px;
+  padding:2px 18px;font-size:13.5px;font-weight:900;color:#4B350B;
+  box-shadow:0 2px 6px rgba(138,101,31,0.14);
+}
+.paper-emerald .madinah-page-num,.paper-oled .madinah-page-num{background:#0A261D;color:var(--gold2);border-color:var(--gold);}
+.madinah-dock{
+  background:linear-gradient(180deg,#EFE5CC,#E2D3B0);border-top:1.5px solid #C6AD76;
+  padding:9px 10px 11px;color:#2A2010;
+}
+.paper-emerald .madinah-dock,.paper-oled .madinah-dock{background:#0B251D;border-color:rgba(229,193,88,0.28);color:var(--text);}
 .madinah-dock-audio{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
-.md-audio-btn{width:40px;height:36px;border-radius:8px;border:1px solid #B9AC88;background:#D6CCA8;color:#2A2214;font-size:15px;font-weight:900;cursor:pointer;}
-.md-reciter-pill{flex:1;height:36px;border-radius:8px;border:1px solid #B9AC88;background:#D6CCA8;color:#2A2214;font-size:12.5px;font-weight:800;padding:0 10px;text-align:right;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.paper-emerald .md-audio-btn,.paper-emerald .md-reciter-pill,.paper-oled .md-audio-btn,.paper-oled .md-reciter-pill{background:#12382B;border-color:rgba(229,193,88,0.3);color:var(--gold2);}
+.md-audio-btn{
+  width:42px;height:38px;border-radius:10px;border:1px solid #B89B62;
+  background:linear-gradient(180deg,#FAF4E4,#E8D9B5);color:#2A2010;font-size:15px;font-weight:900;cursor:pointer;
+  box-shadow:0 2px 5px rgba(90,65,20,0.10);
+}
+.md-reciter-pill{
+  flex:1;height:38px;border-radius:10px;border:1px solid #B89B62;
+  background:linear-gradient(180deg,#FAF4E4,#ECE0C2);color:#2A2010;font-size:12.5px;font-weight:800;
+  padding:0 11px;text-align:right;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.paper-emerald .md-audio-btn,.paper-emerald .md-reciter-pill,.paper-oled .md-audio-btn,.paper-oled .md-reciter-pill{
+  background:#11362A;border-color:rgba(229,193,88,0.35);color:var(--gold2);
+}
 .madinah-dock-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
-.md-act-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px;border-radius:10px;border:1px solid #C2B692;background:rgba(255,255,255,0.45);color:#262014;font-size:11.5px;font-weight:800;cursor:pointer;}
-.paper-emerald .md-act-btn,.paper-oled .md-act-btn{background:rgba(255,255,255,0.06);border-color:rgba(229,193,88,0.22);color:var(--text);}
+.md-act-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:7px 4px;border-radius:11px;border:1px solid #C6AE7A;
+  background:rgba(255,252,244,0.68);color:#2B2010;font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.paper-emerald .md-act-btn,.paper-oled .md-act-btn{background:rgba(255,255,255,0.06);border-color:rgba(229,193,88,0.24);color:var(--text);}
 .md-ic{font-size:16px;line-height:1;}
 
 /* AYAH JOURNEY GAME V3.8 */
@@ -311,28 +342,42 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 .sm-v{font-size:20px;font-weight:900;color:var(--gold);}
 .sm-l{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700;}
 .surah-banner{
-  border:2px solid currentColor;border-radius:16px;padding:10px 12px;text-align:center;
-  margin-bottom:12px;position:relative;
+  border:2px solid #C8A24A;border-radius:14px;padding:10px 14px;text-align:center;
+  margin-bottom:12px;position:relative;overflow:hidden;
+  box-shadow:inset 0 0 0 3px rgba(229,193,88,0.18), 0 4px 12px rgba(13,58,43,0.14);
 }
-.paper-cream .surah-banner{border-color:#9E720B;background:rgba(158,114,11,0.08);}
-.paper-emerald .surah-banner,.paper-oled .surah-banner{border-color:rgba(229,193,88,0.55);background:rgba(229,193,88,0.07);}
-.surah-banner-title{font-family:var(--font-quran);font-size:25px;font-weight:700;line-height:1.3;}
-.paper-cream .surah-banner-title{color:#6E4B03;}
+.paper-cream .surah-banner{
+  background:linear-gradient(90deg,#104433 0%,#0B3124 50%,#104433 100%);
+  border-color:#CFA84E;color:#FDF7E5;
+}
+.paper-emerald .surah-banner,.paper-oled .surah-banner{
+  background:linear-gradient(90deg,rgba(229,193,88,0.16) 0%,rgba(229,193,88,0.06) 50%,rgba(229,193,88,0.16) 100%);
+  border-color:rgba(229,193,88,0.65);
+}
+.surah-banner::before,.surah-banner::after{
+  content:'❖';position:absolute;top:50%;transform:translateY(-50%);
+  color:#E5C158;font-size:15px;opacity:0.9;
+}
+.surah-banner::before{right:12px;}
+.surah-banner::after{left:12px;}
+.surah-banner-title{font-family:var(--font-quran);font-size:25px;font-weight:700;line-height:1.35;}
+.paper-cream .surah-banner-title{color:#F9E5A5;}
 .paper-emerald .surah-banner-title,.paper-oled .surah-banner-title{color:var(--gold2);}
-.surah-banner-meta{font-size:11.5px;opacity:0.78;margin-top:2px;}
+.surah-banner-meta{font-size:11.5px;opacity:0.86;margin-top:2px;color:#E6DEC5;}
 .surah-bismillah{
-  font-family:var(--font-quran);font-size:24px;text-align:center;margin:6px 0 12px;line-height:1.8;
+  font-family:var(--font-quran);font-size:25px;text-align:center;margin:8px 0 14px;line-height:1.9;
+  padding-bottom:6px;border-bottom:1px solid rgba(184,147,74,0.28);
 }
-.paper-cream .surah-bismillah{color:#5A3E04;}
-.paper-emerald .surah-bismillah,.paper-oled .surah-bismillah{color:var(--gold);}
+.paper-cream .surah-bismillah{color:#3F2B06;}
+.paper-emerald .surah-bismillah,.paper-oled .surah-bismillah{color:var(--gold2);}
 .quran-body{
-  font-family:var(--font-quran);text-align:justify;line-height:2.25;font-size:23px;
-  direction:rtl;word-spacing:2px;
+  font-family:var(--font-quran);text-align:justify;text-align-last:center;line-height:2.35;font-size:24px;
+  direction:rtl;word-spacing:3px;letter-spacing:0;
 }
-.ayah-inline{border-radius:8px;padding:1px 2px;transition:background .15s;}
-.ayah-inline.playing{background:rgba(229,193,88,0.32)!important;}
+.ayah-inline{border-radius:8px;padding:2px 3px;transition:background .15s;}
+.ayah-inline.playing{background:rgba(229,193,88,0.34)!important;}
 .ayah-block{
-  display:block;padding:10px 8px;border-bottom:1px dashed rgba(158,114,11,0.25);
+  display:block;padding:10px 8px;border-bottom:1px dashed rgba(184,147,74,0.28);
   border-radius:10px;margin-bottom:4px;
 }
 .ayah-block.playing{background:rgba(229,193,88,0.26)!important;}
@@ -389,6 +434,12 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 .taj-table th,.taj-table td{border:1px solid var(--border-soft);padding:6px 7px;text-align:right;line-height:1.6;}
 .taj-table th{background:var(--card2);color:var(--gold2);font-weight:800;}
 .taj-tip{margin-top:7px;padding:7px 9px;border-radius:10px;background:rgba(245,158,11,0.10);border-right:3px solid #F59E0B;font-size:12.5px;line-height:1.7;color:var(--text);}
+.sarda-page{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:var(--shadow);}
+.sarda-anchor{font-family:var(--font-quran);font-size:21px;line-height:2.05;padding:10px 12px;border-radius:12px;background:rgba(56,189,248,0.13);border-right:4px solid #38BDF8;color:var(--text);margin-bottom:8px;}
+.sarda-ayah-shown{font-family:var(--font-quran);font-size:20.5px;line-height:2.05;padding:9px 11px;border-radius:12px;background:rgba(31,184,129,0.09);border-right:3px solid var(--emerald);color:var(--text);margin-bottom:7px;}
+.sarda-slot{width:100%;text-align:center;padding:12px 10px;margin-bottom:7px;border-radius:12px;border:1.5px dashed var(--border);background:var(--card2);cursor:pointer;display:block;}
+.sarda-slot.next{border-color:var(--emerald);background:rgba(31,184,129,0.08);}
+.sarda-num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--gold);color:#111;font-family:var(--font-ui);font-size:11.5px;font-weight:900;margin-left:6px;vertical-align:middle;}
 
 /* FLOATING AYAH BAR (IN-APP) */
 .floating-ayah-bar{
@@ -502,7 +553,7 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
   <div class="brand">
     <div class="brand-logo">۞</div>
     <div>
-      <div class="brand-title">صلاتي وأذكاري</div>
+      <div class="brand-title">نور الوحي</div>
       <div class="brand-sub" id="topHijri">...</div>
     </div>
   </div>
@@ -668,10 +719,13 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 
   <div class="mushaf-frame paper-cream book-mode" id="mushafFrame">
     <div class="madinah-top-bar">
-      <button class="madinah-menu-btn" onclick="toggleReaderTools()">☰</button>
+      <button class="madinah-menu-btn" onclick="toggleReaderTools()">☰ الأدوات</button>
       <div class="madinah-top-info">📖 <span id="madinahTopInfo">سورة: الفاتحة - آية: 1</span></div>
+      <button class="madinah-menu-btn" onclick="toggleFocusReading()" title="وضع القراءة المركّزة">⛶</button>
     </div>
     <div class="mushaf-inner-sheet" id="mushafSheet">
+      <span class="mushaf-corner tr">❖</span><span class="mushaf-corner tl">❖</span>
+      <span class="mushaf-corner br">❖</span><span class="mushaf-corner bl">❖</span>
       <div>
         <div class="mushaf-wahy-bar" style="display:none;">
           <span id="wahySurahCorner">سورة الفاتحة</span>
@@ -685,9 +739,9 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
         <div class="quran-body" id="quranBody"></div>
       </div>
       <div class="madinah-arabesque-bar" id="mushafPageFooter">
-        <span class="madinah-orn-line">◈ ❖ ◈ ❖ ◈</span>
+        <span class="madinah-orn-line">◈ ❖ ◈</span>
         <span class="madinah-page-num" id="madinahPageNum">١</span>
-        <span class="madinah-orn-line">◈ ❖ ◈ ❖ ◈</span>
+        <span class="madinah-orn-line">◈ ❖ ◈</span>
       </div>
     </div>
     <div class="page-jump-wrap" id="mushafPageJumpWrap" style="display:none;padding:0 8px;">
@@ -760,6 +814,12 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
       <div class="row-between">
         <div><div class="card-title">📥 مركز التحميل الأوفلاين الشامل</div><div class="card-sub">حمّل الأحاديث الستة + التفاسير الـ 5 + التلاوات للعمل بدون نت نهائياً</div></div>
         <span class="btn btn-primary btn-xs">إدارة ←</span>
+      </div>
+    </div>
+    <div class="card card-gold" style="cursor:pointer;" onclick="openLibrarySection('fiqh')">
+      <div class="row-between">
+        <div><div class="card-title">⚖️ فقه الصلاة والطهارة والعبادات</div><div class="card-sub">الوضوء • أركان الصلاة • سجود السهو • السفر والجنازة • الصيام والزكاة + اختبار فقهي</div></div>
+        <span class="btn btn-primary btn-xs">تعلّم ←</span>
       </div>
     </div>
     <div class="card" style="cursor:pointer;" onclick="openLibrarySection('stories')">
@@ -1026,6 +1086,13 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     <div class="card">
       <div class="card-title" style="margin-bottom:10px;">🏅 ملخص إنجازاتك</div>
       <div id="weeklySummaryCards" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- SUB 9: FIQH OF PRAYER, PURIFICATION & WORSHIP V4.2 -->
+  <div id="hub-fiqh" style="display:none;">
+    <div class="card card-gold">
+      <div id="fiqhContainer"></div>
     </div>
   </div>
 </div>
@@ -1440,7 +1507,7 @@ function backToLibraryHome() {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'block';
   if (bar) bar.style.display = 'none';
-  ['khatmah','hifz','hadith','studio','offline','game','stories','stats'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
+  ['khatmah','hifz','hadith','studio','offline','game','stories','stats','fiqh'].forEach(k => { const el = document.getElementById('hub-' + k); if (el) el.style.display = 'none'; });
 }
 function openLibrarySection(sub, hifzSub) {
   switchTab('hifz', true);
@@ -1467,7 +1534,7 @@ function switchHubSub(sub) {
   const home = document.getElementById('libHomeView'), bar = document.getElementById('libDetailBar');
   if (home) home.style.display = 'none';
   if (bar) bar.style.display = 'block';
-  ['khatmah','hifz','hadith','studio','offline','game','stories','stats'].forEach(k => {
+  ['khatmah','hifz','hadith','studio','offline','game','stories','stats','fiqh'].forEach(k => {
     const el = document.getElementById('hub-' + k);
     if (el) el.style.display = (k === sub) ? 'block' : 'none';
   });
@@ -1479,6 +1546,7 @@ function switchHubSub(sub) {
   if (sub === 'game') initAyahGame();
   if (sub === 'stories') renderStoriesHub();
   if (sub === 'stats') renderWeeklyStats();
+  if (sub === 'fiqh') renderFiqh();
 }
 function updateSkyMood(hr) {
   const el = document.getElementById('skyHero'); if (!el) return;
@@ -3035,7 +3103,7 @@ function drawShareCard() {
   // Footer
   ctx.fillStyle = t.sub;
   ctx.font = '600 26px sans-serif';
-  ctx.fillText('تطبيق صلاتي وأذكاري', W / 2, H - 105);
+  ctx.fillText('تطبيق نور الوحي', W / 2, H - 105);
 }
 function saveAndShareCardImage() {
   drawShareCard();
@@ -3053,7 +3121,7 @@ function saveAndShareCardImage() {
 function shareCardAsText() {
   const ayah = (document.getElementById('cardAyahInput').value || getDailyAyahObj().text).trim();
   const ref = (document.getElementById('cardRefInput').value || getDailyAyahObj().ref).trim();
-  const txt = `﴿ ${ayah} ﴾\n[${ref}]\n— عبر تطبيق صلاتي وأذكاري`;
+  const txt = `﴿ ${ayah} ﴾\n[${ref}]\n— عبر تطبيق نور الوحي`;
   if (hasNative() && window.AndroidAudio.shareText) window.AndroidAudio.shareText(txt);
   else if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('تم نسخ النص للمشاركة'); }
 }
@@ -3420,12 +3488,199 @@ const TAJWEED_QUIZ = [
   { cat:'qalqala_ra', q:'ما حكم الراء في قوله تعالى: ﴿ فِرْعَوْنَ ﴾؟', opts:['الترقيق','التفخيم','جواز الوجهين','الإدغام'], ans:0, exp:'الراء ساكنة وقبلها كسر أصلي وليس بعدها حرف استعلاء، فتُرقّق قولاً واحداً.' },
   { cat:'qalqala_ra', q:'ما حكم لام لفظ الجلالة في قوله تعالى: ﴿ بِسْمِ اللَّهِ ﴾؟', opts:['الترقيق لأن ما قبلها مكسور','التفخيم دائماً','الإقلاب','القلقلة'], ans:0, exp:'تُرقّق لام لفظ الجلالة (الله) إذا سُبقت بكسر أصلي أو عارض، وتُفخّم إذا سُبقت بفتح أو ضم.' }
 ];
+let sardaFrom = 78, sardaTo = 114, sardaFollowCount = 5, sardaState = null;
+let mutaSubTab = 'quiz', mutaFeedback = null;
+function setSardaRange(f, t) {
+  sardaFrom = Math.max(1, Math.min(114, f || 1));
+  sardaTo = Math.max(sardaFrom, Math.min(114, t || sardaFrom));
+  newSardaQuestion();
+}
+function newSardaQuestion(silent) {
+  const candidates = [];
+  for (let sn = sardaFrom; sn <= sardaTo; sn++) {
+    const arr = DATA.quranText[String(sn)] || [];
+    if (arr.length >= 2) candidates.push({ sn, len: arr.length });
+  }
+  if (!candidates.length) {
+    const arr = DATA.quranText[String(hifzSurah)] || [];
+    candidates.push({ sn: hifzSurah, len: Math.max(2, arr.length) });
+  }
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  const maxStart = Math.max(0, pick.len - 2);
+  const ayahIdx = Math.floor(Math.random() * (maxStart + 1));
+  sardaState = { surah: pick.sn, ayahIdx, revealed: 0, hintShown: false };
+  if (!silent) renderHifz();
+}
+function revealSardaStep(step) {
+  if (!sardaState) return;
+  if (step > sardaState.revealed) {
+    sardaState.revealed = step;
+    sardaState.hintShown = false;
+    renderHifz();
+  }
+}
+const MUTASHABIHAT_GROUPS = [
+  {
+    title: '1. متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾ (6 مواضع في القرآن)',
+    ayah: '﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾',
+    places: [
+      { surah: 'يونس (48)', next: '﴿ قُل لَّا أَمْلِكُ لِنَفْسِي ضَرًّا وَلَا نَفْعًا إِلَّا مَا شَاءَ اللَّهُ ﴾' },
+      { surah: 'الأنبياء (38)', next: '﴿ لَوْ يَعْلَمُ الَّذِينَ كَفَرُوا حِينَ لَا يَكُفُّونَ عَن وُجُوهِهِمُ النَّارَ ﴾' },
+      { surah: 'النمل (71)', next: '﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم بَعْضُ الَّذِي تَسْتَعْجِلُونَ ﴾' },
+      { surah: 'سبأ (29)', next: '﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ لَّا تَسْتَأْخِرُونَ عَنْهُ سَاعَةً وَلَا تَسْتَقْدِمُونَ ﴾' },
+      { surah: 'يس (48)', next: '﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ ﴾' },
+      { surah: 'الملك (25)', next: '﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُّبِينٌ ﴾' }
+    ],
+    rule: '4 مواضع تبدأ الإجابة بـ«قل» (يونس: لا أملك، النمل: عسى، سبأ: لكم ميعاد، الملك: إنما العلم)، وموضعان بدون «قل» (الأنبياء: لو يعلم، يس: ما ينظرون إلا صيحة).'
+  },
+  {
+    title: '2. دعاء إبراهيم عليه السلام لمكة (البقرة ↔ إبراهيم)',
+    ayah: '﴿ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾ ↔ ﴿ رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا ﴾',
+    places: [
+      { surah: 'البقرة (126)', next: '﴿ بَلَدًا آمِنًا ﴾ بالتنكير (قبل أن تُسكن مكة وتُبنى بلداً عامراً)' },
+      { surah: 'إبراهيم (35)', next: '﴿ هَٰذَا الْبَلَدَ آمِنًا ﴾ بالتعريف (بعد أن سُكنت مكة وصارت بلداً معروفاً)' }
+    ],
+    rule: 'في البقرة «بلداً» نكرة، وفي إبراهيم «البلد» معرفة بألف ولام (اربط الألف واللام في «البلد» بوجود الألف في أول «إبراهيم»).'
+  },
+  {
+    title: '3. النهي عن قتل الأولاد (الأنعام ↔ الإسراء)',
+    ayah: '﴿ مِّنْ إِمْلَاقٍ ﴾ ↔ ﴿ خَشْيَةَ إِمْلَاقٍ ﴾',
+    places: [
+      { surah: 'الأنعام (151)', next: '﴿ وَلَا تَقْتُلُوا أَوْلَادَكُم مِّنْ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ ﴾' },
+      { surah: 'الإسراء (31)', next: '﴿ وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ ﴾' }
+    ],
+    rule: 'في الأنعام الفقر واقع فعلاً «من إملاق» فقدّم رزق الآباء «نرزقكم وإياهم»؛ وفي الإسراء خوف من فقر مستقبلي «خشية إملاق» فقدّم رزق الأولاد «نرزقهم وإياكم».'
+  },
+  {
+    title: '4. ﴿ وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا ﴾ (موضعا البقرة 48 و123)',
+    ayah: '﴿ وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا ﴾',
+    places: [
+      { surah: 'البقرة (48)', next: '﴿ وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ ﴾' },
+      { surah: 'البقرة (123)', next: '﴿ وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ ﴾' }
+    ],
+    rule: 'الموضع الأول (آية 48): قُدِّمت الشفاعة «ولا يقبل منها شفاعة ولا يؤخذ منها عدل»، والموضع الثاني (آية 123): قُدِّم العدل «ولا يقبل منها عدل ولا تنفعها شفاعة».'
+  },
+  {
+    title: '5. ﴿ وَمَا أُهِلَّ بِهِ لِغَيْرِ اللَّهِ ﴾ ↔ ﴿ وَمَا أُهِلَّ لِغَيْرِ اللَّهِ بِهِ ﴾',
+    ayah: 'تقديم «به» وتأخيرها في آيات المحرمات الأربع',
+    places: [
+      { surah: 'البقرة (173)', next: '﴿ وَمَا أُهِلَّ بِهِ لِغَيْرِ اللَّهِ ﴾ (الوحيدة بتقديم «به»)' },
+      { surah: 'المائدة (3) والأنعام (145) والنحل (115)', next: '﴿ وَمَا أُهِلَّ لِغَيْرِ اللَّهِ بِهِ ﴾ (تأخير «به» في الثلاث سور)' }
+    ],
+    rule: 'سورة البقرة هي الموضع الوحيد في القرآن كله الذي تتقدم فيه «به» (اربط الباء في «البقرة» بتقديم «به»).'
+  }
+];
 const MUTASHABIHAT_QUIZ = [
-  { q:'أي السورتين ورد فيها: ﴿ وَبَشِّرِ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أَنَّ لَهُمْ جَنَّاتٍ ﴾ بلفظ «أَنَّ»؟', opts:['سورة البقرة (آية 25)','سورة يونس','سورة الكهف'], ans:0 },
-  { q:'في سورة البقرة: ﴿ وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾، فكيف جاءت في سورة إبراهيم؟', opts:['﴿ هَٰذَا الْبَلَدَ آمِنًا ﴾ بالتعريف','﴿ بَلَدًا آمِنًا ﴾ بالتنكير أيضاً','﴿ مَكَّةَ آمِنَةً ﴾'], ans:0 },
-  { q:'في أي سورة وردت الآية: ﴿ إِنَّ رَبَّكَ لَبِالْمِرْصَادِ ﴾؟', opts:['سورة الفجر','سورة النبأ','سورة الطارق'], ans:0 },
-  { q:'أكمل المتشابهة في سورة البقرة: ﴿ وَقُولُوا لِلنَّاسِ حُسْنًا وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ... ﴾', opts:['﴿ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِّنكُمْ ﴾','﴿ وَارْكَعُوا مَعَ الرَّاكِعِينَ ﴾','﴿ لَعَلَّكُمْ تُفْلِحُونَ ﴾'], ans:0 },
-  { q:'في سورة يس: ﴿ سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ ﴾، فما الآية التي تليها مباشرة؟', opts:['﴿ وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ ﴾','﴿ إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ ﴾','﴿ أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ ﴾'], ans:0 }
+  {
+    tag: 'متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ ﴾ — سورة الملك',
+    q: 'في سورة الملك: ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُّبِينٌ ﴾', '﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم ﴾', '﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً ﴾'],
+    ans: 0,
+    rule: 'في سورة الملك الإجابة بـ﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ ﴾، أما «عسى أن يكون ردف لكم» ففي النمل، و«صيحة واحدة» ففي يس.',
+    compare: [['الملك (26)', '﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ وَإِنَّمَا أَنَا نَذِيرٌ مُّبِينٌ ﴾'], ['النمل (72)', '﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم ﴾'], ['يس (49)', '﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً ﴾']]
+  },
+  {
+    tag: 'متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ ﴾ — سورة يونس',
+    q: 'في سورة يونس: ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ قُل لَّا أَمْلِكُ لِنَفْسِي ضَرًّا وَلَا نَفْعًا إِلَّا مَا شَاءَ اللَّهُ ﴾', '﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ لَّا تَسْتَأْخِرُونَ عَنْهُ سَاعَةً ﴾', '﴿ لَوْ يَعْلَمُ الَّذِينَ كَفَرُوا حِينَ لَا يَكُفُّونَ ﴾'],
+    ans: 0,
+    rule: 'في يونس: ﴿ قُل لَّا أَمْلِكُ لِنَفْسِي ضَرًّا وَلَا نَفْعًا ﴾، أما «لكم ميعاد يوم» ففي سبأ، و«لو يعلم الذين كفروا» ففي الأنبياء.',
+    compare: [['يونس (49)', '﴿ قُل لَّا أَمْلِكُ لِنَفْسِي ضَرًّا وَلَا نَفْعًا ﴾'], ['سبأ (30)', '﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ لَّا تَسْتَأْخِرُونَ عَنْهُ سَاعَةً ﴾'], ['الأنبياء (39)', '﴿ لَوْ يَعْلَمُ الَّذِينَ كَفَرُوا حِينَ لَا يَكُفُّونَ ﴾']]
+  },
+  {
+    tag: 'متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ ﴾ — سورة يس',
+    q: 'في سورة يس: ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ ﴾', '﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ ﴾', '﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم ﴾'],
+    ans: 0,
+    rule: 'سورة يس (والأنبياء) هما الموضعان الوحيدان اللذان لا تبدأ الآية التالية فيهما بـ«قل»، بل تبدأ في يس بـ﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً ﴾.'
+  },
+  {
+    tag: 'متشابهة دعاء إبراهيم (البقرة ↔ إبراهيم)',
+    q: 'في سورة البقرة: ﴿ وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾، فكيف جاءت في سورة إبراهيم؟',
+    opts: ['﴿ رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا ﴾ بالتعريف', '﴿ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾ بالتنكير أيضاً', '﴿ رَبِّ اجْعَلْ مَكَّةَ بَلَدًا آمِنًا ﴾'],
+    ans: 0,
+    rule: 'في البقرة «بلداً» نكرة، وفي سورة إبراهيم «البلد» معرفة بألف ولام (اربط الألف في «إبراهيم» بألف ولام «البلد»).',
+    compare: [['البقرة (126)', '﴿ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾'], ['إبراهيم (35)', '﴿ رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا ﴾']]
+  },
+  {
+    tag: 'متشابهة الأنعام ↔ الإسراء',
+    q: 'كيف جاءت آية النهي عن قتل الأولاد في سورة الإسراء؟',
+    opts: ['﴿ خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ ﴾', '﴿ مِّنْ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ ﴾', '﴿ خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ ﴾'],
+    ans: 0,
+    rule: 'في الإسراء «خشية إملاق» (خوف فقر مستقبلي) فقُدّم رزق الأولاد «نرزقهم وإياكم»، أما في الأنعام «من إملاق» فقُدّم رزق الآباء «نرزقكم وإياهم».',
+    compare: [['الأنعام (151)', '﴿ مِّنْ إِمْلَاقٍ نَّحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ ﴾'], ['الإسراء (31)', '﴿ خَشْيَةَ إِمْلَاقٍ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ ﴾']]
+  },
+  {
+    tag: 'متشابهة موضعي البقرة (48 ↔ 123)',
+    q: 'في الموضع الأول بسورة البقرة (آية 48): ﴿ وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا ... ﴾ ما الترتيب الصحيح؟',
+    opts: ['﴿ وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ ﴾', '﴿ وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ ﴾', '﴿ وَلَا يُؤْخَذُ مِنْهَا شَفَاعَةٌ وَلَا عَدْلٌ ﴾'],
+    ans: 0,
+    rule: 'الموضع الأول (48) يبدأ بالشفاعة «ولا يقبل منها شفاعة ولا يؤخذ منها عدل»، والموضع الثاني (123) يبدأ بالعدل «ولا يقبل منها عدل ولا تنفعها شفاعة».',
+    compare: [['البقرة (48)', '﴿ وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ ﴾'], ['البقرة (123)', '﴿ وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ ﴾']]
+  },
+  {
+    tag: 'متشابهة آيات المحرمات الأربع',
+    q: 'في أي سورة وحدها جاء تقديم «به» في قوله تعالى: ﴿ وَمَا أُهِلَّ بِهِ لِغَيْرِ اللَّهِ ﴾؟',
+    opts: ['سورة البقرة فقط', 'سورة المائدة فقط', 'سورة النحل فقط'],
+    ans: 0,
+    rule: 'سورة البقرة (آية 173) هي الموضع الوحيد بتقديم «به»، أما المائدة والأنعام والنحل فكلها ﴿ وَمَا أُهِلَّ لِغَيْرِ اللَّهِ بِهِ ﴾ (اربط الباء في «البقرة» بتقديم «به»).'
+  },
+  {
+    tag: 'متشابهة البقرة ↔ آل عمران',
+    q: 'في سورة البقرة (آية 61): ﴿ وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ الْحَقِّ ﴾ بالتعريف، فكيف جاءت في سورة آل عمران (آية 112)؟',
+    opts: ['﴿ وَيَقْتُلُونَ الْأَنبِيَاءَ بِغَيْرِ حَقٍّ ﴾ (الأنبياء + بغير حق)', '﴿ وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ الْحَقِّ ﴾ مثل البقرة', '﴿ وَيَقْتُلُونَ الرُّسُلَ بِغَيْرِ الْحَقِّ ﴾'],
+    ans: 0,
+    rule: 'في البقرة «النبيين بغير الحق» (بالتعريف)، وفي آل عمران (112) «الأنبياء بغير حق» (بالتنكير).'
+  },
+  {
+    tag: 'متشابهة ﴿ قُلْ سِيرُوا فِي الْأَرْضِ ﴾',
+    q: 'في أي سورة جاءت: ﴿ قُلْ سِيرُوا فِي الْأَرْضِ ثُمَّ انظُرُوا ﴾ بلفظ «ثُمَّ» بدل «فانظروا»؟',
+    opts: ['سورة الأنعام (آية 11)', 'سورة النمل', 'سورة العنكبوت'],
+    ans: 0,
+    rule: 'سورة الأنعام هي الموضع الوحيد بلفظ «ثُمَّ انظروا»؛ أما النمل والعنكبوت والروم فكلها «فانظروا» بالفاء.'
+  },
+  {
+    tag: 'متشابهة ﴿ لَا يُكَلِّفُ اللَّهُ نَفْسًا ﴾',
+    q: 'في أي سورة جاءت بلفظ الجلالة: ﴿ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ﴾ (وليس «لا نكلف» بنون العظمة)؟',
+    opts: ['سورة البقرة (آية 286)', 'سورة الأنعام', 'سورة الأعراف'],
+    ans: 0,
+    rule: 'في خاتمة البقرة: ﴿ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ﴾، أما في الأنعام والأعراف والمؤمنون فكلها بنون العظمة ﴿ لَا نُكَلِّفُ نَفْسًا إِلَّا وُسْعَهَا ﴾.'
+  },
+  {
+    tag: 'متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ ﴾ — سورة النمل',
+    q: 'في سورة النمل: ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم بَعْضُ الَّذِي تَسْتَعْجِلُونَ ﴾', '﴿ قُلْ إِنَّمَا الْعِلْمُ عِندَ اللَّهِ ﴾', '﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ ﴾'],
+    ans: 0,
+    rule: 'في سورة النمل (آية 72): ﴿ قُلْ عَسَىٰ أَن يَكُونَ رَدِفَ لَكُم ﴾ (اربط «ردف» أي تبعكم بقرب النمل).'
+  },
+  {
+    tag: 'متشابهة ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ ﴾ — سورة سبأ',
+    q: 'في سورة سبأ: ﴿ وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ لَّا تَسْتَأْخِرُونَ عَنْهُ سَاعَةً وَلَا تَسْتَقْدِمُونَ ﴾', '﴿ قُل لَّا أَمْلِكُ لِنَفْسِي ضَرًّا وَلَا نَفْعًا ﴾', '﴿ مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً ﴾'],
+    ans: 0,
+    rule: 'في سورة سبأ (آية 30): ﴿ قُل لَّكُم مِّيعَادُ يَوْمٍ لَّا تَسْتَأْخِرُونَ عَنْهُ سَاعَةً وَلَا تَسْتَقْدِمُونَ ﴾.'
+  },
+  {
+    tag: 'متشابهة سورة البقرة (آية 25)',
+    q: 'أي السور ورد فيها: ﴿ وَبَشِّرِ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أَنَّ لَهُمْ جَنَّاتٍ ﴾ بلفظ «أَنَّ»؟',
+    opts: ['سورة البقرة (آية 25)', 'سورة يونس', 'سورة الكهف'],
+    ans: 0,
+    rule: 'موضع وحيد في القرآن كله بلفظ «وبشّر الذين آمنوا... أن لهم جنات» في أوائل سورة البقرة.'
+  },
+  {
+    tag: 'متشابهة سورة يس (آية 58)',
+    q: 'في سورة يس: ﴿ سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ ﴾، فما الآية التي تليها مباشرة؟',
+    opts: ['﴿ وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ ﴾', '﴿ إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ ﴾', '﴿ أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ ﴾'],
+    ans: 0,
+    rule: 'بعد تمام نعيم أهل الجنة بـ﴿ سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ ﴾ ينتقل السياق مباشرة لفصل المجرمين: ﴿ وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ ﴾.'
+  },
+  {
+    tag: 'متشابهة ﴿ أَفَلَمْ يَسِيرُوا ﴾ ↔ ﴿ أَوَلَمْ يَسِيرُوا ﴾',
+    q: 'في سورة فاطر والروم وغافر (21)، كيف جاءت الآية؟',
+    opts: ['﴿ أَوَلَمْ يَسِيرُوا فِي الْأَرْضِ فَيَنظُرُوا كَيْفَ كَانَ عَاقِبَةُ ﴾ بالواو', '﴿ أَفَلَمْ يَسِيرُوا ﴾ بالفاء في الثلاث سور', '﴿ ثُمَّ لَمْ يَسِيرُوا ﴾'],
+    ans: 0,
+    rule: 'جاءت «أولم يسيروا» بالواو في (الروم 9، فاطر 44، غافر 21)، وجاءت «أفلم يسيروا» بالفاء في (يوسف 109، الحج 46، غافر 82، محمد 10).'
+  }
 ];
 function onHifzSurahChange() { hifzSurah = parseInt(document.getElementById('hifzSurahSelect').value, 10) || 1; hifzHideStep = 0; renderHifz(); }
 function setHifzMode(m) {
@@ -3552,25 +3807,123 @@ function renderHifz() {
       </div>
     </div>`;
   } else if (hifzMode === 'sarda') {
-    if (ayahs.length < 2) { box.innerHTML = '<div class="card-sub">اختر سورة أطول لاختبار السرد.</div>'; return; }
-    const qi = Math.floor(Math.random() * (ayahs.length - 1));
-    const qText = ayahs[qi], correct = ayahs[qi + 1];
-    const opts = [correct, ayahs[(qi + 2) % ayahs.length], ayahs[(qi + 3) % ayahs.length]].sort(() => Math.random() - 0.5);
+    if (!sardaState) newSardaQuestion(true);
+    const surahOpts = (DATA.surahs || []).map(s => `<option value="${s.num}">${s.num}. ${s.name}</option>`).join('');
+    const sObj = (DATA.surahs || []).find(s => s.num === sardaState.surah) || { num: sardaState.surah, name: '' };
+    const sAyahs = DATA.quranText[String(sardaState.surah)] || [];
+    const startIdx = sardaState.ayahIdx;
+    const totalFollow = Math.min(sardaFollowCount, Math.max(1, sAyahs.length - 1 - startIdx));
+    let slotsHtml = '';
+    for (let k = 1; k <= totalFollow; k++) {
+      const idx = startIdx + k;
+      if (idx >= sAyahs.length) break;
+      const revealed = k <= sardaState.revealed;
+      const isNext = k === sardaState.revealed + 1;
+      if (revealed) {
+        slotsHtml += `<div class="sarda-ayah-shown">
+          <span class="sarda-num">${toArNum(idx + 1)}</span>
+          <span>${sAyahs[idx]}</span>
+        </div>`;
+      } else {
+        const hintWords = (isNext && sardaState.hintShown)
+          ? `<div style="font-family:var(--font-quran);font-size:18px;color:var(--gold2);margin-top:4px;">💡 بداية الآية: ﴿ ${sAyahs[idx].split(/\s+/).slice(0, 2).join(' ')} ... ﴾</div>`
+          : '';
+        slotsHtml += `<button class="sarda-slot ${isNext ? 'next' : ''}" onclick="revealSardaStep(${k})">
+          <div style="font-size:12.5px;font-weight:800;color:${isNext ? 'var(--emerald)' : 'var(--muted)'};">
+            ${isNext ? '👁 اضغط هنا بعد سرد الآية رقم ' + toArNum(idx + 1) + ' لكشفها' : '🔒 الآية رقم ' + toArNum(idx + 1) + ' (مخفية)'}
+          </div>
+          ${hintWords}
+        </button>`;
+      }
+    }
+    const allRevealed = sardaState.revealed >= totalFollow;
     box.innerHTML = `<div class="row-between" style="margin-bottom:8px;">
-        <span style="font-size:12px;color:var(--gold2);font-weight:800;">📝 اختبار السرد (ستايل آيات)</span>
+        <span style="font-size:13px;color:var(--gold2);font-weight:900;">📝 اختبار السرد الحقيقي (ستايل آيات)</span>
         <span class="badge">${S.hifz.quizCorrect || 0} / ${S.hifz.quizTotal || 0}</span>
       </div>
-      <div style="font-family:var(--font-quran);font-size:20px;line-height:1.9;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:8px;">ما الآية التالية لـ: ﴿ ${qText} ﴾؟</div>` +
-      opts.map(o => `<button class="btn" style="width:100%;margin-bottom:6px;text-align:right;font-family:var(--font-quran);font-size:17px;justify-content:flex-start;" onclick="answerHifzQuiz(${o === correct})">${o.slice(0, 85)}</button>`).join('');
-  } else if (hifzMode === 'muta') {
-    const item = MUTASHABIHAT_QUIZ[mutaIdx % MUTASHABIHAT_QUIZ.length];
-    const shuffled = item.opts.map((t, idx) => ({ t, ok: idx === item.ans })).sort(() => Math.random() - 0.5);
-    box.innerHTML = `<div class="row-between" style="margin-bottom:8px;">
-        <span style="font-size:12px;color:var(--gold2);font-weight:800;">🔗 اختبار متشابهات القرآن</span>
-        <span class="badge">سؤال ${(mutaIdx % MUTASHABIHAT_QUIZ.length) + 1} / ${MUTASHABIHAT_QUIZ.length}</span>
+      <div class="taj-chap-bar" style="margin-bottom:8px;">
+        <button class="taj-chap-pill ${sardaFrom===78&&sardaTo===114?'active':''}" onclick="setSardaRange(78,114)">جزء عمّ</button>
+        <button class="taj-chap-pill ${sardaFrom===67&&sardaTo===77?'active':''}" onclick="setSardaRange(67,77)">جزء تبارك</button>
+        <button class="taj-chap-pill ${sardaFrom===51&&sardaTo===114?'active':''}" onclick="setSardaRange(51,114)">الذاريات ← الناس</button>
+        <button class="taj-chap-pill ${sardaFrom===hifzSurah&&sardaTo===hifzSurah?'active':''}" onclick="setSardaRange(hifzSurah,hifzSurah)">السورة المختارة</button>
+        <button class="taj-chap-pill ${sardaFrom===1&&sardaTo===114?'active':''}" onclick="setSardaRange(1,114)">المصحف كاملاً</button>
       </div>
-      <div style="font-family:var(--font-quran);font-size:19px;line-height:1.9;padding:10px;border-radius:12px;background:var(--bg);margin-bottom:8px;">${item.q}</div>` +
-      shuffled.map(o => `<button class="btn" style="width:100%;margin-bottom:6px;text-align:right;font-family:var(--font-quran);font-size:16.5px;justify-content:flex-start;" onclick="answerMutaQuiz(${o.ok})">${o.t}</button>`).join('');
+      <div class="row" style="gap:6px;margin-bottom:10px;">
+        <div class="grow">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px;">من سورة:</div>
+          <select class="select" style="width:100%;" onchange="setSardaRange(parseInt(this.value,10), Math.max(parseInt(this.value,10), sardaTo))">${surahOpts.replace('value="'+sardaFrom+'"','value="'+sardaFrom+'" selected')}</select>
+        </div>
+        <div class="grow">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px;">إلى سورة:</div>
+          <select class="select" style="width:100%;" onchange="setSardaRange(Math.min(sardaFrom, parseInt(this.value,10)), parseInt(this.value,10))">${surahOpts.replace('value="'+sardaTo+'"','value="'+sardaTo+'" selected')}</select>
+        </div>
+      </div>
+      <div class="sarda-page">
+        <div class="row-between" style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border-soft);">
+          <span style="font-size:12.5px;font-weight:900;color:var(--gold2);">📖 سورة ${sObj.name} • ابدأ السرد بعد آية ${toArNum(startIdx + 1)}</span>
+          <span class="taj-badge">كُشف ${toArNum(sardaState.revealed)} / ${toArNum(totalFollow)}</span>
+        </div>
+        <div class="sarda-anchor">
+          <span class="sarda-num">${toArNum(startIdx + 1)}</span>
+          <span>${sAyahs[startIdx] || ''}</span>
+        </div>
+        ${slotsHtml}
+      </div>
+      <div class="row" style="gap:6px;margin-top:8px;">
+        ${!allRevealed ? `<button class="btn btn-primary btn-sm grow" onclick="revealSardaStep(sardaState.revealed + 1)">👁 كشف الآية التالية</button>` : ''}
+        ${!allRevealed ? `<button class="btn btn-sm" onclick="sardaState.hintShown=true;renderHifz();">💡 تلميح</button>` : ''}
+        ${!allRevealed ? `<button class="btn btn-xs" onclick="sardaState.revealed=${totalFollow};renderHifz();">كشف الكل</button>` : ''}
+      </div>
+      <div class="row" style="gap:6px;margin-top:6px;">
+        <button class="btn btn-emerald btn-sm grow" onclick="answerHifzQuiz(true)">✅ أتقنت السرد</button>
+        <button class="btn btn-sm" onclick="answerHifzQuiz(false)">🔁 أحتاج مراجعة</button>
+        <button class="btn btn-sm" onclick="newSardaQuestion()">🎲 موضع عشوائي جديد</button>
+      </div>`;
+  } else if (hifzMode === 'muta') {
+    const mutaSub = `<div class="sub-tabs" style="margin-bottom:10px;">
+      <button class="sub-tab ${mutaSubTab === 'quiz' ? 'active' : ''}" onclick="mutaSubTab='quiz';renderHifz();">✅ اختبار المتشابهات (${MUTASHABIHAT_QUIZ.length})</button>
+      <button class="sub-tab ${mutaSubTab === 'guide' ? 'active' : ''}" onclick="mutaSubTab='guide';renderHifz();">📚 جدول مقارنة المواضع</button>
+    </div>`;
+    if (mutaSubTab === 'guide') {
+      box.innerHTML = mutaSub + MUTASHABIHAT_GROUPS.map(g =>
+        `<div class="taj-lesson">
+          <div style="font-size:13.5px;font-weight:900;color:var(--gold2);margin-bottom:4px;">${g.title}</div>
+          <div style="font-family:var(--font-quran);font-size:18.5px;color:var(--text);margin-bottom:6px;">${g.ayah}</div>
+          <div style="overflow-x:auto;"><table class="taj-table"><thead><tr><th>السورة</th><th>الموضع / الآية التالية</th></tr></thead><tbody>` +
+          g.places.map(p => `<tr><td style="font-weight:800;color:var(--emerald);white-space:nowrap;">${p.surah}</td><td style="font-family:var(--font-quran);font-size:16.5px;">${p.next}</td></tr>`).join('') +
+          `</tbody></table></div>
+          <div class="taj-tip">🎯 <b>الضابط:</b> ${g.rule}</div>
+        </div>`
+      ).join('');
+    } else {
+      const idx = mutaIdx % MUTASHABIHAT_QUIZ.length;
+      const item = MUTASHABIHAT_QUIZ[idx];
+      const opts = item.opts.map((t, i) => ({ t, ok: i === item.ans }));
+      const seed = (idx * 5 + item.q.length) % opts.length;
+      const ordered = opts.slice(seed).concat(opts.slice(0, seed));
+      let fbHtml = '';
+      if (mutaFeedback) {
+        const cmpHtml = (mutaFeedback.compare && mutaFeedback.compare.length)
+          ? `<div style="margin-top:6px;overflow-x:auto;"><table class="taj-table"><thead><tr><th>السورة</th><th>اللفظ / الآية التالية</th></tr></thead><tbody>${mutaFeedback.compare.map(c => `<tr><td style="font-weight:800;color:var(--emerald);white-space:nowrap;">${c[0]}</td><td style="font-family:var(--font-quran);font-size:16px;">${c[1]}</td></tr>`).join('')}</tbody></table></div>`
+          : '';
+        fbHtml = `<div style="padding:10px 12px;border-radius:12px;margin:8px 0;background:${mutaFeedback.ok ? 'rgba(31,184,129,0.14)' : 'rgba(217,67,67,0.14)'};border:1px solid ${mutaFeedback.ok ? '#1FB881' : '#D94343'};">
+          <div style="font-weight:900;font-size:13.5px;color:${mutaFeedback.ok ? '#1FB881' : '#D94343'};margin-bottom:4px;">${mutaFeedback.ok ? '✓ أحسنت! إجابة دقيقة في المتشابهات' : '✗ انتبه للفرق بين المواضع:'}</div>
+          <div style="font-size:13px;line-height:1.8;color:var(--text);">🎯 <b>ضابط المتشابهة:</b> ${mutaFeedback.rule}</div>
+          ${cmpHtml}
+          <button class="btn btn-primary btn-sm" style="width:100%;margin-top:8px;" onclick="mutaIdx++;mutaFeedback=null;renderHifz();">السؤال التالي ←</button>
+        </div>`;
+      }
+      box.innerHTML = mutaSub + `<div class="row-between" style="margin-bottom:8px;">
+          <span style="font-size:12.5px;color:var(--gold2);font-weight:900;">🔗 اختبار متشابهات القرآن</span>
+          <span class="badge">سؤال ${idx + 1} / ${MUTASHABIHAT_QUIZ.length} • ${S.hifz.quizCorrect || 0}/${S.hifz.quizTotal || 0}</span>
+        </div>
+        <div style="padding:11px;border-radius:12px;background:var(--bg);border:1px solid var(--border-soft);margin-bottom:8px;">
+          <div style="font-size:12.5px;color:var(--emerald);font-weight:800;margin-bottom:4px;">${item.tag || 'مقارنة مواضع متشابهة'}</div>
+          <div style="font-family:var(--font-quran);font-size:19.5px;line-height:1.95;color:var(--text);">${item.q}</div>
+        </div>` +
+        (mutaFeedback ? '' : ordered.map(o => `<button class="btn" style="width:100%;margin-bottom:6px;text-align:right;font-family:var(--font-quran);font-size:17px;justify-content:flex-start;" onclick="answerMutaQuiz(${o.ok}, ${idx})">${o.t}</button>`).join('')) +
+        fbHtml;
+    }
   } else {
     const subSwitch = `<div class="sub-tabs" style="margin-bottom:10px;">
       <button class="sub-tab ${tajSubTab === 'lessons' ? 'active' : ''}" onclick="tajSubTab='lessons';renderHifz();">📖 منهج التجويد الشامل</button>
@@ -3639,15 +3992,17 @@ function openExternalLink(url) {
 }
 function answerHifzQuiz(ok) {
   S.hifz.quizTotal = (S.hifz.quizTotal || 0) + 1;
-  if (ok) { S.hifz.quizCorrect = (S.hifz.quizCorrect || 0) + 1; showToast('✓ إجابة صحيحة! أحسنت'); }
-  else showToast('حاول مرة أخرى — ركّز في تسلسل الآيات');
-  saveSettings(); renderHifz();
+  if (ok) { S.hifz.quizCorrect = (S.hifz.quizCorrect || 0) + 1; showToast('✓ ممتاز! تم تسجيل إتقان السرد'); recordWeeklyActivity('pages', 1); }
+  else showToast('لا بأس — كرّر الموضع ثم جرّب سؤالاً جديداً');
+  saveSettings(); newSardaQuestion();
 }
-function answerMutaQuiz(ok) {
+function answerMutaQuiz(ok, qIdx) {
+  const item = MUTASHABIHAT_QUIZ[qIdx % MUTASHABIHAT_QUIZ.length];
   S.hifz.quizTotal = (S.hifz.quizTotal || 0) + 1;
   if (ok) { S.hifz.quizCorrect = (S.hifz.quizCorrect || 0) + 1; showToast('✓ ممتاز! إجابة صحيحة في المتشابهات'); }
-  else showToast('انتبه للفظ الدقيق في المتشابهات وحاول مجدداً');
-  mutaIdx++; saveSettings(); renderHifz();
+  else showToast('راجع ضابط التفريق بين المواضع بالأسفل');
+  mutaFeedback = { ok: !!ok, rule: item.rule, compare: item.compare || [] };
+  saveSettings(); renderHifz();
 }
 function answerTajQuiz(ok, qIdx) {
   const pool = tajQuizCat === 'all' ? TAJWEED_QUIZ : TAJWEED_QUIZ.filter(q => q.cat === tajQuizCat);
@@ -3661,6 +4016,282 @@ function answerTajQuiz(ok, qIdx) {
 function markHifzMemorized(sn) {
   if (!S.hifz.memorized.includes(sn)) { S.hifz.memorized.push(sn); saveSettings(); showToast('🎉 تمت إضافة السورة لسجل المحفوظات'); }
   renderHifz();
+}
+
+// ==================== STAGE 3: FIQH OF PRAYER, PURIFICATION & WORSHIP ACADEMY (V4.2) ====================
+let fiqhSubTab = 'lessons', fiqhChapId = 'taharah', fiqhQuizIdx = 0, fiqhQuizFeedback = null;
+const FIQH_CHAPTERS = [
+  {
+    id: 'taharah',
+    short: 'الطهارة والوضوء',
+    title: 'الباب الأول: فقه الطهارة والوضوء والمسح والتيمم',
+    color: '#1FB881',
+    simple: 'فروض الوضوء الستة لا يصح الوضوء بدونها: غسل الوجه (مع المضمضة والاستنشاق)، واليدين للمرفقين، ومسح الرأس (مع الأذنين)، وغسل الرجلين للكعبين، والترتيب، والموالاة. ويجوز المسح على الجوربين (الشراب) يوماً وليلة للمقيم و3 أيام للمسافر بشرط لبسهما على طهارة.',
+    sections: [
+      {
+        title: '1. فروض الوضوء الستة ونواقضه',
+        badge: 'آية المائدة: 6',
+        color: '#1FB881',
+        def: 'فروض الوضوء هي: (1) غسل الوجه كاملاً ومنه المضمضة والاستنشاق، (2) غسل اليدين إلى المرفقين، (3) مسح الرأس كله ومنه الأذنان، (4) غسل الرجلين إلى الكعبين، (5) الترتيب كما ورد في الآية، (6) الموالاة (ألا يؤخر غسل عضو حتى يجف الذي قبله).',
+        table: {
+          headers: ['نواقض الوضوء المجمع عليها / الراجحة', 'مما لا ينقض الوضوء (لتطمئن نفسك)'],
+          rows: [
+            ['1. الخارج من السبيلين (بول، غائط، ريح، مذي، ودي)', '• الشك المجرد بعد التيقن من الطهارة (اليقين لا يزول بالشك)'],
+            ['2. النوم المستغرق العميق الذي يزيل الإدراك', '• النوم الخفيف جالساً أو النعاس مع بقاء الإدراك'],
+            ['3. زوال العقل بإغماء أو سكر أو تخدير', '• خروج الدم اليسير (جرح، رعاف، سحب عينة تحليل)'],
+            ['4. أكل لحم الإبل (عند الحنابلة وهو الأحوط)', '• لمس المرأة الأجنبية أو الزوجة بغير شهوة على الراجح']
+          ]
+        },
+        tip: 'قاعدة فقهية عظيمة: «اليقين لا يزول بالشك»؛ فإذا تيقنت أنك توضأت ثم شككت هل انتقض وضوؤك أم لا، فأنت على طهارة حتى تتيقن النقض.'
+      },
+      {
+        title: '2. أحكام المسح على الخفين والجوربين (الشراب)',
+        badge: 'مقيم: 24 ساعة • مسافر: 72 ساعة',
+        color: '#38BDF8',
+        def: 'ثبت المسح على الخفين والجوربين بالتواتر عن النبي ﷺ تيسيراً على الأمة، ويشترط له: لبسهما على طهارة كاملة (وضوء كامل)، أن يكونا طاهرين ساترين للقدم مع الكعبين، وأن يكون المسح في الحدث الأصغر فقط (أما الجنابة فيجب نزعهما والغسل).',
+        details: 'تبدأ المدة (يوم وليلة للمقيم، وثلاثة أيام بلياليهن للمسافر) من أول مسحة بعد الحدث على الراجح. وصفته: يبلّ يديه ويمرر أصابعه على ظاهر (أعلى) القدمين مرة واحدة من أطراف الأصابع إلى الساق، ولا يُمسح أسفل القدم ولا عقبها.',
+        tip: 'إذا انتهت مدة المسح وأنت على وضوء ولم تُحدث، فالأرجح أن وضوءك لا ينتقض، وإنما يلزمك نزعهما وغسل الرجلين عند الوضوء القادم.'
+      },
+      {
+        title: '3. الغسل والتيمم عند فقد الماء أو المرض',
+        badge: 'رخصة شرعية عند العذر',
+        color: '#A855F7',
+        def: 'موجبات الغسل: الجنابة، وانقطاع دم الحيض والنفاس. ويكفي في الغسل المجزئ: النية + تعميم الجسد كله بالماء مع المضمضة والاستنشاق. أما التيمم فيُشرع عند عدم وجود الماء أو العجز عن استعماله لمرض أو برد شديد يخشى منه الضرر؛ وصفته: ضربة واحدة باليدين على الصعيد الطاهر (تراب، حجر، جدار غير مطلي بمادة عازلة) يمسح بهما وجهه وكفيه.'
+      }
+    ]
+  },
+  {
+    id: 'salah_pillars',
+    short: 'أركان وواجبات الصلاة',
+    title: 'الباب الثاني: الفرق الدقيق بين أركان الصلاة وواجباتها وسننها',
+    color: '#E5C158',
+    simple: 'أهم قاعدة في الصلاة لازم كل مسلم يعرفها: (1) الركن لو نسيته ما ينفعش تسجد للسهو بس؛ لازم ترجع تجيبه أو تجيب ركعة مكانه. (2) الواجب لو نسيته بيسقط ويكفي تجبره بسجود السهو. (3) السنة لو نسيتها صلاتك صحيحة ولا يلزمك سجود سهو!',
+    sections: [
+      {
+        title: 'جدول المقارنة الشامل (للكبار وطلبة العلم)',
+        badge: '14 ركناً • 8 واجبات • سنن',
+        color: '#E5C158',
+        def: 'تقسيم أفعال وأقوال الصلاة على المشهور عند الحنابلة (وهو أدق التقاسيم للعمل والتطبيق في سجود السهو):',
+        table: {
+          headers: ['القسم', 'أبرز مفرداته', 'حكم تركه عمداً أو سهواً'],
+          rows: [
+            ['الأركان (14)', '1. القيام مع القدرة في الفرض • 2. تكبيرة الإحرام • 3. قراءة الفاتحة • 4. الركوع • 5. الرفع منه • 6. الاعتدال قائماً • 7. السجود على الأعضاء السبعة • 8. الرفع منه • 9. الجلسة بين السجدتين • 10. الطمأنينة في جميع الأركان • 11. التشهد الأخير • 12. الجلوس له • 13. التسليم • 14. الترتيب', 'عمداً: تبطل الصلاة • سهواً: لا يسقط؛ إن لم يصل لموضعه من الركعة التالية رجع فأتى به، وإن وصل بطلت الركعة السابقة وقامت الحالية مقامها ويسجد للسهو'],
+            ['الواجبات (8)', '1. جميع التكبيرات عدا تكبيرة الإحرام • 2. قول «سمع الله لمن حمده» للإمام والمنفرد • 3. قول «ربنا ولك الحمد» • 4. قول «سبحان ربي العظيم» مرة في الركوع • 5. قول «سبحان ربي الأعلى» مرة في السجود • 6. قول «رب اغفر لي» بين السجدتين • 7. التشهد الأول • 8. الجلوس له', 'عمداً: تبطل الصلاة • سهواً: يسقط إذا انتقل للركن الذي بعده ويُجبر بسجود السهو قبل السلام'],
+            ['السنن (قولية وفعلية)', 'دعاء الاستفتاح، التعوذ والبسملة، السورة بعد الفاتحة، الزيادة على تسبيحة واحدة، رفع اليدين عند التكبير، وضع اليمين على الشمال، الدعاء في السجود وقبل السلام', 'تركها لا يبطل الصلاة ولا يُشرع له سجود سهو، لكن المحافظة عليها تُعظم الأجر والخشوع']
+          ]
+        },
+        tip: 'تنبيه مهم جداً: الطمأنينة (السكون ولو بقدر تسبيحة في الركوع والاعتدال والسجود وبين السجدتين) ركنٌ لا تصح الصلاة بدونه لحديث المسيء صلاته: «ارجع فصلِّ فإنك لم تصلِّ».'
+      }
+    ]
+  },
+  {
+    id: 'sujood_sahw',
+    short: 'سجود السهو',
+    title: 'الباب الثالث: دليل سجود السهو العملي (الزيادة — النقص — الشك)',
+    color: '#F43F5E',
+    simple: 'سجود السهو سجدتان مثل سجود الصلاة تماماً، تُقال فيهما «سبحان ربي الأعلى». متى نسجد قبل السلام؟ عند النقص (نسيت التشهد الأول) أو الشك مع عدم الترجيح. ومتى بعد السلام؟ عند الزيادة (صليت خامسة أو سلّمت قبل التمام) أو الشك مع ترجيح أحد الطرفين!',
+    sections: [
+      {
+        title: 'حالات سجود السهو الأربع بأمثلة يومية عملية',
+        badge: 'أكثر باب يحتاجه المصلي يومياً',
+        color: '#F43F5E',
+        def: 'جمع العلماء أسباب سجود السهو في ثلاثة أسباب فقط: الزيادة، النقص، والشك:',
+        table: {
+          headers: ['الموقف العملي في الصلاة', 'ماذا تفعل فوراً؟', 'موضع سجود السهو'],
+          rows: [
+            ['1. نسيت التشهد الأول وقمت للركعة الثالثة', '• إن ذكرت قبل أن تستتم قائماً: ترجع وتتشهد ولا سهو.\n• إن استتممت قائماً: لا ترجع وأكمل صلاتك.', 'قبل السلام (لأنه نقص واجب)'],
+            ['2. قمت لركعة زائدة (خامسة في الظهر/العصر/العشاء)', 'إن تذكرت أثناءها تجلس فوراً وتتشهد وتسلم، وإن لم تتذكر إلا بعد السلام فصلاتك صحيحة.', 'بعد السلام (لأنه زيادة)'],
+            ['3. سلّمت قبل تمام الصلاة (مثلاً بعد ركعتين في الظهر)', 'إن تذكرت قريباً تقوم فوراً بدون إعادة تكبيرة الإحرام وتكمل الركعتين الباقيتين وتتشهد وتسلم.', 'بعد السلام (لأنه زيادة سلام)'],
+            ['4. شككت: هل صليت 3 ركعات أم 4؟', '• إن غلب على ظنك عدد (ترجيح): اعمل بغالب ظنك وأتمّ واسجد بعد السلام.\n• إن استوى الأمران (بلا ترجيح): ابنِ على الأقل (3) وأتِ بالرابعة واسجد قبل السلام.', 'حسب الترجيح (بعد) أو اليقين بالأقل (قبل)']
+          ]
+        },
+        details: 'حكم المأموم: إذا سها المأموم خلف الإمام (مثل نسيان تسبيح الركوع) فإن الإمام يتحمل عنه ولا يسجد المأموم للسهو، إلا إذا كان مسبوقاً وسها فيما يقضيه بعد سلام إمامه.',
+        tip: 'لو سجدت للسهو قبل السلام في موضع كان الأولى فيه بعد السلام (أو العكس)، فصلاتك صحيحة تماماً بلا حرج؛ الترتيب للأفضلية والسنة.'
+      }
+    ]
+  },
+  {
+    id: 'travel_jamaa',
+    short: 'السفر والجماعة والمسبوق',
+    title: 'الباب الرابع: صلاة المسافر والجمع والقصر وأحكام المسبوق والمريض',
+    color: '#38BDF8',
+    simple: 'في السفر الذي يبلغ نحو 80 كم فأكثر يُسنّ قصر الصلاة الرباعية (الظهر والعصر والعشاء) إلى ركعتين، ويجوز الجمع بين الظهر والعصر وبين المغرب والعشاء تقديماً أو تأخيراً عند الحاجة. والمسبوق يُدرك الركعة إذا أدرك الإمام راكعاً قبل أن يرفع.',
+    sections: [
+      {
+        title: '1. القصر والجمع في السفر',
+        badge: 'مسافة القصر ≈ 80 كم',
+        color: '#38BDF8',
+        def: 'تُقصر الصلاة الرباعية فقط (الظهر، العصر، العشاء ← ركعتان)، أما الفجر (2) والمغرب (3) فلا تُقصران أبداً. ويبدأ القصر بمجرد مفارقة عمران البلد الذي تسكنه. أما الجمع بين الظهر والعصر (أو المغرب والعشاء) فيُباح في السفر والمطر الشديد والمرض الذي يشق معه الإفراد.',
+        tip: 'إذا صلى المسافر خلف إمام مقيم (في مسجد بالطريق مثلاً) وجب عليه أن يُتم الصلاة أربعاً متابعةً للإمام.'
+      },
+      {
+        title: '2. أحكام المسبوق في صلاة الجماعة',
+        badge: 'متى تُحسب لك الركعة؟',
+        color: '#1FB881',
+        def: 'إذا دخلت المسجد والإمام راكع: كبّر تكبيرة الإحرام وأنت قائم (ركن)، ثم كبّر للركوع واركع؛ إن أدركت الإمام راكعاً وطمأننت معه قبل أن يرفع فقد أدركت الركعة كاملة وسقطت عنك الفاتحة. وإن أدركته بعد الرفع أو ساجداً فتدخل معه على حاله وتُقضي ما فاتك بعد أن يُسلّم الإمام التسليمتين.',
+        details: 'ما يدركه المسبوق مع الإمام هو أول صلاته، وما يقضيه بعد سلام الإمام هو آخر صلاته على القول الراجح (مثلاً: لو أدركت ركعة من المغرب، تقوم بعد سلام الإمام فتأتي بركعة وتجلس للتشهد الأول ثم تقوم للثالثة وتتشهد للأخير وتسلم).'
+      },
+      {
+        title: '3. صفة صلاة المريض وكبير السن',
+        badge: 'لا يكلف الله نفساً إلا وسعها',
+        color: '#A855F7',
+        def: 'قال ﷺ لعمران بن حصين: «صلِّ قائماً، فإن لم تستطع فقاعداً، فإن لم تستطع فعلى جنب». ومن قدر على القيام وعجز عن الركوع أو السجود صلى قائماً وأومأ بالركوع ثم جلس وأومأ بالسجود ويجعل سجوده أخفض من ركوعه، ولا يحتاج لرفع وسادة أو طاولة ليسجد عليها.'
+      }
+    ]
+  },
+  {
+    id: 'nawafil_janazah',
+    short: 'الرواتب والوتر والجنازة',
+    title: 'الباب الخامس: السنن الرواتب والوتر والضحى والاستخارة وصلاة الجنازة',
+    color: '#A855F7',
+    simple: 'من حافظ على 12 ركعة رواتب في اليوم والليلة بنى الله له بيتاً في الجنة. وصلاة الجنازة 4 تكبيرات بدون ركوع ولا سجود: (1) الفاتحة، (2) الصلاة الإبراهيمية، (3) الدعاء للميت، (4) دعاء خفيف ثم السلام.',
+    sections: [
+      {
+        title: '1. جدول السنن الرواتب الـ 12 والوتر والضحى',
+        badge: 'بيت في الجنة يومياً',
+        color: '#A855F7',
+        def: 'السنن الرواتب المؤكدة (12 ركعة):',
+        table: {
+          headers: ['الصلاة', 'قبل الفرض', 'بعد الفرض', 'فضل وملاحظة'],
+          rows: [
+            ['الفجر', 'ركعتان (آكد الرواتب)', '—', 'خير من الدنيا وما فيها'],
+            ['الظهر', '4 ركعات (مثنى مثنى)', 'ركعتان', '6 ركعات إجمالاً'],
+            ['العصر', '— (4 غير مؤكدة)', '—', 'رحم الله امرأً صلى قبل العصر أربعاً'],
+            ['المغرب', '—', 'ركعتان', 'تُصلى في البيت أفضل'],
+            ['العشاء', '—', 'ركعتان', 'ثم يُوتر بعدها (أقله ركعة، وأكمله 11 ركعة)']
+          ]
+        },
+        details: 'صلاة الضحى: وقتها من بعد شروق الشمس بـ 15 دقيقة إلى قبل أذان الظهر بـ 10 دقائق، وأقلها ركعتان وتُجزئ عن 360 صدقة عن مفاصل الجسم.'
+      },
+      {
+        title: '2. صفة صلاة الجنازة بالتفصيل',
+        badge: '4 تكبيرات بدون ركوع أو سجود',
+        color: '#1FB881',
+        def: 'تُصلى قائمة بـ 4 تكبيرات: بعد التكبيرة الأولى: قراءة سورة الفاتحة • بعد التكبيرة الثانية: الصلاة الإبراهيمية (اللهم صلِّ على محمد...) • بعد التكبيرة الثالثة: الدعاء للميت (اللهم اغفر له وارحمه وعافه واعف عنه وأكرم نزله ووسع مدخله...) • بعد التكبيرة الرابعة: سكتة يسيرة أو «اللهم لا تحرمنا أجره ولا تفتنا بعده واغفر لنا وله» ثم السلام.'
+      },
+      {
+        title: '3. صلاة الاستخارة ودعاؤها',
+        badge: 'في الأمور المباحة',
+        color: '#E5C158',
+        def: 'تُصلي ركعتين من غير الفريضة، وبعد السلام ترفع يديك وتدعو بدعاء الاستخارة المعروف: «اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك...» وتسمي حاجتك، ثم تمضي فيما تيسر لك، وليس شرطاً رؤية منام.'
+      }
+    ]
+  },
+  {
+    id: 'siyam_zakah',
+    short: 'الصيام والزكاة',
+    title: 'الباب السادس: خلاصة فقه الصيام والزكاة (رمضان والمال)',
+    color: '#F59E0B',
+    simple: 'الأكل أو الشرب ناسياً لا يُفسد الصيام؛ أتمّ صومك فإنما أطعمك الله وسقاك! وقطرة العين والأذن والسواك والمعجون (دون ابتلاع) وسحب عينة الدم والإبر غير المغذية كلها لا تُفطر على الراجح. ونصاب الزكاة قيمة 85 جراماً من الذهب عيار 24 إذا حال عليها الحول الهجري ويُخرج منها 2.5% (ربع العشر).',
+    sections: [
+      {
+        title: '1. المفطرات وما لا يُفطر الصائم',
+        badge: 'فقه رمضان الميسّر',
+        color: '#F59E0B',
+        def: 'الضابط العلمي في المفطرات وما لا يُفطر:',
+        table: {
+          headers: ['مفسدات الصيام (عمداً)', 'أشياء شائعة لا تُفسد الصيام على الراجح'],
+          rows: [
+            ['1. الأكل والشرب عمداً', '• الأكل أو الشرب ناسياً (الصوم صحيح تماماً)'],
+            ['2. الجماع في نهار رمضان (وفيه القضاء والكفارة المغلظة)', '• السواك ومعجون الأسنان مع الاحتراز من البلع'],
+            ['3. القيء عمداً (أما من ذرعه القيء فلا قضاء عليه)', '• قطرة العين والأذن وبخاخ الربو والأكسجين'],
+            ['4. الحقن المغذية (المحاليل التي تغني عن الطعام)', '• الإبر العلاجية (عضل/وريد غير مغذية) وتحليل الدم'],
+            ['5. خروج دم الحيض والنفاس ولو قبل المغرب بدقيقة', '• الاغتسال للتبرد والسباحة مع عدم ابتلاع الماء']
+          ]
+        }
+      },
+      {
+        title: '2. خلاصة أحكام الزكاة وزكاة الفطر',
+        badge: '2.5% عند بلوغ النصاب والحول',
+        color: '#1FB881',
+        def: 'تجب زكاة المال النقدي والمدخرات إذا بلغت النصاب (قيمة 85 جراماً من الذهب الخالص) ومضى عليها عام هجري كامل، ومقدارها ربع العشر (2.5% = تقسم المبلغ على 40). أما زكاة الفطر فتجب على كل مسلم (الصغير والكبير) قبل صلاة العيد، ومقدارها صاع من غالب قوت البلد (نحو 2.5 إلى 3 كجم من الأرز أو التمر أو القمح) وتُصرف للفقراء والمساكين.'
+      }
+    ]
+  }
+];
+const FIQH_QUIZ = [
+  { q:'إذا تيقنت أنك متوضئ ثم شككت هل انتقض وضوؤك أم لا، فما الحكم؟', opts:['أنت على طهارة (اليقين لا يزول بالشك)','يجب إعادة الوضوء فوراً','تتيمم فقط','تعيد الصلاة'], ans:0, exp:'من أعظم القواعد الفقهية: «اليقين لا يزول بالشك»؛ فالأصل بقاء الطهارة المتيقنة حتى تتيقن النقض.' },
+  { q:'ما مدة المسح على الخفين أو الجوربين للمقيم وللمسافر؟', opts:['يوم وليلة للمقيم، و3 أيام بلياليهن للمسافر','3 أيام للمقيم و7 للمسافر','صلاة واحدة فقط','يوم وليلة للجميع'], ans:0, exp:'ثبت في صحيح مسلم أن النبي ﷺ جعل للمقيم يوماً وليلة (24 ساعة) وللمسافر ثلاثة أيام بلياليهن (72 ساعة) بشرط لبسهما على طهارة.' },
+  { q:'ماذا تفعل إذا نسيت التشهد الأول واستتممت قائماً للركعة الثالثة؟', opts:['لا ترجع وتكمل صلاتك وتسجد للسهو قبل السلام','ترجع فوراً وتجلس للتشهد','تبطل الصلاة وتعيدها','لا تسجد للسهو'], ans:0, exp:'التشهد الأول واجب وليس ركناً؛ فإذا استتم المصلي قائماً فلا يرجع، ويجبره بسجدتي سهو قبل السلام.' },
+  { q:'إذا قمت لركعة خامسة سهواً في صلاة الظهر ثم تذكرت، فمتى تسجد للسهو؟', opts:['تجلس فوراً وتتشهد وتسلم ثم تسجد للسهو بعد السلام','تسجد للسهو قبل السلام فقط','تبطل صلاتك وتعيدها','تكمل الخامسة لتصبح 6 ركعات'], ans:0, exp:'الزيادة في الصلاة يكون سجود السهو لها بعد السلام، وإذا تذكر أثناء الخامسة يجلس فوراً ولا يكملها.' },
+  { q:'إذا شككت في صلاة العصر: هل صليت 3 أم 4 ركعات، ولم يترجح عندك شيء، ماذا تفعل؟', opts:['تبني على الأقل (3) وتأتي بالرابعة وتسجد للسهو قبل السلام','تبني على الأكثر (4) وتسلم','تعيد الصلاة من أولها','تسجد بعد السلام دون إتيان بالرابعة'], ans:0, exp:'عند الشك بدون ترجيح يُبنى على اليقين (وهو الأقل) فيأتي بالرابعة ويسجد للسهو قبل السلام.' },
+  { q:'ما حكم الطمأنينة في الركوع والسجود والاعتدال بينهما؟', opts:['ركن لا تصح الصلاة بدونه','سنة مستحبة فقط','واجب يجبر بسجود السهو','مكروه تركها فقط'], ans:0, exp:'الطمأنينة ركن من أركان الصلاة الأربعة عشر؛ لقول النبي ﷺ للمسيء صلاته: «ارجع فصلِّ فإنك لم تصلِّ».' },
+  { q:'دخلت المسجد والإمام راكع، فكبّرت للإحرام قائماً ثم ركعت وأدركته راكعاً، هل تُحسب لك الركعة؟', opts:['نعم، أدركت الركعة كاملة وتسقط عنك الفاتحة','لا، يجب أن تقضيها بعد سلام الإمام','تُحسب نصف ركعة','يجب أن تقرأ الفاتحة في الركوع'], ans:0, exp:'من أدرك الركوع مع الإمام فقد أدرك الركعة، بشرط أن يُكبّر تكبيرة الإحرام وهو قائم قبل أن ينحني.' },
+  { q:'أي الصلوات التالية تُقصر في السفر؟', opts:['الظهر والعصر والعشاء فقط (تُصلى ركعتين)','جميع الصلوات الخمس','الفجر والمغرب فقط','العصر والعشاء فقط'], ans:0, exp:'القصر خاص بالصلوات الرباعية (الظهر، العصر، العشاء)، أما الفجر والمغرب فلا قصر فيهما.' },
+  { q:'إذا صلى المسافر خلف إمام مقيم في مسجد، كيف يُصلي؟', opts:['يُتم الصلاة أربعاً متابعةً للإمام','يسلم بعد ركعتين ويترك الإمام','يصلي منفرداً','يجلس في الركعتين الأخيرتين'], ans:0, exp:'إذا ائتم المسافر بمقيم لزمه الإتمام (4 ركعات) لقوله ﷺ: «إنما جُعل الإمام ليؤتم به».' },
+  { q:'ما الذي يُقرأ بعد التكبيرة الثانية في صلاة الجنازة؟', opts:['الصلاة الإبراهيمية على النبي ﷺ','سورة الفاتحة','الدعاء للميت','سورة الإخلاص'], ans:0, exp:'ترتيب صلاة الجنازة: (1) الفاتحة، (2) الصلاة الإبراهيمية، (3) الدعاء للميت، (4) دعاء خفيف ثم السلام.' },
+  { q:'كم عدد ركعات السنن الرواتب المؤكدة في اليوم والليلة التي يُبنى بها بيت في الجنة؟', opts:['12 ركعة','6 ركعات','8 ركعات','20 ركعة'], ans:0, exp:'هي 12 ركعة: 2 قبل الفجر، 4 قبل الظهر و2 بعدها، 2 بعد المغرب، 2 بعد العشاء.' },
+  { q:'من أكل أو شرب في نهار رمضان ناسياً، فما حكم صومه؟', opts:['صومه صحيح ويُتم صومه ولا قضاء عليه','يفطر ويقضي يوماً مكانه','عليه كفارة إطعام 60 مسكيناً','يمسك ويقضي'], ans:0, exp:'قال ﷺ: «من نسي وهو صائم فأكل أو شرب فليتم صومه، فإنما أطعمه الله وسقاه» (متفق عليه).' },
+  { q:'ما مقدار زكاة المال النقدي إذا بلغ النصاب وحال عليه الحول الهجري؟', opts:['2.5% (ربع العشر)','5%','10%','1%'], ans:0, exp:'زكاة النقود وعروض التجارة والذهب والفضة هي ربع العشر (2.5%) أي قسمة المبلغ على 40.' },
+  { q:'ما نصاب زكاة المال النقدي مقارنةً بالذهب؟', opts:['ما يعادل قيمة 85 جراماً من الذهب عيار 24','قيمة 10 جرامات ذهب','قيمة 500 جرام ذهب','أي مبلغ مهما قل'], ans:0, exp:'نصاب الذهب 20 مثقالاً وتُقدّر بنحو 85 جراماً من الذهب الخالص (عيار 24)، فإذا بلغ المال قيمتها وحال عليه الحول وجبت فيه الزكاة.' },
+  { q:'سها المأموم خلف الإمام فنسي أن يقول «سبحان ربي العظيم» في الركوع، ماذا يفعل؟', opts:['يتحمل الإمام عنه ولا يسجد المأموم للسهو','يسجد للسهو بعد سلام الإمام','يعيد الصلاة','يسبح أثناء القيام'], ans:0, exp:'سجود السهو عن المأموم يتحمله الإمام ما دام قد أدرك الصلاة معه ولم يسهُ فيما يقضيه منفرداً.' },
+  { q:'ما حكم سحب عينة دم للتحليل الطبي أو قطرة العين أثناء الصيام؟', opts:['لا تُفسد الصيام على القول الراجح','تُفسد الصيام وتوجب القضاء','تُفسد الصيام وتوجب الكفارة','تُبطل الوضوء والصيام'], ans:0, exp:'الدم اليسير للتحليل وقطرة العين والأذن ليست أكلاً ولا شرباً ولا في معناهما، فلا تُفطر الصائم على الراجح.' },
+  { q:'ما الفرق بين الركن والواجب في الصلاة عند تركهما سهواً؟', opts:['الركن لا يسقط ولابد من الإتيان به، أما الواجب فيسقط ويُجبر بسجود السهو','كلاهما يُجبر بسجود السهو فقط','كلاهما يبطل الصلاة','الواجب أعظم من الركن'], ans:0, exp:'هذا هو الفارق الجوهري: الركن لا يُجبر بسجود السهو وحده بل لا بد من الإتيان به أو بركعة مكانه، بخلاف الواجب.' },
+  { q:'هل يُشترط في صلاة الاستخارة رؤية منام؟', opts:['لا يُشترط، بل يمضي الإنسان فيما يتيسر له بعد الدعاء','نعم، لا بد من منام أخضر أو أبيض','تُصلى 7 مرات حتى يرى مناماً','تُصلى في المسجد فقط'], ans:0, exp:'الاستخارة تفويض للأمر إلى الله؛ فإن كان خيراً يسّره الله لك، وإن كان شراً صرفه عنك دون اشتراط رؤيا أو منام.' },
+  { q:'هل يجوز المسح على الجوربين (الشراب) في الجنابة؟', opts:['لا، المسح خاص بالحدث الأصغر (الوضوء) فقط','نعم يجوز في الغسل والوضوء','يجوز للمسافر فقط','يجوز في الشتاء فقط'], ans:0, exp:'ثبت في الحديث أن المسح رخصة في الحدث الأصغر، أما الجنابة فيجب فيها نزع الخف أو الجورب والغسل الكامل.' },
+  { q:'ما حكم خروج دم يسير من جرح في الأصبع على الوضوء؟', opts:['لا ينقض الوضوء على القول الراجح','ينقض الوضوء فوراً','يوجب الغسل','يبطل الصلاة السابقة'], ans:0, exp:'الراجح عند المحققين من العلماء أن الدم الخارج من غير السبيلين لا ينقض الوضوء.' }
+];
+function renderFiqh() {
+  const box = document.getElementById('fiqhContainer');
+  if (!box) return;
+  const subSwitch = `<div class="sub-tabs" style="margin-bottom:10px;">
+    <button class="sub-tab ${fiqhSubTab === 'lessons' ? 'active' : ''}" onclick="fiqhSubTab='lessons';renderFiqh();">📖 أبواب الفقه الميسّر</button>
+    <button class="sub-tab ${fiqhSubTab === 'quiz' ? 'active' : ''}" onclick="fiqhSubTab='quiz';fiqhQuizFeedback=null;renderFiqh();">✅ اختبار فقهي (${FIQH_QUIZ.length})</button>
+  </div>`;
+  if (fiqhSubTab === 'lessons') {
+    const chap = FIQH_CHAPTERS.find(c => c.id === fiqhChapId) || FIQH_CHAPTERS[0];
+    const pills = `<div class="taj-chap-bar">` + FIQH_CHAPTERS.map(c =>
+      `<button class="taj-chap-pill ${c.id === chap.id ? 'active' : ''}" onclick="fiqhChapId='${c.id}';renderFiqh();">${c.short}</button>`
+    ).join('') + `</div>`;
+    const simpleHtml = `<div class="taj-simple-box">
+      <div style="font-size:12.5px;font-weight:900;color:var(--emerald);margin-bottom:4px;">💡 الخلاصة المبسّطة للكبار والتطبيق اليومي</div>
+      <div style="font-size:13.5px;line-height:1.85;color:var(--text);">${chap.simple}</div>
+    </div>`;
+    const secsHtml = chap.sections.map(s => {
+      let tbl = '';
+      if (s.table) {
+        tbl = `<div style="overflow-x:auto;"><table class="taj-table"><thead><tr>${s.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${c.replace(/\n/g,'<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      const det = s.details ? `<div style="font-size:12.5px;line-height:1.8;color:var(--muted);margin-top:7px;">🎓 <b>تفصيل لطلبة العلم:</b> ${s.details}</div>` : '';
+      const tip = s.tip ? `<div class="taj-tip">⚡ ${s.tip}</div>` : '';
+      return `<div class="taj-lesson">
+        <div class="row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+          <div style="font-size:14px;font-weight:900;color:${s.color};">${s.title}</div>
+          ${s.badge ? `<span class="taj-badge">${s.badge}</span>` : ''}
+        </div>
+        <div style="font-size:13px;line-height:1.85;color:var(--text);margin-bottom:6px;">${s.def}</div>
+        ${tbl}${det}${tip}
+      </div>`;
+    }).join('');
+    box.innerHTML = `<div class="card-head"><div class="card-title">⚖️ فقه الصلاة والطهارة والعبادات</div><span class="offline-pill-ok">أوفلاين</span></div>` +
+      subSwitch + pills + `<div style="font-size:14.5px;font-weight:900;color:${chap.color};margin-bottom:8px;">${chap.title}</div>` + simpleHtml + secsHtml;
+  } else {
+    const idx = fiqhQuizIdx % FIQH_QUIZ.length;
+    const q = FIQH_QUIZ[idx];
+    const opts = q.opts.map((t, i) => ({ t, ok: i === q.ans }));
+    const seed = (idx * 5 + q.q.length) % opts.length;
+    const ordered = opts.slice(seed).concat(opts.slice(0, seed));
+    let fbHtml = '';
+    if (fiqhQuizFeedback) {
+      fbHtml = `<div style="padding:10px 12px;border-radius:12px;margin:8px 0;background:${fiqhQuizFeedback.ok ? 'rgba(31,184,129,0.14)' : 'rgba(217,67,67,0.14)'};border:1px solid ${fiqhQuizFeedback.ok ? '#1FB881' : '#D94343'};">
+        <div style="font-weight:900;font-size:13.5px;color:${fiqhQuizFeedback.ok ? '#1FB881' : '#D94343'};margin-bottom:4px;">${fiqhQuizFeedback.ok ? '✓ أحسنت! إجابة فقهية صحيحة' : '✗ الإجابة غير صحيحة — راجع الحكم:'}</div>
+        <div style="font-size:13px;line-height:1.8;color:var(--text);margin-bottom:8px;">${fiqhQuizFeedback.exp}</div>
+        <button class="btn btn-primary btn-sm" style="width:100%;" onclick="fiqhQuizIdx++;fiqhQuizFeedback=null;renderFiqh();">السؤال التالي ←</button>
+      </div>`;
+    }
+    box.innerHTML = `<div class="card-head"><div class="card-title">⚖️ اختبار فقه الصلاة والعبادات</div><span class="badge">سؤال ${idx + 1} / ${FIQH_QUIZ.length}</span></div>` +
+      subSwitch + `<div style="font-size:15.5px;font-weight:800;line-height:1.9;padding:11px;border-radius:12px;background:var(--bg);margin-bottom:8px;">${q.q}</div>` +
+      (fiqhQuizFeedback ? '' : ordered.map(o => `<button class="btn" style="width:100%;margin-bottom:6px;text-align:right;font-size:14px;justify-content:flex-start;" onclick="answerFiqhQuiz(${o.ok}, ${idx})">${o.t}</button>`).join('')) +
+      fbHtml;
+  }
+}
+function answerFiqhQuiz(ok, idx) {
+  const q = FIQH_QUIZ[idx % FIQH_QUIZ.length];
+  S.hifz.quizTotal = (S.hifz.quizTotal || 0) + 1;
+  if (ok) { S.hifz.quizCorrect = (S.hifz.quizCorrect || 0) + 1; showToast('✓ أحسنت! إجابة فقهية صحيحة'); }
+  else showToast('راجع الشرح الفقهي أسفل السؤال');
+  fiqhQuizFeedback = { ok: !!ok, exp: q ? q.exp : '' };
+  saveSettings(); renderFiqh();
 }
 
 // ==================== HADITH CORNER (6 BOOKS + OFFLINE 40 NAWAWI) ====================
