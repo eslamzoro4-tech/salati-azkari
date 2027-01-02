@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#ECF1EF">
-<title>نور الوحي</title>
+<meta name="theme-color" content="#F8F7F4">
+<title>نور الوحي — Noor Al Wahy v5.5</title>
 <style>
 /* ===== SAKINAH v3.6 DESIGN SYSTEM (Material You / One UI Frosted Sky + Pastel Cards) ===== */
 :root, body[data-theme="sakinah"]{
@@ -545,45 +545,615 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
   padding:10px;border-bottom:1px solid var(--border-soft);cursor:pointer;border-radius:10px;
 }
 .search-res-item:active{background:var(--gold-dim);}
+
+/* =====================================================================
+   NOOR AL WAHY v5.0 – MODERN EDITION (Premium Modern Islamic UI)
+   Palette: #123D32 | #245C49 | #F7F4EB | #C5A66A | #202820
+   ===================================================================== */
+:root, body[data-theme="sakinah"]{
+  --bg:#F7F4EB; --bg2:#F1EDE1; --card:#FFFFFF; --card2:#FAF8F2; --card-glass:rgba(255,255,255,0.96);
+  --border:#E5DFD0; --border-soft:#EFECE2;
+  --gold:#123D32; --gold2:#245C49; --gold-dim:rgba(18,61,50,0.09);
+  --accent-gold:#C5A66A; --accent-gold-bg:rgba(197,166,106,0.14);
+  --emerald:#123D32; --emerald-soft:#245C49; --emerald-dim:rgba(36,92,73,0.10);
+  --text:#202820; --muted:#5D675F; --danger:#C2414B; --ok:#245C49;
+  --nav-bg:rgba(247,244,235,0.96);
+  --paper-bg:#FAF6EC; --paper-text:#202820; --paper-gold:#C5A66A; --paper-border:#E2D7BE;
+  --shadow:0 2px 14px rgba(18,61,50,0.06);
+  --font-ui:'Segoe UI','Tajawal','Cairo',system-ui,-apple-system,sans-serif;
+  --font-quran:'Amiri','Scheherazade New','Traditional Arabic','Noto Naskh Arabic',serif;
+}
+body[data-theme="emerald"], body[data-theme="midnight"]{
+  --bg:#0E1B17; --bg2:#12221D; --card:#162923; --card2:#1C332B; --card-glass:rgba(22,41,35,0.96);
+  --border:rgba(197,166,106,0.22); --border-soft:rgba(255,255,255,0.07);
+  --gold:#C5A66A; --gold2:#D9BE87; --gold-dim:rgba(197,166,106,0.14);
+  --accent-gold:#C5A66A; --accent-gold-bg:rgba(197,166,106,0.14);
+  --emerald:#3FA17E; --emerald-soft:#245C49; --emerald-dim:rgba(63,161,126,0.15);
+  --text:#EFECE2; --muted:#95A89F; --danger:#DF6A72; --ok:#3FA17E;
+  --nav-bg:rgba(14,27,23,0.96);
+  --paper-bg:#151B18; --paper-text:#E8E0CC; --paper-gold:#C5A66A; --paper-border:rgba(197,166,106,0.24);
+  --shadow:0 6px 24px rgba(0,0,0,0.34);
+}
+body{background:var(--bg)!important;color:var(--text)!important;padding-bottom:88px!important;}
+
+/* Crisp Topbar */
+.topbar{
+  padding:12px 16px!important;
+  background:var(--nav-bg)!important;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border-soft)!important;
+}
+.brand-logo-v5{
+  width:38px;height:38px;border-radius:12px;
+  background:#123D32;color:#C5A66A;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(197,166,106,0.35);
+  flex-shrink:0;
+}
+.brand-title{
+  font-family:var(--font-quran);
+  font-size:21px!important;font-weight:700!important;
+  color:#123D32!important;letter-spacing:0;line-height:1.1;
+}
+body[data-theme="emerald"] .brand-title, body[data-theme="midnight"] .brand-title{color:#F7F4EB!important;}
+.brand-sub{font-size:11px!important;color:var(--muted)!important;margin-top:2px;}
+.icon-btn{
+  width:38px!important;height:38px!important;border-radius:12px!important;
+  background:var(--card)!important;border:1px solid var(--border)!important;
+  color:var(--text)!important;box-shadow:none!important;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .18s ease,transform .15s ease;
+}
+.icon-btn:active{transform:scale(0.95);}
+.icon-btn svg,.nav-item svg,.sc5-ic svg,.md-act-btn svg,.md-audio-btn svg{
+  width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* Calm Daily Greeting */
+.v5-greeting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 2px 12px;gap:10px;
+}
+.v5-greet-main{font-size:15px;font-weight:800;color:var(--text);}
+.v5-greet-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.v5-city-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:999px;
+  background:var(--card);border:1px solid var(--border);
+  font-size:12px;font-weight:700;color:var(--emerald);cursor:pointer;
+  white-space:nowrap;
+}
+
+/* Refined Matte Emerald Prayer Hero (Zero neon / zero clutter) */
+.sky-hero.v5-hero{
+  background:linear-gradient(150deg,#123D32 0%,#1B4E3F 58%,#245C49 100%)!important;
+  border-radius:20px!important;padding:20px 18px 18px!important;
+  border:1px solid rgba(197,166,106,0.28)!important;
+  box-shadow:0 8px 24px rgba(18,61,50,0.14)!important;
+  min-height:auto!important;margin-bottom:12px!important;
+  position:relative;overflow:hidden;
+}
+.sky-hero.v5-hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 18%,rgba(197,166,106,0.14),transparent 52%);
+}
+.sky-hero.v5-hero .sky-frosted-card{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  backdrop-filter:none!important;padding:0!important;margin:0!important;text-align:right!important;
+}
+.v5-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:2;}
+.sky-hero.v5-hero .sky-next-lbl{font-size:13px!important;color:rgba(247,244,235,0.82)!important;font-weight:600!important;}
+.sky-hero.v5-hero .sky-next-lbl b{color:#E6CFA0!important;font-weight:800;}
+.sky-hero.v5-hero .sky-countdown{
+  font-size:34px!important;font-weight:800!important;color:#FFFFFF!important;
+  letter-spacing:1px;line-height:1.15;margin:4px 0!important;font-variant-numeric:tabular-nums;
+}
+.sky-hero.v5-hero .sky-sub-row{
+  justify-content:flex-start!important;gap:8px;font-size:12px!important;
+  color:rgba(247,244,235,0.78)!important;margin-top:4px;
+}
+.v5-hero-date{font-size:11.5px;color:rgba(247,244,235,0.68);margin-top:2px;}
+.sky-hero.v5-hero .iqamah-pill{
+  margin-top:10px;background:rgba(197,166,106,0.18)!important;
+  color:#F5E5C0!important;border:1px solid rgba(197,166,106,0.35)!important;
+}
+
+/* Prayer Strip inside clean card */
+.prayer-card-wrap{
+  margin:0 0 14px!important;background:var(--card)!important;
+  border:1px solid var(--border)!important;border-radius:16px!important;
+  padding:8px 6px!important;box-shadow:var(--shadow)!important;
+}
+.prayer-pill{border-radius:12px!important;padding:8px 4px!important;background:transparent!important;border:1px solid transparent!important;}
+.prayer-pill.next{
+  background:var(--emerald-dim)!important;
+  border-color:rgba(18,61,50,0.22)!important;
+}
+body[data-theme="emerald"] .prayer-pill.next, body[data-theme="midnight"] .prayer-pill.next{
+  border-color:rgba(197,166,106,0.35)!important;
+}
+
+/* Clean Section Titles */
+.v5-sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:16px 2px 10px;
+}
+.v5-sec-title{font-size:14px;font-weight:800;color:var(--text);}
+.v5-sec-sub{font-size:11.5px;color:var(--muted);}
+
+/* Compact Hasanat + Daily Progress Card */
+.v5-hasanat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:13px 14px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.v5-hasanat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;}
+.v5-hasanat-left{display:flex;align-items:center;gap:11px;}
+.v5-tree-badge{
+  width:42px;height:42px;border-radius:12px;background:var(--emerald-dim);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+}
+.v5-prog-bar-wrap{margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);cursor:pointer;}
+.prog-track{height:6px!important;border-radius:99px!important;background:var(--border-soft)!important;overflow:hidden;margin-top:6px;}
+.prog-fill{background:linear-gradient(90deg,#123D32,#245C49,#C5A66A)!important;border-radius:99px!important;}
+
+/* 6 Main Shortcuts Grid (3x2 Calm Modern Tiles) */
+.v5-grid-6{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;
+}
+.sc5-tile{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;cursor:pointer;text-align:center;
+  box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease;
+}
+.sc5-tile:active{transform:scale(0.97);}
+.sc5-tile:hover{border-color:#C5A66A;}
+.sc5-ic{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--emerald-dim);color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;
+}
+.sc5-tile.gold-accent .sc5-ic{background:var(--accent-gold-bg);color:#9B7A3B;}
+body[data-theme="emerald"] .sc5-tile.gold-accent .sc5-ic,
+body[data-theme="midnight"] .sc5-tile.gold-accent .sc5-ic{color:#D9BE87;}
+.sc5-lbl{font-size:12px;font-weight:800;color:var(--text);line-height:1.25;}
+
+/* Editorial Daily Ayah Card */
+.card, .v5-ayah-card{
+  background:var(--card)!important;border:1px solid var(--border)!important;
+  border-radius:18px!important;box-shadow:var(--shadow)!important;
+}
+.v5-ayah-card{
+  padding:16px!important;margin-bottom:14px!important;
+  border-right:3px solid #C5A66A!important;
+}
+.v5-ayah-card .daily-ayah-text{
+  font-family:var(--font-quran)!important;font-size:23px!important;line-height:1.95!important;
+  color:var(--text)!important;text-align:center;padding:8px 4px;
+}
+.v5-ayah-card .daily-ayah-ref{
+  font-size:12px!important;color:#9B7A3B!important;font-weight:700;text-align:center;margin-bottom:12px;
+}
+body[data-theme="emerald"] .v5-ayah-card .daily-ayah-ref,
+body[data-theme="midnight"] .v5-ayah-card .daily-ayah-ref{color:#D9BE87!important;}
+
+/* Additional Services Grid (2x2 Clean Pills) */
+.v5-services-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;
+}
+.v5-svc-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:11px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;
+  transition:border-color .16s ease,transform .15s ease;
+}
+.v5-svc-card:active{transform:scale(0.98);}
+.v5-svc-card:hover{border-color:#C5A66A;}
+.v5-svc-ic{
+  width:34px;height:34px;border-radius:10px;background:var(--emerald-dim);color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.v5-svc-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;}
+.v5-svc-t{font-size:12.5px;font-weight:800;color:var(--text);}
+.v5-svc-s{font-size:10.5px;color:var(--muted);margin-top:1px;}
+
+/* Flat Modern Buttons (Zero 3D / Zero Glow) */
+.btn{
+  border-radius:11px!important;box-shadow:none!important;
+  border:1px solid var(--border)!important;background:var(--card2)!important;
+  color:var(--text)!important;font-weight:700!important;
+  transition:background .16s ease,transform .14s ease!important;
+}
+.btn-primary{
+  background:#123D32!important;color:#F7F4EB!important;border-color:#123D32!important;
+}
+.btn-emerald{
+  background:#245C49!important;color:#F7F4EB!important;border-color:#245C49!important;
+}
+.btn:active{transform:scale(0.97);}
+
+/* =====================================================================
+   LUXURY MODERN MUSHAF (Clean Ivory Paper + Hairline Gold Frame + True Night)
+   ===================================================================== */
+.mushaf-frame{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  padding:0!important;
+}
+.madinah-top-bar{
+  background:var(--card)!important;border:1px solid var(--border)!important;
+  border-radius:14px!important;padding:8px 10px!important;margin-bottom:10px!important;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.madinah-top-info{
+  font-size:13px!important;font-weight:800!important;color:var(--text)!important;
+  text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.madinah-menu-btn{
+  background:var(--card2)!important;border:1px solid var(--border)!important;
+  color:var(--emerald)!important;border-radius:10px!important;
+  padding:6px 10px!important;font-size:12px!important;font-weight:700!important;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+}
+.mushaf-inner-sheet{
+  background:#FAF6EC!important;
+  color:#202820!important;
+  border:1px solid #DFD5BE!important;
+  border-radius:18px!important;
+  padding:20px 18px 16px!important;
+  box-shadow:0 4px 20px rgba(18,61,50,0.06)!important;
+  position:relative;
+  outline:1px solid rgba(197,166,106,0.38);
+  outline-offset:-7px;
+  touch-action:pan-y;
+}
+.mushaf-corner{display:none!important;}
+.mushaf-wahy-bar{
+  display:flex!important;align-items:center;justify-content:space-between;
+  font-size:11.5px;font-weight:700;color:#6E6553;
+  padding:0 4px 10px;margin-bottom:10px;
+  border-bottom:1px solid rgba(197,166,106,0.28);
+}
+.surah-banner{
+  background:#123D32!important;
+  border:1px solid #C5A66A!important;
+  border-radius:12px!important;
+  padding:10px 16px!important;margin:0 auto 14px!important;
+  text-align:center;box-shadow:none!important;
+}
+.surah-banner::before,.surah-banner::after{display:none!important;}
+.surah-banner-title{
+  font-family:var(--font-quran)!important;font-size:22px!important;font-weight:700!important;
+  color:#FAF6EC!important;line-height:1.3;
+}
+.surah-banner-meta{font-size:11px!important;color:#DEC693!important;margin-top:2px;}
+.surah-bismillah{
+  font-family:var(--font-quran)!important;font-size:24px!important;
+  color:#123D32!important;text-align:center;margin:4px 0 14px!important;
+  padding-bottom:8px;border-bottom:1px solid rgba(197,166,106,0.25);
+}
+.quran-body{
+  font-family:var(--font-quran)!important;
+  color:#202820!important;line-height:2.38!important;
+  text-align:justify;text-align-last:center;
+}
+.ayah-num,.ayah-end,.verse-num{
+  color:#9B7A3B!important;font-weight:700!important;
+}
+.madinah-arabesque-bar{
+  margin-top:16px!important;padding-top:10px!important;
+  border-top:1px solid rgba(197,166,106,0.32)!important;
+  background:transparent!important;display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.madinah-orn-line{color:#C5A66A!important;font-size:11px!important;opacity:0.75;}
+.madinah-page-num{
+  background:rgba(197,166,106,0.16)!important;color:#123D32!important;
+  border:1px solid rgba(197,166,106,0.45)!important;
+  border-radius:999px!important;padding:2px 14px!important;
+  font-size:13px!important;font-weight:800!important;
+}
+
+/* True Night Reading Mode for Mushaf */
+.mushaf-frame.paper-oled .mushaf-inner-sheet,
+body[data-theme="emerald"] .mushaf-frame.paper-oled .mushaf-inner-sheet,
+body[data-theme="midnight"] .mushaf-frame.paper-oled .mushaf-inner-sheet{
+  background:#151B18!important;color:#E8E0CC!important;
+  border-color:rgba(197,166,106,0.26)!important;
+  outline-color:rgba(197,166,106,0.18)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,0.45)!important;
+}
+.mushaf-frame.paper-oled .quran-body{color:#E8E0CC!important;}
+.mushaf-frame.paper-oled .surah-bismillah{color:#D9BE87!important;}
+.mushaf-frame.paper-oled .mushaf-wahy-bar{color:#9AA89F!important;}
+.mushaf-frame.paper-oled .madinah-page-num{background:rgba(197,166,106,0.14)!important;color:#E6CFA0!important;}
+.mushaf-frame.paper-emerald .mushaf-inner-sheet{
+  background:#F0F4F1!important;color:#1A2721!important;border-color:#C7D6CE!important;
+}
+
+/* Clean Minimal Mushaf Bottom Dock */
+.madinah-dock{
+  margin-top:10px!important;background:var(--card)!important;
+  border:1px solid var(--border)!important;border-radius:16px!important;
+  padding:10px 12px!important;box-shadow:var(--shadow)!important;
+}
+.madinah-dock-audio{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.md-audio-btn{
+  width:36px!important;height:36px!important;border-radius:10px!important;
+  background:#123D32!important;color:#F7F4EB!important;border:none!important;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.md-audio-btn.sec{background:var(--card2)!important;color:var(--text)!important;border:1px solid var(--border)!important;}
+.md-reciter-pill{
+  flex:1;background:var(--card2)!important;border:1px solid var(--border)!important;
+  color:var(--text)!important;border-radius:10px!important;padding:8px 12px!important;
+  font-size:12.5px!important;font-weight:700!important;text-align:right;cursor:pointer;
+}
+.madinah-dock-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.md-act-btn{
+  background:var(--card2)!important;border:1px solid var(--border-soft)!important;
+  border-radius:10px!important;padding:7px 4px!important;color:var(--text)!important;
+  display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px!important;font-weight:700!important;
+  cursor:pointer;
+}
+.md-act-btn .md-ic{color:var(--emerald);display:flex;}
+
+/* 5-Tab Modern Bottom Navigation */
+.bottom-nav{
+  position:fixed!important;bottom:0!important;left:0!important;right:0!important;
+  width:100%!important;max-width:100%!important;border-radius:0!important;
+  transform:none!important;
+  background:var(--nav-bg)!important;
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--border)!important;
+  border-left:none!important;border-right:none!important;border-bottom:none!important;
+  display:grid!important;grid-template-columns:repeat(5,1fr)!important;
+  padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  box-shadow:0 -4px 18px rgba(18,61,50,0.06)!important;
+  z-index:120!important;
+}
+.nav-item{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;padding:5px 2px!important;
+  border-radius:12px!important;color:var(--muted)!important;background:transparent!important;
+  border:none!important;font-size:10.5px!important;font-weight:700!important;
+  transition:color .18s ease,background .18s ease!important;
+}
+.nav-item .ni-ic{display:flex;align-items:center;justify-content:center;height:22px;}
+.nav-item.active{
+  color:#123D32!important;background:rgba(18,61,50,0.08)!important;
+}
+body[data-theme="emerald"] .nav-item.active, body[data-theme="midnight"] .nav-item.active{
+  color:#D9BE87!important;background:rgba(197,166,106,0.14)!important;
+}
+
+/* More Tab Clean List */
+.v5-more-list{display:flex;flex-direction:column;gap:9px;margin-top:10px;}
+.v5-more-item{
+  background:var(--card);border:1px solid var(--border);border-radius:15px;
+  padding:13px 14px;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:border-color .16s ease;
+}
+.v5-more-item:hover{border-color:#C5A66A;}
+.v5-more-left{display:flex;align-items:center;gap:12px;}
+.v5-more-ic{
+  width:38px;height:38px;border-radius:11px;background:var(--emerald-dim);color:var(--emerald);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.v5-more-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;}
+.v5-ver-badge{
+  text-align:center;margin-top:18px;padding:12px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--border-soft);
+  font-size:12px;color:var(--muted);
+}
+
+
+/* =====================================================================
+   NOOR AL WAHY v5.5 – BENTO MODERN EDITION (Approved Concept B)
+   Alabaster #F8F7F4 | Ocean-Slate #0F252F | Champagne-Bronze #B8935A
+   ===================================================================== */
+:root, body[data-theme="sakinah"]{
+  --bg:#F8F7F4; --bg2:#F2EFE8; --card:#FFFFFF; --card2:#F7F3EB; --card-glass:rgba(255,255,255,0.94);
+  --border:#EAE4D8; --border-soft:#F0ECE2;
+  --gold:#0F252F; --gold2:#1B3E4D; --gold-dim:rgba(184,147,90,0.14);
+  --accent-gold:#B8935A; --accent-gold-bg:rgba(184,147,90,0.13);
+  --emerald:#0F252F; --emerald-soft:#1B3E4D; --emerald-dim:rgba(15,37,47,0.08);
+  --text:#1A2328; --muted:#637077; --danger:#C2414B; --ok:#1E7E5B;
+  --nav-bg:rgba(255,255,255,0.92);
+  --paper-bg:#FBF9F5; --paper-text:#1B2429; --paper-gold:#B8935A; --paper-border:#E6DFD1;
+  --shadow:0 4px 20px rgba(15,37,47,0.06);
+}
+body[data-theme="emerald"], body[data-theme="midnight"]{
+  --bg:#0B161C; --bg2:#102028; --card:#13252E; --card2:#19303B; --card-glass:rgba(19,37,46,0.94);
+  --border:rgba(184,147,90,0.22); --border-soft:rgba(255,255,255,0.07);
+  --gold:#D8B882; --gold2:#E8CFA0; --gold-dim:rgba(184,147,90,0.16);
+  --accent-gold:#D8B882; --accent-gold-bg:rgba(184,147,90,0.15);
+  --emerald:#D8B882; --emerald-soft:#1B3E4D; --emerald-dim:rgba(216,184,130,0.13);
+  --text:#F2EFE8; --muted:#97A8B0; --danger:#DF6A72; --ok:#3FA17E;
+  --nav-bg:rgba(19,37,46,0.94);
+  --paper-bg:#101A20; --paper-text:#EBE5D6; --paper-gold:#D8B882; --paper-border:rgba(184,147,90,0.22);
+}
+.brand-logo-v5{background:#0F252F!important;color:#D8B882!important;border-radius:14px!important;}
+.brand-title{color:#0F252F!important;}
+body[data-theme="emerald"] .brand-title, body[data-theme="midnight"] .brand-title{color:#F2EFE8!important;}
+
+.sky-hero.v5-hero{
+  background:linear-gradient(145deg,#0C1F28 0%,#122E3B 55%,#183C4B 100%)!important;
+  border-radius:24px!important;padding:18px 18px 14px!important;
+  border:1px solid rgba(184,147,90,0.32)!important;
+  box-shadow:0 12px 30px rgba(15,37,47,0.18)!important;
+}
+.bento-hero-flex{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:2;}
+.bento-gauge-wrap{position:relative;width:112px;height:112px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.bento-gauge-svg{position:absolute;inset:0;width:112px;height:112px;transform:rotate(-90deg);}
+.bento-gauge-bg{fill:none;stroke:rgba(255,255,255,0.12);stroke-width:6;}
+.bento-gauge-fg{fill:none;stroke:#D8B882;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease;}
+.bento-gauge-center{text-align:center;z-index:2;}
+.bento-gauge-center .sky-countdown{font-size:19px!important;margin:0!important;line-height:1.15!important;letter-spacing:0.5px!important;}
+.bento-gauge-sub{font-size:9.5px;color:rgba(242,239,232,0.72);margin-top:2px;}
+.bento-elapsed-pill{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(184,147,90,0.2);border:1px solid rgba(216,184,130,0.38);
+  color:#F2DFBA;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+
+.bento-quran-card{
+  background:linear-gradient(135deg,#FBF7EE,#F3EBDC);
+  border:1px solid rgba(184,147,90,0.42);border-radius:20px;
+  padding:15px 16px;margin-bottom:12px;cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .16s ease;
+}
+body[data-theme="emerald"] .bento-quran-card, body[data-theme="midnight"] .bento-quran-card{
+  background:linear-gradient(135deg,#162B35,#1C3542);border-color:rgba(216,184,130,0.3);
+}
+.bento-quran-card:active{transform:scale(0.985);}
+.bento-q-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;
+  background:#0F252F;color:#F8F7F4;font-size:11.5px;font-weight:700;margin-top:8px;
+}
+body[data-theme="emerald"] .bento-q-btn, body[data-theme="midnight"] .bento-q-btn{background:#D8B882;color:#0F252F;}
+
+.bento-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
+.bento-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:14px;cursor:pointer;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.bento-card:hover{border-color:#B8935A;}
+.bento-card:active{transform:scale(0.97);}
+.bento-ic{
+  width:38px;height:38px;border-radius:12px;background:var(--accent-gold-bg);color:#9B7740;
+  display:flex;align-items:center;justify-content:center;
+}
+body[data-theme="emerald"] .bento-ic, body[data-theme="midnight"] .bento-ic{color:#E8CFA0;}
+.bento-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;}
+.bento-t{font-size:14px;font-weight:800;color:var(--text);}
+.bento-s{font-size:11px;color:var(--muted);line-height:1.45;}
+
+.mushaf-inner-sheet{
+  background:#FBF9F5!important;border:none!important;outline:none!important;
+  border-top:1px solid rgba(184,147,90,0.35)!important;
+  border-bottom:1px solid rgba(184,147,90,0.35)!important;
+  border-radius:14px!important;padding:22px 16px 18px!important;
+  box-shadow:none!important;
+}
+.surah-banner{
+  background:transparent!important;border:none!important;
+  border-top:1px solid rgba(184,147,90,0.45)!important;
+  border-bottom:1px solid rgba(184,147,90,0.45)!important;
+  border-radius:0!important;padding:10px 12px!important;
+}
+.surah-banner-title{color:#0F252F!important;font-size:26px!important;}
+.surah-banner-meta{color:#8E7040!important;}
+.mushaf-frame.paper-oled .surah-banner-title{color:#F2EFE8!important;}
+.mushaf-frame.paper-oled .surah-banner-meta{color:#D8B882!important;}
+.madinah-dock{
+  background:transparent!important;border:none!important;box-shadow:none!important;padding:8px 0 4px!important;
+}
+.madinah-dock-audio{
+  background:#0F252F!important;border-radius:999px!important;padding:7px 10px!important;
+  border:1px solid rgba(184,147,90,0.32)!important;box-shadow:0 8px 22px rgba(15,37,47,0.18)!important;
+}
+.md-audio-btn{background:#FFFFFF!important;color:#0F252F!important;border-radius:999px!important;}
+.md-audio-btn.sec{background:rgba(255,255,255,0.14)!important;color:#F8F7F4!important;border:none!important;}
+.md-reciter-pill{background:transparent!important;border:none!important;color:#F8F7F4!important;}
+
+.bottom-nav{
+  left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;border-radius:999px!important;
+  border:1px solid var(--border)!important;
+  box-shadow:0 10px 30px rgba(15,37,47,0.12)!important;
+  padding:6px 8px!important;
+}
+.nav-item.active{
+  background:#F2ECE0!important;color:#0F252F!important;border-radius:999px!important;
+}
+body[data-theme="emerald"] .nav-item.active, body[data-theme="midnight"] .nav-item.active{
+  background:rgba(216,184,130,0.18)!important;color:#E8CFA0!important;
+}
+.btn-primary{background:#0F252F!important;border-color:#0F252F!important;}
+.btn-emerald{background:#1B3E4D!important;border-color:#1B3E4D!important;}
+
+.vr-word{display:inline-block;padding:2px 6px;margin:2px;border-radius:8px;font-family:var(--font-quran);font-size:23px;}
+.vr-ok{background:rgba(30,126,91,0.16);color:#146347;}
+.vr-err{background:rgba(194,65,75,0.16);color:#B22D37;text-decoration:underline wavy #C2414B;}
+body[data-theme="emerald"] .vr-ok, body[data-theme="midnight"] .vr-ok{color:#5CD3A4;}
+body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#FF8B94;}
+.vr-mic-btn{
+  width:68px;height:68px;border-radius:999px;border:none;
+  background:#0F252F;color:#F8F7F4;font-size:26px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(15,37,47,0.22);transition:transform .16s ease,background .18s ease;
+}
+.vr-mic-btn.rec{background:#C2414B;transform:scale(1.06);}
+
 </style>
 </head>
 <body data-theme="sakinah">
 
 <div class="topbar">
   <div class="brand">
-    <div class="brand-logo">۞</div>
+    <div class="brand-logo-v5" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </div>
     <div>
       <div class="brand-title">نور الوحي</div>
       <div class="brand-sub" id="topHijri">...</div>
     </div>
   </div>
   <div class="top-actions">
-    <button class="icon-btn" onclick="openQiblaModal()" title="القبلة">🧭</button>
-    <button class="icon-btn" onclick="cycleTheme()" title="تبديل الوضع الفاتح/الليلي">🌗</button>
-    <button class="icon-btn" onclick="openSettings()" title="الإعدادات">⚙️</button>
+    <button class="icon-btn" onclick="openQiblaModal()" title="القبلة" aria-label="القبلة">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+    </button>
+    <button class="icon-btn" onclick="cycleTheme()" title="الوضع الفاتح / الليلي" aria-label="تبديل المظهر">
+      <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+    <button class="icon-btn" onclick="openSettings()" title="الإعدادات" aria-label="الإعدادات">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
   </div>
 </div>
 
 <div class="toast" id="toastBox"></div>
 
-<!-- ==================== TAB 1: SAKINAH HOME ==================== -->
+<!-- ==================== TAB 1: NOOR AL WAHY v5.5 BENTO HOME ==================== -->
 <div class="container tab-panel active" id="tab-prayer">
-  <div class="sky-hero sky-dawn" id="skyHero">
-    <svg class="sky-mosque" viewBox="0 0 400 80" preserveAspectRatio="none">
-      <path d="M0,80 L0,62 L40,62 L40,48 L48,48 L48,24 L52,14 L56,24 L56,48 L64,48 L64,62 L145,62 C155,34 180,22 200,12 C220,22 245,34 255,62 L336,62 L336,48 L344,48 L344,24 L348,14 L352,24 L352,48 L360,48 L360,62 L400,62 L400,80 Z" fill="#173B35"/>
-    </svg>
-    <div class="sky-city-pill" onclick="openSettings()">📍 <span id="cityBadge">الجيزة</span></div>
+  <div class="v5-greeting-row">
+    <div>
+      <div class="v5-greet-main" id="dailyGreetingText">السلام عليكم ورحمة الله</div>
+      <div class="v5-greet-sub">نور الوحي • رفيقك اليومي للقرآن والصلاة</div>
+    </div>
+    <button class="v5-city-chip" onclick="openSettings()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span id="cityBadge">الجيزة</span>
+    </button>
+  </div>
+
+  <div class="sky-hero v5-hero" id="skyHero">
     <div class="sky-frosted-card">
-      <div class="sky-next-lbl">باقي على صلاة <b id="nextPrayerName">الظهر</b></div>
-      <div class="sky-countdown" id="countdownStr">00:00:00</div>
-      <div class="sky-sub-row">
-        <span id="liveClock">00:00:00 AM</span>
-        <span>•</span>
-        <span id="hijriDate">...</span>
+      <div class="bento-hero-flex">
+        <div style="flex:1;min-width:0;">
+          <div class="sky-next-lbl">الصلاة القادمة • <b id="nextPrayerName">الظهر</b></div>
+          <div class="sky-sub-row" style="margin-top:6px;">
+            <span id="liveClock">00:00:00</span>
+            <span>•</span>
+            <span id="hijriDate">...</span>
+          </div>
+          <div class="v5-hero-date" id="gregDate">...</div>
+          <div class="bento-elapsed-pill" id="elapsedPrayerPill">⏱️ مضى على الصلاة 00:00</div>
+          <div class="iqamah-pill" id="iqamahPill">متبقي على الإقامة: 00:00</div>
+        </div>
+        <div class="bento-gauge-wrap">
+          <svg class="bento-gauge-svg" viewBox="0 0 112 112">
+            <circle class="bento-gauge-bg" cx="56" cy="56" r="48"/>
+            <circle class="bento-gauge-fg" id="progressRing" cx="56" cy="56" r="48" stroke-dasharray="301.59" stroke-dashoffset="75"/>
+          </svg>
+          <div class="bento-gauge-center">
+            <div class="sky-countdown" id="countdownStr">00:00:00</div>
+            <div class="bento-gauge-sub">متبقي</div>
+          </div>
+        </div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px;" id="gregDate">...</div>
-      <div class="iqamah-pill" id="iqamahPill">🕌 متبقي على الإقامة: 00:00</div>
-      <svg style="display:none;"><circle id="progressRing" cx="60" cy="60" r="48"/></svg>
     </div>
   </div>
 
@@ -591,60 +1161,129 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     <div class="prayer-strip" id="prayerStrip"></div>
   </div>
 
-  <div class="progress-card" onclick="const b=document.getElementById('worshipExpand');b.style.display=(b.style.display==='none'?'block':'none');">
+  <div class="bento-quran-card" onclick="switchTab('quran')">
     <div class="row-between">
-      <span style="font-size:13.5px;font-weight:800;">✅ تقدم العبادات اليومية</span>
-      <span class="badge" id="trackerScore">0 / 9</span>
+      <div>
+        <div style="font-size:16px;font-weight:900;color:var(--text);">المصحف الشريف</div>
+        <div id="bentoLastReadSub" style="font-size:11.5px;color:var(--muted);margin-top:3px;">متابعة القراءة • المصحف المدني المفتوح</div>
+      </div>
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
     </div>
-    <div class="prog-track"><div class="prog-fill" id="worshipProgFill" style="width:0%;"></div></div>
-    <div id="worshipExpand" style="display:none;margin-top:12px;" onclick="event.stopPropagation()">
-      <div class="tracker-grid" id="prayerTrackerGrid"></div>
-      <div class="row" style="margin-top:8px;gap:6px;" id="extraWorshipGrid"></div>
+    <div class="prog-track" style="margin-top:10px;"><div class="prog-fill" id="bentoQuranProg" style="width:24%;"></div></div>
+    <div class="row-between" style="margin-top:8px;">
+      <span class="bento-q-btn">متابعة القراءة ←</span>
+      <button class="btn btn-xs" onclick="event.stopPropagation();openVoiceReciteModal();" style="background:rgba(15,37,47,0.08)!important;border-color:rgba(184,147,90,0.4)!important;">🎙️ سمّع بصوتك</button>
     </div>
   </div>
 
-  <div class="shortcut-grid">
-    <div class="sc-tile sc-sage" onclick="switchTab('quran')"><span class="sc-ic">📖</span><div class="sc-lbl">القرآن</div></div>
-    <div class="sc-tile sc-sand" onclick="openSmartAzkar()"><span class="sc-ic">📿</span><div class="sc-lbl" id="smartAzkarTitle">الأذكار</div></div>
-    <div class="sc-tile sc-warm" onclick="openLibrarySection('hadith')"><span class="sc-ic">📜</span><div class="sc-lbl">الحديث</div></div>
-    <div class="sc-tile sc-lav" onclick="toggleQuranRadio()"><span class="sc-ic">📻</span><div class="sc-lbl" id="radioToggleBtn">الإذاعة</div></div>
+  <div class="bento-grid-2">
+    <div class="bento-card" onclick="openSmartAzkar()">
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <div>
+        <div class="bento-t" id="smartAzkarTitle">الأذكار والسبحة</div>
+        <div class="bento-s">أذكار الصباح والمساء والمسبحة</div>
+      </div>
+    </div>
+    <div class="bento-card" onclick="openLibrarySection('hadith')">
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+      <div>
+        <div class="bento-t">الكتب والأحاديث</div>
+        <div class="bento-s">الأربعون النووية وكتب السنة</div>
+      </div>
+    </div>
+    <div class="bento-card" onclick="openLibrarySection('game');setTimeout(function(){if(typeof switchGameSubTab==='function')switchGameSubTab('solo');},60);">
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div>
+        <div class="bento-t">رحلة الآيات</div>
+        <div class="bento-s">مراحل مشوّقة لاختبار حفظك</div>
+      </div>
+    </div>
+    <div class="bento-card" onclick="openLibrarySection('game');setTimeout(function(){if(typeof switchGameSubTab==='function')switchGameSubTab('family');},60);">
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div>
+        <div class="bento-t">تحدي العائلة</div>
+        <div class="bento-s">منافسة ثنائية سريعة بدون نت</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bento-card" style="flex-direction:row;align-items:center;margin-bottom:12px;" onclick="openMosqueMode()">
+    <div class="row" style="gap:12px;">
+      <div class="bento-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V11l7-7 7 7v10"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg></div>
+      <div>
+        <div class="bento-t">المسجد والقبلة</div>
+        <div class="bento-s">وضع الهدوء في المسجد وبوصلة القبلة</div>
+      </div>
+    </div>
+    <button class="btn btn-xs" id="adhanBtn" onclick="event.stopPropagation();toggleAdhan();">الأذان</button>
+  </div>
+
+  <div class="v5-hasanat-card">
+    <div class="v5-hasanat-top" onclick="openLibrarySection('stats')">
+      <div class="v5-hasanat-left">
+        <div class="v5-tree-badge" id="hasanatTreeVisual">🌱</div>
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--text);">غرسة الحسنات • <span id="hasanatTreeStageLbl" style="color:var(--accent-gold);">بذرة طيبة</span></div>
+          <div id="hasanatTreeSub" style="font-size:11.5px;color:var(--muted);margin-top:2px;">صلِّ فرضاً أو اذكر الله لتنمو غرستك اليوم</div>
+        </div>
+      </div>
+      <span class="badge" id="trackerScore">0 / 9</span>
+    </div>
+    <div class="v5-prog-bar-wrap" onclick="const b=document.getElementById('worshipExpand');b.style.display=(b.style.display==='none'?'block':'none');">
+      <div class="row-between" style="font-size:11.5px;color:var(--muted);">
+        <span>متابعة العبادات اليومية</span>
+        <span style="color:var(--accent-gold);font-weight:700;">التفاصيل ▾</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="worshipProgFill" style="width:0%;"></div></div>
+      <div id="worshipExpand" style="display:none;margin-top:10px;" onclick="event.stopPropagation()">
+        <div class="tracker-grid" id="prayerTrackerGrid"></div>
+        <div class="row" style="margin-top:8px;gap:6px;" id="extraWorshipGrid"></div>
+      </div>
+    </div>
   </div>
   <div id="radioStatusSub" style="display:none;"></div>
   <div id="smartAzkarSub" style="display:none;"></div>
 
-  <div class="card card-gold">
-    <div class="card-head">
-      <div class="card-title">📖 آية اليوم</div>
-      <div class="row" style="gap:5px;">
-        <button class="btn btn-xs" id="adhanBtn" onclick="toggleAdhan()">🕌 الأذان</button>
-        <button class="btn btn-xs" onclick="testNativeZikr()">✨ ذكر عائم</button>
-      </div>
+  <div class="v5-ayah-card">
+    <div class="card-head" style="margin-bottom:6px;">
+      <div class="card-title" style="font-size:13.5px;">آية اليوم</div>
+      <button class="btn btn-xs" onclick="testNativeZikr()">ذكر عائم</button>
     </div>
     <div class="daily-ayah-text" id="dailyAyahText">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
     <div class="daily-ayah-ref" id="dailyAyahRef">سورة الرعد • آية 28</div>
-    <div class="row">
-      <button class="btn btn-primary btn-sm grow" onclick="listenDailyAyah()">▶ استماع</button>
-      <button class="btn btn-sm grow" onclick="tafsirDailyAyah()">📚 تفسير</button>
-      <button class="btn btn-emerald btn-sm grow" onclick="shareDailyAyahCard()">🎨 بطاقة وحي</button>
+    <div class="row" style="gap:7px;">
+      <button class="btn btn-primary btn-sm grow" onclick="listenDailyAyah()">استماع</button>
+      <button class="btn btn-sm grow" onclick="tafsirDailyAyah()">التفسير</button>
+      <button class="btn btn-emerald btn-sm grow" onclick="shareDailyAyahCard()">بطاقة وحي</button>
     </div>
   </div>
 
-  <div class="card" style="background:linear-gradient(135deg,#E7F5EE,#FBF4DF);cursor:pointer;" onclick="openLibrarySection('stats')">
-    <div class="row-between">
-      <div class="row" style="gap:10px;">
-        <div id="hasanatTreeVisual" style="font-size:36px;line-height:1;">🌱</div>
-        <div>
-          <div style="font-size:13.5px;font-weight:900;color:#143B2E;">🌿 غرسة الحسنات: <span id="hasanatTreeStageLbl">بذرة طيبة</span></div>
-          <div id="hasanatTreeSub" style="font-size:11.5px;color:#476359;margin-top:2px;">صلِّ فرضاً أو اذكر الله لتنمو غرستك اليوم</div>
-        </div>
-      </div>
-      <button class="btn btn-emerald btn-xs" onclick="event.stopPropagation();openMosqueMode();">🕌 المسجد</button>
+  <div class="v5-sec-head">
+    <div class="v5-sec-title">خدمات إضافية</div>
+    <div class="v5-sec-sub">التسميع الصوتي والإذاعة والتعلم</div>
+  </div>
+  <div class="v5-services-grid">
+    <div class="v5-svc-card" onclick="openRadioStationsModal()">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
+      <div><div class="v5-svc-t" id="radioToggleBtn">راديو القرآن المباشر</div><div class="v5-svc-s">بث مستقر + محطات متعددة</div></div>
+    </div>
+    <div class="v5-svc-card" onclick="openVoiceReciteModal()">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
+      <div><div class="v5-svc-t">التسميع بالصوت</div><div class="v5-svc-s">اقرأ ويصحح لك فوراً</div></div>
+    </div>
+    <div class="v5-svc-card" onclick="openLibrarySection('hifz','taj')">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <div><div class="v5-svc-t">أكاديمية التجويد</div><div class="v5-svc-s">فيديوهات فارس عنتر</div></div>
+    </div>
+    <div class="v5-svc-card" onclick="openLibrarySection('fiqh')">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4z"/><path d="M19 7l-2 6h4z"/></svg></div>
+      <div><div class="v5-svc-t">فقه العبادات</div><div class="v5-svc-s">الطهارة والصلاة أوفلاين</div></div>
     </div>
   </div>
 
   <div class="card">
     <div class="card-head">
-      <div class="card-title">🌙 النوافل والمواسم اليوم</div>
+      <div class="card-title">النوافل والمواسم اليوم</div>
       <span class="badge" id="seasonBadge">سُنن</span>
     </div>
     <div class="nawafil-grid" id="nawafilGrid"></div>
@@ -719,9 +1358,19 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 
   <div class="mushaf-frame paper-cream book-mode" id="mushafFrame">
     <div class="madinah-top-bar">
-      <button class="madinah-menu-btn" onclick="toggleReaderTools()">☰ الأدوات</button>
-      <div class="madinah-top-info">📖 <span id="madinahTopInfo">سورة: الفاتحة - آية: 1</span></div>
-      <button class="madinah-menu-btn" onclick="toggleFocusReading()" title="وضع القراءة المركّزة">⛶</button>
+      <button class="madinah-menu-btn" onclick="toggleReaderTools()" title="أدوات المصحف">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span>الأدوات</span>
+      </button>
+      <div class="madinah-top-info"><span id="madinahTopInfo">سورة: الفاتحة - آية: 1</span></div>
+      <div style="display:flex;gap:5px;">
+        <button class="madinah-menu-btn" onclick="toggleMushafNight()" title="وضع القراءة الليلي">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="madinah-menu-btn" onclick="toggleFocusReading()" title="وضع القراءة المركّزة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
     </div>
     <div class="mushaf-inner-sheet" id="mushafSheet">
       <span class="mushaf-corner tr">❖</span><span class="mushaf-corner tl">❖</span>
@@ -755,15 +1404,19 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
     </div>
     <div class="madinah-dock">
       <div class="madinah-dock-audio">
-        <button class="md-audio-btn" onclick="dockPlaySelectedAyah()">▶</button>
-        <button class="md-audio-btn" onclick="stopQuranAudio()">⏹</button>
+        <button class="md-audio-btn" onclick="dockPlaySelectedAyah()" title="تشغيل الآية">
+          <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button class="md-audio-btn sec" onclick="stopQuranAudio()" title="إيقاف التلاوة">
+          <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+        </button>
         <button class="md-reciter-pill" id="madinahReciterName" onclick="toggleReaderTools()">القارئ: مشاري العفاسي</button>
       </div>
       <div class="madinah-dock-actions">
-        <button class="md-act-btn" onclick="dockBookmarkAyah()"><span class="md-ic">🔖</span><span>علامة</span></button>
-        <button class="md-act-btn" onclick="dockTafsirAyah()"><span class="md-ic">💬</span><span>التفسير</span></button>
-        <button class="md-act-btn" onclick="dockCopyAyah()"><span class="md-ic">📋</span><span>نسخ</span></button>
-        <button class="md-act-btn" onclick="dockShareAyah()"><span class="md-ic">🔗</span><span>مشاركة</span></button>
+        <button class="md-act-btn" onclick="dockBookmarkAyah()"><span class="md-ic"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span>علامة</span></button>
+        <button class="md-act-btn" onclick="dockTafsirAyah()"><span class="md-ic"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>التفسير</span></button>
+        <button class="md-act-btn" onclick="dockCopyAyah()"><span class="md-ic"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span>نسخ</span></button>
+        <button class="md-act-btn" onclick="dockShareAyah()"><span class="md-ic"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span><span>مشاركة</span></button>
       </div>
     </div>
   </div>
@@ -1169,12 +1822,91 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
   <button class="btn btn-xs" onclick="stopQuranAudio()">✕</button>
 </div>
 
-<!-- 4-TAB FLOATING PILL BOTTOM NAV (SAKINAH) -->
+<!-- ==================== TAB 5: MORE (NOOR AL WAHY v5.0) ==================== -->
+<div class="container tab-panel" id="tab-more">
+  <div class="v5-sec-head" style="margin-top:4px;">
+    <div class="v5-sec-title" style="font-size:17px;">المزيد والإعدادات</div>
+    <div class="v5-sec-sub">أدوات نور الوحي</div>
+  </div>
+  <div class="v5-more-list">
+    <div class="v5-more-item" onclick="openQiblaModal()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">اتجاه القبلة</div><div style="font-size:11.5px;color:var(--muted);">بوصلة دقيقة للقبلة</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openMosqueMode()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V11l7-7 7 7v10"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">وضع المسجد</div><div style="font-size:11.5px;color:var(--muted);">هدوء تام وتذكير بأذكار المسجد</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openLibrarySection('offline')">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">مركز التحميل أوفلاين</div><div style="font-size:11.5px;color:var(--muted);">تحميل التلاوات للعمل بدون إنترنت</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openLibrarySection('studio')">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">ستوديو بطاقات الوحي</div><div style="font-size:11.5px;color:var(--muted);">تصميم ومشاركة بطاقات الآيات</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openLibrarySection('stats')">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">إحصائيات العبادات والحسنات</div><div style="font-size:11.5px;color:var(--muted);">تقريرك الأسبوعي وغرسة الحسنات</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="cycleTheme()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">تبديل المظهر (فاتح / داكن)</div><div style="font-size:11.5px;color:var(--muted);">راحة بصرية في النهار والليل</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openSettings()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">الإعدادات الكاملة</div><div style="font-size:11.5px;color:var(--muted);">المدينة، الأذان، والتنبيهات العائمة</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+  </div>
+  <div class="v5-ver-badge">
+    <div style="font-weight:800;color:var(--text);">نور الوحي — Noor Al Wahy</div>
+    <div style="margin-top:3px;">v5.5 – Bento Edition</div>
+  </div>
+</div>
+
+<!-- 5-TAB MODERN BOTTOM NAVIGATION (LUCIDE-STYLE INLINE SVG) -->
 <nav class="bottom-nav">
-  <button class="nav-item active" id="nav-prayer" onclick="switchTab('prayer')"><span class="ni-ic">🏠</span><span>الرئيسية</span></button>
-  <button class="nav-item" id="nav-quran" onclick="switchTab('quran')"><span class="ni-ic">📖</span><span>المصحف</span></button>
-  <button class="nav-item" id="nav-azkar" onclick="switchTab('azkar')"><span class="ni-ic">📿</span><span>الأذكار</span></button>
-  <button class="nav-item" id="nav-hifz" onclick="switchTab('hifz')"><span class="ni-ic">📚</span><span>المكتبة</span></button>
+  <button class="nav-item active" id="nav-prayer" onclick="switchTab('prayer')">
+    <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+    <span>الرئيسية</span>
+  </button>
+  <button class="nav-item" id="nav-quran" onclick="switchTab('quran')">
+    <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+    <span>المصحف</span>
+  </button>
+  <button class="nav-item" id="nav-azkar" onclick="switchTab('azkar')">
+    <span class="ni-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+    <span>الأذكار</span>
+  </button>
+  <button class="nav-item" id="nav-hifz" onclick="switchTab('hifz')">
+    <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+    <span>المكتبة</span>
+  </button>
+  <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+    <span class="ni-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></span>
+    <span>المزيد</span>
+  </button>
 </nav>
 
 <!-- ==================== BOTTOM SHEET: WORD + TAFSIR + TOOLS ==================== -->
@@ -1323,6 +2055,59 @@ body[data-theme="emerald"] .lib-ic-circle,body[data-theme="midnight"] .lib-ic-ci
 
 <audio id="quranAudio" preload="none"></audio>
 <audio id="adhanAudio" src="adhan.mp3" preload="auto"></audio>
+
+
+<!-- ==================== VOICE RECITATION CHECKER MODAL (v5.5) ==================== -->
+<div class="modal-backdrop sheet" id="voiceReciteModal" onclick="if(event.target===this)closeVoiceReciteModal()">
+  <div class="modal-box">
+    <div class="sheet-handle"></div>
+    <div class="row-between" style="margin-bottom:10px;">
+      <div>
+        <div style="font-size:17px;font-weight:900;color:var(--text);">🎙️ التسميع والتصحيح بالصوت</div>
+        <div style="font-size:11.5px;color:var(--muted);">اقرأ الآية بصوتك والبرنامج يتحقق كلمة بكلمة</div>
+      </div>
+      <button class="icon-btn" onclick="closeVoiceReciteModal()">✕</button>
+    </div>
+    <div class="row" style="gap:6px;margin-bottom:10px;">
+      <select class="select grow" id="vrSurahSel" onchange="vrLoadSurah()"></select>
+      <input type="number" class="input" id="vrAyahNum" value="1" min="1" style="width:74px;text-align:center;" onchange="vrLoadAyah()">
+      <button class="btn btn-xs" onclick="vrHideTarget=!vrHideTarget;vrRenderTarget();">👁️ إخفاء/إظهار</button>
+    </div>
+    <div id="vrTargetBox" style="padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--border);text-align:center;font-family:var(--font-quran);font-size:23px;line-height:2.1;margin-bottom:12px;"></div>
+    <div style="text-align:center;margin:10px 0;">
+      <button class="vr-mic-btn" id="vrMicBtn" onclick="toggleVoiceRecite()">🎙️</button>
+      <div id="vrStatusText" style="font-size:12px;color:var(--muted);margin-top:8px;">اضغط على الميكروفون وابدأ القراءة بوضوح</div>
+    </div>
+    <div id="vrResultBox" style="display:none;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--border);margin-top:10px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span id="vrVerdict" style="font-weight:800;font-size:13.5px;"></span>
+        <span class="badge" id="vrScoreBadge">0%</span>
+      </div>
+      <div id="vrDiffWords" style="line-height:2.1;text-align:center;"></div>
+      <div id="vrHeardRaw" style="font-size:11px;color:var(--muted);margin-top:8px;border-top:1px solid var(--border-soft);padding-top:6px;"></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px;">
+      <button class="btn btn-sm grow" onclick="vrStepAyah(-1)">→ الآية السابقة</button>
+      <button class="btn btn-primary btn-sm grow" onclick="vrStepAyah(1)">الآية التالية ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MULTI-STATION QURAN RADIO MODAL (v5.5) ==================== -->
+<div class="modal-backdrop sheet" id="radioStationsModal" onclick="if(event.target===this)closeRadioStationsModal()">
+  <div class="modal-box">
+    <div class="sheet-handle"></div>
+    <div class="row-between" style="margin-bottom:10px;">
+      <div>
+        <div style="font-size:17px;font-weight:900;color:var(--text);">📻 إذاعات القرآن الكريم المباشرة</div>
+        <div id="radioModalStatus" style="font-size:11.5px;color:var(--muted);">بث مباشر مستقر مع إعادة اتصال تلقائي</div>
+      </div>
+      <button class="icon-btn" onclick="closeRadioStationsModal()">✕</button>
+    </div>
+    <div id="radioStationsList" style="display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;"></div>
+    <button class="btn btn-danger btn-sm" style="width:100%;margin-top:12px;" onclick="stopAllQuranRadio()">⏹ إيقاف الإذاعة</button>
+  </div>
+</div>
 
 <script src="quran_data.js"></script>
 <script>
@@ -4883,6 +5668,317 @@ function initApp() {
   };
 }
 initApp();
+
+// ==================== NOOR AL WAHY v5.0 MODERN ENHANCEMENTS ====================
+(function initNoorV5(){
+  // 1. Calm Dynamic Daily Greeting
+  function updateDailyGreeting(){
+    const el = document.getElementById('dailyGreetingText');
+    if(!el) return;
+    const h = new Date().getHours();
+    if(h >= 4 && h < 12) el.textContent = 'صباح الخير والبركة';
+    else if(h >= 12 && h < 17) el.textContent = 'طاب يومك بذكر الله';
+    else if(h >= 17 && h < 21) el.textContent = 'مساء السكينة والطمأنينة';
+    else el.textContent = 'ليلة هادئة عامرة بالذكر';
+  }
+  updateDailyGreeting();
+  setInterval(updateDailyGreeting, 300000);
+
+  // 2. True Night Reading Mode toggle for Mushaf
+  window.toggleMushafNight = function(){
+    const frame = document.getElementById('mushafFrame');
+    if(!frame) return;
+    const isNight = frame.classList.contains('paper-oled');
+    if(typeof setMushafPaper === 'function'){
+      setMushafPaper(isNight ? 'cream' : 'oled');
+    } else {
+      frame.classList.toggle('paper-oled', !isNight);
+      frame.classList.toggle('paper-cream', isNight);
+    }
+    if(typeof showToast === 'function') showToast(isNight ? 'تم تفعيل الورق العاجي للمصحف' : 'تم تفعيل الوضع الليلي للقراءة');
+  };
+
+  // 3. Touch Swipe Navigation between Mushaf pages
+  const sheet = document.getElementById('mushafSheet');
+  if(sheet){
+    let sx = 0, sy = 0;
+    sheet.addEventListener('touchstart', function(e){
+      if(!e.touches || !e.touches.length) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    sheet.addEventListener('touchend', function(e){
+      if(!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if(Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6){
+        if(typeof flipMushafPage === 'function'){
+          // RTL Arabic book: swipe right -> next page (1), swipe left -> prev page (-1)
+          flipMushafPage(dx > 0 ? 1 : -1);
+        }
+      }
+    }, { passive: true });
+  }
+})();
+
+
+// ==================== NOOR AL WAHY v5.5 BENTO + ELAPSED TIMER + VOICE RECITE + RADIO ====================
+(function initNoorV55(){
+  function updateElapsedAndBento(){
+    try {
+      const pill = document.getElementById('elapsedPrayerPill');
+      if (pill && typeof computeDayTimes === 'function' && typeof S !== 'undefined') {
+        const now = new Date();
+        const times = computeDayTimes(now, S.lat || 30.0131, S.lon || 31.2089, S.method || 'Egypt');
+        const keys = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+        let prevName = '', prevMs = 0, nextMs = 0;
+        const nowMs = now.getTime();
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i][0], nm = keys[i][1];
+          const hr = times[k];
+          if (typeof hr !== 'number' || isNaN(hr)) continue;
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(hr), Math.floor((hr % 1) * 60), Math.floor((((hr % 1) * 60) % 1) * 60));
+          const ms = d.getTime();
+          if (ms <= nowMs) { prevName = nm; prevMs = ms; }
+          else if (!nextMs) { nextMs = ms; }
+        }
+        if (prevMs > 0) {
+          const elSec = Math.max(0, Math.floor((nowMs - prevMs) / 1000));
+          const elH = Math.floor(elSec / 3600);
+          const elM = Math.floor((elSec % 3600) / 60);
+          const elS = elSec % 60;
+          const pad = n => String(n).padStart(2, '0');
+          if (elH === 0) pill.textContent = `⏱️ مضى على ${prevName} ${pad(elM)}:${pad(elS)}`;
+          else pill.textContent = `⏱️ مضى على ${prevName} ${elH}س ${pad(elM)}د ${pad(elS)}ث`;
+        } else {
+          pill.textContent = '⏱️ قيام الليل • قبل الفجر';
+        }
+        const ring = document.getElementById('progressRing');
+        if (ring && prevMs > 0 && nextMs > prevMs) {
+          const frac = Math.max(0, Math.min(1, (nowMs - prevMs) / (nextMs - prevMs)));
+          ring.setAttribute('stroke-dashoffset', String((301.59 * (1 - frac)).toFixed(1)));
+        }
+      }
+      const sub = document.getElementById('bentoLastReadSub');
+      if (sub && typeof curSurah !== 'undefined' && typeof SURAHS !== 'undefined') {
+        const sObj = SURAHS[curSurah - 1];
+        if (sObj) {
+          sub.textContent = `متابعة القراءة • سورة ${sObj.n || sObj.name || curSurah}`;
+          const bar = document.getElementById('bentoQuranProg');
+          if (bar) bar.style.width = Math.max(6, Math.round((curSurah / 114) * 100)) + '%';
+        }
+      }
+    } catch (e) {}
+  }
+  updateElapsedAndBento();
+  setInterval(updateElapsedAndBento, 1000);
+
+  // Dynamic Multi-Station Radio (Cairo Primary + Live MP3Quran Directory!)
+  let RADIO_STATIONS = [
+    { id:'cairo', name:'إذاعة القرآن الكريم — القاهرة', url: (typeof CAIRO_RADIO_URL !== 'undefined' ? CAIRO_RADIO_URL : 'https://stream.radiojar.com/8s5u5tpdtwzuv') }
+  ];
+  let radioLoadedApi = false, activeStationId = '';
+  function loadLiveRadioDirectory(){
+    if (radioLoadedApi) return;
+    radioLoadedApi = true;
+    fetch('https://mp3quran.net/api/v3/radios?language=ar')
+      .then(r => r.json())
+      .then(d => {
+        if (!d || !Array.isArray(d.radios)) return;
+        const picks = d.radios.filter(x => /القاهرة|العفاسي|عبدالباسط|المنشاوي|الحصري|السديس|تراتيل|تفسير/.test(x.name || '')).slice(0, 10);
+        picks.forEach(x => {
+          if (x.url && !RADIO_STATIONS.some(s => s.url === x.url)) {
+            RADIO_STATIONS.push({ id:'r_' + x.id, name: x.name, url: x.url });
+          }
+        });
+        renderRadioModalList();
+      }).catch(() => {});
+  }
+  function renderRadioModalList(){
+    const list = document.getElementById('radioStationsList');
+    if (!list) return;
+    list.innerHTML = RADIO_STATIONS.map(st => {
+      const on = (radioPlaying && activeStationId === st.id);
+      return `<div class="v5-more-item" onclick="playQuranStation('${st.id}')" style="${on ? 'border-color:#B8935A;background:var(--accent-gold-bg);' : ''}">
+        <div style="font-weight:800;font-size:13.5px;">${on ? '🔊 ' : '📻 '}${st.name}</div>
+        <span class="badge">${on ? 'يعمل الآن' : 'تشغيل'}</span>
+      </div>`;
+    }).join('');
+  }
+  window.openRadioStationsModal = function(){
+    renderRadioModalList();
+    loadLiveRadioDirectory();
+    const m = document.getElementById('radioStationsModal');
+    if (m) m.classList.add('open');
+  };
+  window.closeRadioStationsModal = function(){
+    const m = document.getElementById('radioStationsModal');
+    if (m) m.classList.remove('open');
+  };
+  window.stopAllQuranRadio = function(){
+    radioPlaying = false; activeStationId = '';
+    if (typeof hasNative === 'function' && hasNative() && nativeMode === 'radio') {
+      try { window.AndroidAudio.stop(); } catch (e) {}
+      nativeMode = ''; nativePlaying = false;
+    }
+    if (radioAudioEl) { try { radioAudioEl.pause(); radioAudioEl.src = ''; } catch (e) {} }
+    const btn = document.getElementById('radioToggleBtn');
+    if (btn) btn.textContent = 'راديو القرآن المباشر';
+    const st = document.getElementById('radioModalStatus');
+    if (st) st.textContent = 'تم إيقاف البث';
+    renderRadioModalList();
+    if (typeof showToast === 'function') showToast('تم إيقاف الإذاعة');
+  };
+  window.playQuranStation = function(id){
+    const st = RADIO_STATIONS.find(x => x.id === id) || RADIO_STATIONS[0];
+    if (typeof stopQuranAudio === 'function') stopQuranAudio();
+    radioPlaying = true; activeStationId = st.id;
+    const btn = document.getElementById('radioToggleBtn');
+    if (btn) btn.textContent = '🔊 ' + st.name.slice(0, 20);
+    const mst = document.getElementById('radioModalStatus');
+    if (mst) mst.textContent = '🔴 متصل الآن: ' + st.name;
+    renderRadioModalList();
+    if (typeof hasNative === 'function' && hasNative() && window.AndroidAudio && window.AndroidAudio.playRadio) {
+      nativeMode = 'radio'; nativePlaying = true;
+      window.AndroidAudio.playRadio(st.url, st.name);
+      if (typeof showToast === 'function') showToast('📻 جاري تشغيل ' + st.name);
+    } else {
+      if (!radioAudioEl) radioAudioEl = new Audio();
+      radioAudioEl.src = st.url;
+      radioAudioEl.play().catch(() => {
+        radioPlaying = false;
+        if (typeof showToast === 'function') showToast('تعذر تشغيل هذه الإذاعة، جرب إذاعة أخرى');
+      });
+    }
+  };
+
+  // Real Arabic Voice Recitation Checker
+  window.vrHideTarget = false;
+  let vrRecog = null, vrListening = false;
+  function normAr(s){
+    return (s || '')
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^\u0621-\u064A\s]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function vrGetAyahText(){
+    const sn = parseInt(document.getElementById('vrSurahSel').value, 10) || 1;
+    const an = parseInt(document.getElementById('vrAyahNum').value, 10) || 1;
+    const arr = (typeof DATA !== 'undefined' && DATA.quranText && DATA.quranText[String(sn)]) ? DATA.quranText[String(sn)] : [];
+    const idx = Math.max(0, Math.min(arr.length - 1, an - 1));
+    return { text: arr[idx] || '', count: arr.length, idx: idx + 1 };
+  }
+  window.vrRenderTarget = function(){
+    const info = vrGetAyahText();
+    const box = document.getElementById('vrTargetBox');
+    if (!box) return;
+    if (window.vrHideTarget) {
+      box.innerHTML = `<span style="font-size:14px;color:var(--muted);font-family:var(--font-ui);">🙈 الآية مخفية للاختبار غيباً — اقرأ بصوتك الآن</span>`;
+    } else {
+      box.textContent = info.text || 'جاري تحميل الآية...';
+    }
+  };
+  window.vrLoadSurah = function(){
+    const numEl = document.getElementById('vrAyahNum');
+    if (numEl) numEl.value = 1;
+    vrLoadAyah();
+  };
+  window.vrLoadAyah = function(){
+    const res = document.getElementById('vrResultBox');
+    if (res) res.style.display = 'none';
+    vrRenderTarget();
+  };
+  window.vrStepAyah = function(delta){
+    const info = vrGetAyahText();
+    const numEl = document.getElementById('vrAyahNum');
+    if (!numEl) return;
+    numEl.value = Math.max(1, Math.min(info.count || 1, (parseInt(numEl.value, 10) || 1) + delta));
+    vrLoadAyah();
+  };
+  window.openVoiceReciteModal = function(){
+    const sel = document.getElementById('vrSurahSel');
+    if (sel && !sel.options.length && typeof SURAHS !== 'undefined') {
+      sel.innerHTML = SURAHS.map((s, i) => `<option value="${i + 1}">${i + 1}. ${s.n || s.name}</option>`).join('');
+    }
+    if (sel && typeof curSurah !== 'undefined') sel.value = String(curSurah);
+    vrRenderTarget();
+    const m = document.getElementById('voiceReciteModal');
+    if (m) m.classList.add('open');
+  };
+  window.closeVoiceReciteModal = function(){
+    if (vrRecog && vrListening) { try { vrRecog.stop(); } catch (e) {} }
+    vrListening = false;
+    const m = document.getElementById('voiceReciteModal');
+    if (m) m.classList.remove('open');
+  };
+  function evaluateRecitation(spoken){
+    const info = vrGetAyahText();
+    const targetRaw = info.text.split(/\s+/).filter(Boolean);
+    const spokenNorm = normAr(spoken).split(' ').filter(Boolean);
+    const spokenSet = new Set(spokenNorm);
+    let okCount = 0;
+    const htmlWords = targetRaw.map(w => {
+      const nw = normAr(w);
+      let matched = spokenSet.has(nw);
+      if (!matched && nw.length >= 3) matched = spokenNorm.some(sw => sw.includes(nw) || nw.includes(sw));
+      if (matched) okCount++;
+      return `<span class="vr-word ${matched ? 'vr-ok' : 'vr-err'}">${w}</span>`;
+    });
+    const pct = targetRaw.length ? Math.round((okCount / targetRaw.length) * 100) : 0;
+    const resBox = document.getElementById('vrResultBox');
+    const verdict = document.getElementById('vrVerdict');
+    const badge = document.getElementById('vrScoreBadge');
+    const diff = document.getElementById('vrDiffWords');
+    const raw = document.getElementById('vrHeardRaw');
+    if (resBox) resBox.style.display = 'block';
+    if (badge) badge.textContent = pct + '%';
+    if (verdict) {
+      if (pct >= 85) verdict.textContent = '✓ ما شاء الله! تلاوة صحيحة وممتازة';
+      else if (pct >= 60) verdict.textContent = '⚡ قراءة جيدة — راجع الكلمات المظللة بالأحمر';
+      else verdict.textContent = '✗ حاول مرة أخرى — راجع الكلمات المظللة بالأحمر';
+    }
+    if (diff) diff.innerHTML = htmlWords.join(' ');
+    if (raw) raw.textContent = 'ما سمعه الميكروفون: ' + (spoken || '—');
+  }
+  window.toggleVoiceRecite = function(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const statusEl = document.getElementById('vrStatusText');
+    const btn = document.getElementById('vrMicBtn');
+    if (!SR) {
+      if (statusEl) statusEl.textContent = 'التعرف الصوتي غير مدعوم هنا — تأكد من تفعيل خدمات صوت Google على الهاتف';
+      return;
+    }
+    if (vrListening && vrRecog) { try { vrRecog.stop(); } catch (e) {} return; }
+    vrRecog = new SR();
+    vrRecog.lang = 'ar-SA';
+    vrRecog.interimResults = true;
+    vrRecog.continuous = false;
+    vrListening = true;
+    if (btn) btn.classList.add('rec');
+    if (statusEl) statusEl.textContent = '🔴 جاري الاستماع... اقرأ الآية الآن بصوت واضح';
+    let finalTranscript = '';
+    vrRecog.onresult = function(ev){
+      let txt = '';
+      for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + ' ';
+      finalTranscript = txt.trim();
+      evaluateRecitation(finalTranscript);
+    };
+    vrRecog.onerror = function(ev){
+      vrListening = false;
+      if (btn) btn.classList.remove('rec');
+      if (statusEl) statusEl.textContent = 'تأكد من منح إذن الميكروفون والإنترنت وحاول مرة أخرى (' + (ev.error || '') + ')';
+    };
+    vrRecog.onend = function(){
+      vrListening = false;
+      if (btn) btn.classList.remove('rec');
+      if (statusEl) statusEl.textContent = finalTranscript ? 'انتهى التسميع — اضغط الميكروفون للمحاولة مجدداً' : 'لم يُسمع صوت واضح، اضغط وجرب تاني';
+    };
+    try { vrRecog.start(); } catch (e) { vrListening = false; if (btn) btn.classList.remove('rec'); }
+  };
+})();
+
 </script>
 </body>
 </html>
