@@ -1,9 +1,9 @@
 {
-  "web_version": 19,
-  "apk_version_code": 14,
-  "apk_version_name": "6.0",
+  "web_version": 22,
+  "apk_version_code": 17,
+  "apk_version_name": "7.5",
   "update_data": false,
-  "notes": "نور الوحي v6.0: وضع الصمت الذكي وقت الصلاة، مخطط الختمة الذكي، اختيار صوت المؤذن ومنبّه الإقامة، تنزيل باقات التفسير كاملة أوفلاين، ولوحة شرف العائلة.",
+  "notes": "نور الوحي v7.5: إضافة ويدجت طولي مستقل (2×4) بـ 4 تصاميم راقية ليصبح الإجمالي 12 تصميم ويدجت (8 أفقي + 4 طولي) مع التبديل الفوري.",
   "apk_url": "https://raw.githubusercontent.com/eslamzoro4-tech/salati-azkari/main/Salati_wa_Azkari.apk",
   "app_name": "نور الوحي"
 }

@@ -1242,6 +1242,19 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
       </div>
     </div>
   </div>
+  
+  <div class="card" id="rawatibTrackerCard" style="margin-bottom:12px;padding:13px 14px;">
+    <div class="row-between" style="margin-bottom:8px;">
+      <div>
+        <div style="font-size:13.5px;font-weight:900;color:var(--text);">🕌 متابع الصلوات والسنن الرواتب</div>
+        <div id="rawatibSubLbl" style="font-size:11.5px;color:var(--muted);">0 / 5 فرض • 0 / 12 ركعة سنة • 🔥 سلسلة 0 أيام</div>
+      </div>
+      <span class="badge" id="rawatibStreakBadge">🔥 0</span>
+    </div>
+    <div id="rawatibFardRow" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px;"></div>
+    <div id="rawatibSunnahRow" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;"></div>
+  </div>
+
   <div id="radioStatusSub" style="display:none;"></div>
   <div id="smartAzkarSub" style="display:none;"></div>
 
@@ -1264,6 +1277,14 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
     <div class="v5-sec-sub">التسميع الصوتي والإذاعة والتعلم</div>
   </div>
   <div class="v5-services-grid">
+    <div class="v5-svc-card" onclick="openAudioCarMode()">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+      <div><div class="v5-svc-t">وضع القيادة والاستماع</div><div class="v5-svc-s">أزرار كبيرة + مؤقت نوم ذكي</div></div>
+    </div>
+    <div class="v5-svc-card" onclick="openQiyamModal()">
+      <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+      <div><div class="v5-svc-t">محراب القيام والثلث الأخير</div><div class="v5-svc-s" id="homeQiyamSub">حساب تلقائي حسب مدينتك</div></div>
+    </div>
     <div class="v5-svc-card" onclick="openRadioStationsModal()">
       <div class="v5-svc-ic"><svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
       <div><div class="v5-svc-t" id="radioToggleBtn">راديو القرآن المباشر</div><div class="v5-svc-s">بث مستقر + محطات متعددة</div></div>
@@ -1874,6 +1895,27 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
     <div class="v5-sec-sub">أدوات نور الوحي</div>
   </div>
   <div class="v5-more-list">
+    <div class="v5-more-item" onclick="openWidgetStudio()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">🪄 ستوديو الويدجت (12 تصميم: أفقي + طولي)</div><div style="font-size:11.5px;color:var(--muted);">بدّل شكل ويدجت الشاشة الرئيسية بضغطة واحدة</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openAudioCarMode()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">🎧 وضع القيادة والاستماع + مؤقت النوم</div><div style="font-size:11.5px;color:var(--muted);">تحكم سريع بالراديو والقرآن وإيقاف تدريجي قبل النوم</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openQiyamModal()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">🌙 محراب التهجد والثلث الأخير من الليل</div><div style="font-size:11.5px;color:var(--muted);">موعد الثلث الأخير ومنتصف الليل وأدعية القيام</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
     <div class="v5-more-item" onclick="openSmartPrayerModal()">
       <div class="v5-more-left">
         <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
@@ -1947,7 +1989,7 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
   </div>
   <div class="v5-ver-badge">
     <div style="font-weight:800;color:var(--text);">نور الوحي — Noor Al Wahy</div>
-    <div style="margin-top:3px;">v6.0 – Complete Bento Edition</div>
+    <div style="margin-top:3px;">v7.5 – 12-Widgets Bento Edition</div>
   </div>
 </div>
 
@@ -2080,7 +2122,7 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
       <button class="btn btn-sm grow" onclick="testNativeUnlock()">تجربة آية القفل</button>
     </div>
     <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;" onclick="closeSettings();openLibrarySection('offline');">📥 مركز التحميل الأوفلاين (الأحاديث والتفاسير والصوتيات)</button>
-    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 6.0 — Bento Complete)</button>
+    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 7.5 — 12-Widgets Bento)</button>
   </div>
 </div>
 
@@ -2214,6 +2256,98 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
       <button class="btn btn-emerald btn-sm grow" onclick="openKhatmahPageInMushaf()">📖 افتح صفحة الورد الآن</button>
       <button class="btn btn-sm" onclick="resetKhatmahPlan()">🔄 ختمة جديدة</button>
     </div>
+  </div>
+</div>
+
+
+<!-- ==================== V6.5 INSTANT WORD MEANING POPOVER ==================== -->
+<div id="wordQuickPopover" style="display:none;position:fixed;z-index:9999;max-width:290px;min-width:200px;background:#0F252F;color:#F8F7F4;border:1.5px solid #B8935A;border-radius:16px;padding:10px 13px;box-shadow:0 12px 32px rgba(0,0,0,0.38);direction:rtl;">
+  <div class="row-between" style="margin-bottom:4px;">
+    <span id="wqpWord" style="font-family:var(--font-quran);font-size:19px;color:#F6DE8B;font-weight:800;"></span>
+    <button onclick="closeQuickWordPopover()" style="background:none;border:none;color:#C2CFD4;font-size:16px;cursor:pointer;padding:0 4px;">✕</button>
+  </div>
+  <div id="wqpMeaning" style="font-size:13px;line-height:1.65;color:#E8EEF0;margin-bottom:8px;"></div>
+  <button id="wqpFullBtn" class="btn btn-primary btn-xs" style="width:100%;">📚 التفسير الكامل للآية والأدوات ←</button>
+</div>
+
+<!-- ==================== V6.5 QIYAM & LAST THIRD OF NIGHT MODAL ==================== -->
+<div class="modal-backdrop" id="qiyamModal" onclick="if(event.target===this)closeQiyamModal()">
+  <div class="modal-box" style="max-height:86vh;overflow-y:auto;">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div class="card-title">🌙 محراب التهجد والثلث الأخير</div>
+      <button class="icon-btn" onclick="closeQiyamModal()">✕</button>
+    </div>
+    <div style="background:linear-gradient(135deg,#0B1A22,#192E3A);color:#F8F7F4;border:1px solid rgba(184,147,90,0.45);border-radius:18px;padding:14px;margin-bottom:10px;text-align:center;">
+      <div id="qiyamStatusBadge" style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(184,147,90,0.2);color:#F6DE8B;font-size:12px;font-weight:800;margin-bottom:8px;">...</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <div style="background:rgba(255,255,255,0.07);border-radius:12px;padding:9px;">
+          <div style="font-size:11px;color:#C2CFD4;">منتصف الليل الشرعي</div>
+          <div id="qiyamMidnightStr" style="font-size:18px;font-weight:900;color:#F8F7F4;margin-top:2px;">--:--</div>
+        </div>
+        <div style="background:rgba(184,147,90,0.16);border:1px solid rgba(184,147,90,0.4);border-radius:12px;padding:9px;">
+          <div style="font-size:11px;color:#F6DE8B;">بداية الثلث الأخير</div>
+          <div id="qiyamLastThirdStr" style="font-size:18px;font-weight:900;color:#F6DE8B;margin-top:2px;">--:--</div>
+        </div>
+      </div>
+      <div id="qiyamNightLenStr" style="font-size:11.5px;color:#B8C9CE;margin-top:8px;">...</div>
+    </div>
+    <div class="zikr-card" style="margin-bottom:8px;">
+      <div style="font-size:12px;font-weight:800;color:var(--gold2);margin-bottom:4px;">✨ دعاء الاستيقاظ للتهجد</div>
+      <div style="font-size:14.5px;line-height:1.85;">اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَاوَاتِ وَالْأَرْضِ وَمَنْ فِيهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ نُورُ السَّمَاوَاتِ وَالْأَرْضِ، فَاغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ.</div>
+    </div>
+    <div class="zikr-card" style="margin-bottom:10px;">
+      <div style="font-size:12px;font-weight:800;color:var(--emerald);margin-bottom:4px;">🤲 دعاء القنوت في الوتر</div>
+      <div style="font-size:14.5px;line-height:1.85;">اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ.</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeQiyamModal();switchTab('quran');if(typeof toggleMushafNight==='function' && !document.body.classList.contains('mushaf-night'))toggleMushafNight();">📖 افتح المصحف في وضع القيام الليلي</button>
+  </div>
+</div>
+
+<!-- ==================== V6.5 CAR & AUDIO MODE + SLEEP TIMER MODAL ==================== -->
+<div class="modal-backdrop" id="audioCarModal" onclick="if(event.target===this)closeAudioCarMode()">
+  <div class="modal-box" style="background:linear-gradient(160deg,#0A1B23,#132F3C);color:#F8F7F4;border:1.5px solid rgba(184,147,90,0.45);max-height:90vh;overflow-y:auto;">
+    <div class="row-between" style="margin-bottom:12px;">
+      <div style="font-size:16px;font-weight:900;color:#F6DE8B;">🎧 وضع القيادة والاستماع</div>
+      <button class="icon-btn" style="color:#F8F7F4;border-color:rgba(255,255,255,0.2);" onclick="closeAudioCarMode()">✕</button>
+    </div>
+    <div id="carModeNowPlaying" style="text-align:center;padding:12px;border-radius:16px;background:rgba(255,255,255,0.06);margin-bottom:12px;font-size:14px;font-weight:800;color:#E8EEF0;">جاهز للاستماع — اختر الإذاعة أو التلاوة</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <button onclick="carToggleRadio()" style="padding:18px 10px;border-radius:18px;border:1.5px solid #B8935A;background:rgba(184,147,90,0.2);color:#F6DE8B;font-size:15px;font-weight:900;cursor:pointer;">📻 تشغيل / إيقاف<br><span style="font-size:11.5px;font-weight:700;color:#E8EEF0;">إذاعة القرآن السريعة</span></button>
+      <button onclick="carToggleQuran()" style="padding:18px 10px;border-radius:18px;border:1.5px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.09);color:#FFFFFF;font-size:15px;font-weight:900;cursor:pointer;">📖 تلاوة السورة<br><span style="font-size:11.5px;font-weight:700;color:#C2CFD4;">تشغيل / إيقاف مؤقت</span></button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">
+      <button onclick="carPrevSurah()" style="padding:13px 6px;border-radius:14px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#F8F7F4;font-size:13px;font-weight:800;cursor:pointer;">⏭ السورة السابقة</button>
+      <button onclick="carStopAll()" style="padding:13px 6px;border-radius:14px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.18);color:#FCA5A5;font-size:13px;font-weight:800;cursor:pointer;">⏹ إيقاف الكل</button>
+      <button onclick="carNextSurah()" style="padding:13px 6px;border-radius:14px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#F8F7F4;font-size:13px;font-weight:800;cursor:pointer;">السورة التالية ⏮</button>
+    </div>
+
+    <div style="padding:12px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(184,147,90,0.3);">
+      <div class="row-between" style="margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:800;color:#F6DE8B;">🌙 مؤقت النوم الذكي (إيقاف تدريجي)</span>
+        <span id="sleepTimerBadge" style="font-size:12px;font-weight:800;color:#C2CFD4;">غير مفعل</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <button class="btn btn-xs" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="startSleepTimer(15)">15 د</button>
+        <button class="btn btn-xs" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="startSleepTimer(30)">30 د</button>
+        <button class="btn btn-xs" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="startSleepTimer(60)">60 د</button>
+        <button class="btn btn-xs" style="background:rgba(239,68,68,0.2);color:#FCA5A5;border-color:rgba(239,68,68,0.4);" onclick="startSleepTimer(0)">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== V7.0 WIDGET STUDIO MODAL (8 LIVE STYLES) ==================== -->
+<div class="modal-backdrop" id="widgetStudioModal" onclick="if(event.target===this)closeWidgetStudio()">
+  <div class="modal-box" style="max-height:88vh;overflow-y:auto;">
+    <div class="row-between" style="margin-bottom:8px;">
+      <div class="card-title">🪄 ستوديو الويدجت (12 تصميم)</div>
+      <button class="icon-btn" onclick="closeWidgetStudio()">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">اختر أي تصميم ليتغير شكل الويدجت على شاشة موبايلك الرئيسية فوراً — ويمكنك أيضاً التبديل السريع بضغطة على أيقونة (✦) فوق الويدجت نفسه!</div>
+    <div id="widgetStudioGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
   </div>
 </div>
 
@@ -3093,7 +3227,7 @@ function renderTappableAyahWords(text, sNum, aIdx) {
   const words = text.trim().split(/\s+/);
   return words.map(w => {
     const safeW = w.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-    return `<span class="q-word" onclick="event.stopPropagation();openWordSheet(${sNum},${aIdx},'${safeW}','word',this)">${colorizeTajweedWord(w)}</span>`;
+    return `<span class="q-word" onclick="event.stopPropagation();openQuickWordPopover(${sNum},${aIdx},'${safeW}',this)">${colorizeTajweedWord(w)}</span>`;
   }).join(' ');
 }
 function renderCurrentMushafPage(animate) {
@@ -6698,6 +6832,104 @@ window.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }, 450);
 });
+
+
+
+// ==================== V7.0 8-WIDGET STUDIO CONTROLLER ====================
+const V7_WIDGET_STYLES = [
+  { id:1, name:'1. الزجاج الشفاف', sub:'هادئ ومناسب لكل الخلفيات', bg:'linear-gradient(135deg,#1A323B,#25444F)', fg:'#FFFFFF', ac:'#E5D0A1' },
+  { id:2, name:'2. العاجي البينتو', sub:'فاتح فاخر بكبسولة داكنة', bg:'linear-gradient(135deg,#F8F7F4,#EFECE3)', fg:'#0F252F', ac:'#B8935A' },
+  { id:3, name:'3. الليلي وشريط التقدم', sub:'داكن مع شريط ذهبي حي', bg:'linear-gradient(135deg,#0F252F,#173543)', fg:'#FFFFFF', ac:'#DEC693' },
+  { id:4, name:'4. الحلقة الدائرية', sub:'بطاقتين بينتو + عداد دائري', bg:'linear-gradient(135deg,#11232B,#1B3440)', fg:'#FFFFFF', ac:'#DEC693' },
+  { id:5, name:'5. قوس الشمس والسماء', sub:'تدرج شفق وقوس شمس ذهبي', bg:'linear-gradient(180deg,#14213D,#5E453E)', fg:'#FFFFFF', ac:'#F6DE8B' },
+  { id:6, name:'6. الشفاف الحر', sub:'خطوط عائمة بدون أي إطار', bg:'linear-gradient(135deg,#1E293B,#334155)', fg:'#FFFFFF', ac:'#F6DE8B' },
+  { id:7, name:'7. الساعة التناظرية', sub:'ساعة عقارب فخمة + كبسولة', bg:'linear-gradient(135deg,#111417,#22262A)', fg:'#FFFFFF', ac:'#DEC693' },
+  { id:8, name:'8. الكبسولة النحيفة 4×1', sub:'شريط رفيع جداً مع تسبيح', bg:'linear-gradient(135deg,#0E171B,#1A282F)', fg:'#FFFFFF', ac:'#C5A66A' }
+];
+
+function openWidgetStudio() {
+  renderWidgetStudioGrid();
+  document.getElementById('widgetStudioModal').classList.add('open');
+}
+function closeWidgetStudio() { document.getElementById('widgetStudioModal').classList.remove('open'); }
+
+function renderWidgetStudioGrid() {
+  const grid = document.getElementById('widgetStudioGrid');
+  if (!grid) return;
+  let cur = (S.v6 && S.v6.widgetStyle) || 1;
+  if (hasNative() && window.AndroidAudio.getWidgetStyle) {
+    try { cur = window.AndroidAudio.getWidgetStyle(); } catch (e) {}
+  }
+  grid.innerHTML = V7_WIDGET_STYLES.map(w => {
+    const active = cur === w.id;
+    return `<div onclick="selectWidgetStyle(${w.id})" style="cursor:pointer;border-radius:16px;padding:10px;border:2px solid ${active ? '#B8935A' : 'var(--border-soft)'};background:var(--bg);position:relative;">
+      <div style="height:56px;border-radius:12px;background:${w.bg};border:1px solid ${w.ac};display:flex;flex-direction:column;justify-content:center;align-items:center;margin-bottom:7px;padding:4px;">
+        <div style="font-size:13px;font-weight:900;color:${w.fg};">03:25 • العصر</div>
+        <div style="font-size:10px;font-weight:800;color:${w.ac};">- 00:42:15</div>
+      </div>
+      <div style="font-size:12px;font-weight:900;color:var(--text);">${active ? '✅ ' : ''}${w.name}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${w.sub}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectWidgetStyle(id) {
+  const v6 = getV6Prefs();
+  v6.widgetStyle = id;
+  saveSettings();
+  if (hasNative() && window.AndroidAudio.setWidgetStyle) {
+    try { window.AndroidAudio.setWidgetStyle(id); } catch (e) {}
+  }
+  renderWidgetStudioGrid();
+  const w = V7_WIDGET_STYLES.find(x => x.id === id);
+  showToast('🪄 تم تفعيل ويدجت: ' + (w ? w.name : id) + ' على الشاشة الرئيسية!');
+}
+
+
+
+// ==================== V7.5 VERTICAL WIDGET STUDIO (4 PORTRAIT STYLES) ====================
+const V75_VERTICAL_STYLES = [
+  { id:1, name:'9. الزجاجي الطولي', sub:'عمود زجاجي بساعة فوق بعض', bg:'linear-gradient(180deg,#182D34,#24424C)', fg:'#FFFFFF', ac:'#E5D0A1' },
+  { id:2, name:'10. العاجي البينتو الطولي', sub:'برج عاجي + حلقة دائرية', bg:'linear-gradient(180deg,#0F252F 28%,#F8F7F4 28%)', fg:'#0F252F', ac:'#B8935A' },
+  { id:3, name:'11. الليلي والخط الذهبي', sub:'عمود داكن بشريط ذهبي جانبي', bg:'linear-gradient(180deg,#0F252F,#173543)', fg:'#FFFFFF', ac:'#DEC693' },
+  { id:4, name:'12. الشفاف الحر الطولي', sub:'ساعة نحيفة عائمة بدون إطار', bg:'linear-gradient(180deg,#1E293B,#334155)', fg:'#FFFFFF', ac:'#F6DE8B' }
+];
+
+const _origRenderWidgetStudioV7 = typeof renderWidgetStudioGrid === 'function' ? renderWidgetStudioGrid : null;
+renderWidgetStudioGrid = function() {
+  if (_origRenderWidgetStudioV7) _origRenderWidgetStudioV7();
+  const grid = document.getElementById('widgetStudioGrid');
+  if (!grid) return;
+  let curV = (S.v6 && S.v6.verticalWidgetStyle) || 1;
+  if (hasNative() && window.AndroidAudio.getVerticalWidgetStyle) {
+    try { curV = window.AndroidAudio.getVerticalWidgetStyle(); } catch (e) {}
+  }
+  const vHeader = `<div style="grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);font-size:13px;font-weight:900;color:var(--gold2);">📱 التصاميم الطولية (ويدجت 2×4 مستقل)</div>`;
+  const vCards = V75_VERTICAL_STYLES.map(w => {
+    const active = curV === w.id;
+    return `<div onclick="selectVerticalWidgetStyle(${w.id})" style="cursor:pointer;border-radius:16px;padding:10px;border:2px solid ${active ? '#B8935A' : 'var(--border-soft)'};background:var(--bg);">
+      <div style="height:82px;width:58px;margin:0 auto 7px;border-radius:12px;background:${w.bg};border:1px solid ${w.ac};display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px;">
+        <div style="font-size:12px;font-weight:900;color:${w.id===2?'#0F252F':w.fg};line-height:1.1;">03<br>25</div>
+        <div style="font-size:9px;font-weight:800;color:${w.ac};margin-top:4px;">العصر</div>
+      </div>
+      <div style="font-size:12px;font-weight:900;color:var(--text);text-align:center;">${active ? '✅ ' : ''}${w.name}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:2px;text-align:center;">${w.sub}</div>
+    </div>`;
+  }).join('');
+  grid.innerHTML += vHeader + vCards;
+};
+
+function selectVerticalWidgetStyle(id) {
+  const v6 = getV6Prefs();
+  v6.verticalWidgetStyle = id;
+  saveSettings();
+  if (hasNative() && window.AndroidAudio.setVerticalWidgetStyle) {
+    try { window.AndroidAudio.setVerticalWidgetStyle(id); } catch (e) {}
+  }
+  renderWidgetStudioGrid();
+  const w = V75_VERTICAL_STYLES.find(x => x.id === id);
+  showToast('📱 تم تفعيل الويدجت الطولي: ' + (w ? w.name : id));
+}
 
 </script>
 </body>
