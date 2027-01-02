@@ -1,9 +1,9 @@
 {
-  "web_version": 18,
-  "apk_version_code": 13,
-  "apk_version_name": "5.5",
+  "web_version": 19,
+  "apk_version_code": 14,
+  "apk_version_name": "6.0",
   "update_data": false,
-  "notes": "Noor Al Wahy v5.5 – Bento Edition: تصميم Bento العصري، ويدجت شاشة رئيسية فخمة بالساعة والمواقيت، شاشة قفل عصرية بعداد المتبقي والوقت المنقضي منذ الصلاة بالثواني، التسميع والتصحيح بالصوت، وراديو القرآن بمحطات متعددة مستقرة.",
+  "notes": "نور الوحي v6.0: وضع الصمت الذكي وقت الصلاة، مخطط الختمة الذكي، اختيار صوت المؤذن ومنبّه الإقامة، تنزيل باقات التفسير كاملة أوفلاين، ولوحة شرف العائلة.",
   "apk_url": "https://raw.githubusercontent.com/eslamzoro4-tech/salati-azkari/main/Salati_wa_Azkari.apk",
   "app_name": "نور الوحي"
 }

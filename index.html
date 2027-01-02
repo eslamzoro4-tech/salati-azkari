@@ -1169,7 +1169,8 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
       </div>
       <div class="bento-ic"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
     </div>
-    <div class="prog-track" style="margin-top:10px;"><div class="prog-fill" id="bentoQuranProg" style="width:24%;"></div></div>
+    <div class="prog-track" style="margin-top:10px;"><div class="prog-fill" id="bentoQuranProg" style="width:24%;"></div>
+      <div id="bentoKhatmahMini" onclick="event.stopPropagation();openKhatmahModal();" style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(184,147,90,0.16);border:1px solid rgba(184,147,90,0.35);color:#F3DFB8;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;">📅 مخطط الختمة الذكي</div></div>
     <div class="row-between" style="margin-top:8px;">
       <span class="bento-q-btn">متابعة القراءة ←</span>
       <button class="btn btn-xs" onclick="event.stopPropagation();openVoiceReciteModal();" style="background:rgba(15,37,47,0.08)!important;border-color:rgba(184,147,90,0.4)!important;">🎙️ سمّع بصوتك</button>
@@ -1648,6 +1649,19 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
         <button class="btn btn-emerald btn-sm grow" onclick="downloadSurahTafsirOffline(curSurah)">⬇ تفاسير السورة الحالية</button>
         <button class="btn btn-primary btn-sm grow" onclick="downloadJuzAmmaTafsirOffline()">⬇ تفاسير جزء عمّ (37 سورة)</button>
       </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);">
+        <div style="font-size:12.5px;font-weight:800;color:var(--text);margin-bottom:6px;">📦 تنزيل باقة تفسير كاملة للمصحف (114 سورة أوفلاين):</div>
+        <div id="tafsirPacksList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+        <div id="offTafsirPackBarWrap" style="display:none;margin-bottom:6px;">
+          <div style="height:8px;border-radius:999px;background:var(--border-soft);overflow:hidden;">
+            <div id="offTafsirPackBar" style="height:100%;width:0%;background:linear-gradient(90deg,#0F252F,#B8935A);transition:width .25s;"></div>
+          </div>
+          <div class="row-between" style="margin-top:4px;font-size:11.5px;">
+            <span id="offTafsirPackText" style="color:var(--gold2);font-weight:700;"></span>
+            <button class="btn btn-xs" onclick="cancelFullTafsirDownload()">إيقاف</button>
+          </div>
+        </div>
+      </div>
       <div id="offTafsirProgress" style="display:none;font-size:12px;color:var(--gold);font-weight:700;"></div>
     </div>
 
@@ -1670,6 +1684,7 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
     <div class="sub-tabs" style="margin-bottom:10px;">
       <button class="sub-tab active" id="gSub-solo" onclick="switchGameSubTab('solo')">🗺️ رحلة 114 مرحلة</button>
       <button class="sub-tab" id="gSub-family" onclick="switchGameSubTab('family')">🏆 تحدي العائلة (لاعبين)</button>
+      <button class="sub-tab" id="gSub-board" onclick="switchGameSubTab('board')">🏅 لوحة الشرف</button>
     </div>
     <div id="gameSoloWrap">
       <div id="gameMapView">
@@ -1712,6 +1727,36 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
         <button class="btn btn-primary" style="width:100%;" onclick="startFamilyBattle()">⚔️ ابدأ التحدي الآن</button>
       </div>
       <div class="card card-gold" id="famArenaCard" style="display:none;"></div>
+    </div>
+    <div id="gameBoardWrap" style="display:none;">
+      <div class="card card-gold">
+        <div class="card-head">
+          <div class="card-title">🏅 لوحة شرف العائلة الأسبوعية</div>
+          <span class="badge" id="famWeekBadge">هذا الأسبوع</span>
+        </div>
+        <div class="card-sub" style="margin-bottom:10px;">تجمع نقاط كل فرد من القراءة والختمة والأذكار وتحدي العائلة، ويمكن مزامنتها بين موبايلات الأسرة بكود سريع.</div>
+        <div id="famPodiumBox" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;align-items:end;"></div>
+        <div id="famBoardList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+        <div style="padding-top:10px;border-top:1px solid var(--border-soft);">
+          <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">➕ إضافة أو اختيار فرد من العائلة</div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <input class="input grow" id="famNewMemberName" placeholder="الاسم (مثلاً: إسلام، حور، ندى...)">
+            <select class="select" id="famNewMemberIcon" style="width:76px;">
+              <option value="🌙">🌙</option><option value="⭐">⭐</option><option value="🕌">🕌</option>
+              <option value="📖">📖</option><option value="🌸">🌸</option><option value="🏆">🏆</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="addFamilyMember()">إضافة</button>
+          </div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <button class="btn btn-emerald btn-sm grow" onclick="exportFamilySyncCode()">📤 نسخ كود مزامنة نقاطي</button>
+            <button class="btn btn-sm grow" onclick="toggleFamilyImportBox()">📥 استيراد كود فرد آخر</button>
+          </div>
+          <div id="famImportBox" style="display:none;margin-top:6px;">
+            <textarea class="input" id="famImportInput" rows="2" placeholder="الصق كود المزامنة هنا (يبدأ بـ NOORFAM:)..." style="width:100%;margin-bottom:6px;font-size:12px;"></textarea>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="importFamilySyncCode()">✓ دمج النقاط في لوحة الشرف</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1829,6 +1874,27 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
     <div class="v5-sec-sub">أدوات نور الوحي</div>
   </div>
   <div class="v5-more-list">
+    <div class="v5-more-item" onclick="openSmartPrayerModal()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">🔇 الصمت الذكي والمؤذن والإقامة</div><div style="font-size:11.5px;color:var(--muted);">كتم تلقائي وقت الصلاة • اختيار المؤذن • منبّه الإقامة</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openKhatmahModal()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">📅 مخطط الختمة الذكي</div><div style="font-size:11.5px;color:var(--muted);">تقسيم صفحات الختمة تلقائياً بعد كل صلاة</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
+    <div class="v5-more-item" onclick="openFamilyLeaderboardTab()">
+      <div class="v5-more-left">
+        <div class="v5-more-ic"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+        <div><div style="font-weight:800;font-size:14px;">🏅 لوحة شرف العائلة</div><div style="font-size:11.5px;color:var(--muted);">ترتيب العائلة الأسبوعي ومزامنة النقاط</div></div>
+      </div>
+      <span style="color:var(--muted);">‹</span>
+    </div>
     <div class="v5-more-item" onclick="openQiblaModal()">
       <div class="v5-more-left">
         <div class="v5-more-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
@@ -1881,7 +1947,7 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
   </div>
   <div class="v5-ver-badge">
     <div style="font-weight:800;color:var(--text);">نور الوحي — Noor Al Wahy</div>
-    <div style="margin-top:3px;">v5.5 – Bento Edition</div>
+    <div style="margin-top:3px;">v6.0 – Complete Bento Edition</div>
   </div>
 </div>
 
@@ -2014,7 +2080,7 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
       <button class="btn btn-sm grow" onclick="testNativeUnlock()">تجربة آية القفل</button>
     </div>
     <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px;" onclick="closeSettings();openLibrarySection('offline');">📥 مركز التحميل الأوفلاين (الأحاديث والتفاسير والصوتيات)</button>
-    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 3.7 — صفحات وأوفلاين)</button>
+    <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="window.checkAppUpdatesManual()">🔄 فحص التحديثات الآن (الإصدار 6.0 — Bento Complete)</button>
   </div>
 </div>
 
@@ -2054,6 +2120,103 @@ body[data-theme="emerald"] .vr-err, body[data-theme="midnight"] .vr-err{color:#F
 </div>
 
 <audio id="quranAudio" preload="none"></audio>
+
+<!-- ==================== V6.0 SMART PRAYER MODAL (QUIET MODE + MUEZZIN + IQAMAH) ==================== -->
+<div class="modal-backdrop" id="smartPrayerModal" onclick="if(event.target===this)closeSmartPrayerModal()">
+  <div class="modal-box" style="max-height:86vh;overflow-y:auto;">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div class="card-title">🔇 الصمت الذكي والمؤذن والإقامة</div>
+      <button class="icon-btn" onclick="closeSmartPrayerModal()">✕</button>
+    </div>
+
+    <!-- 1. Smart Quiet Mode -->
+    <div class="card" style="margin-bottom:10px;padding:12px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <div style="font-weight:800;font-size:14px;">🔇 وضع الصمت الذكي وقت الصلاة</div>
+        <input type="checkbox" id="quietModeCheck" onchange="saveV6PrayerPrefs()">
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">يكتم إشعارات ورنين الهاتف تلقائياً وقت الإقامة ثم يعيد الصوت تلقائياً بعد انتهاء الصلاة.</div>
+      <div class="row" style="gap:6px;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:700;">مدة الصمت:</span>
+        <select class="select grow" id="quietDurationSel" onchange="saveV6PrayerPrefs()">
+          <option value="10">10 دقائق</option>
+          <option value="15" selected>15 دقيقة</option>
+          <option value="20">20 دقيقة</option>
+          <option value="30">30 دقيقة</option>
+        </select>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button class="btn btn-primary btn-xs grow" id="dndPermBtn" onclick="requestDndAccess()">🔓 تفعيل إذن عدم الإزعاج</button>
+        <button class="btn btn-xs grow" onclick="testQuietModeNow()">🧪 تجربة (10 ثوانٍ)</button>
+      </div>
+    </div>
+
+    <!-- 2. Muezzin Selector -->
+    <div class="card" style="margin-bottom:10px;padding:12px;">
+      <div style="font-weight:800;font-size:14px;margin-bottom:4px;">🕌 اختيار صوت المؤذن</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">يُحفظ الصوت المختار تلقائياً على جهازك للعمل أوفلاين عند الأذان.</div>
+      <div id="muezzinListBox" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <!-- 3. Iqamah Alert & Timing -->
+    <div class="card" style="margin-bottom:4px;padding:12px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <div style="font-weight:800;font-size:14px;">⏱️ التنبيه عند وقت الإقامة</div>
+        <input type="checkbox" id="iqamahAlertCheck" onchange="saveV6PrayerPrefs()">
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">حدد عدد الدقائق بين الأذان والإقامة لكل صلاة:</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;">
+        <div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">الفجر</div><input class="input" id="iqInFajr" type="number" min="5" max="45" value="20" style="padding:6px 4px;text-align:center;" onchange="saveV6PrayerPrefs()"></div>
+        <div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">الظهر</div><input class="input" id="iqInDhuhr" type="number" min="5" max="45" value="15" style="padding:6px 4px;text-align:center;" onchange="saveV6PrayerPrefs()"></div>
+        <div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">العصر</div><input class="input" id="iqInAsr" type="number" min="5" max="45" value="15" style="padding:6px 4px;text-align:center;" onchange="saveV6PrayerPrefs()"></div>
+        <div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">المغرب</div><input class="input" id="iqInMaghrib" type="number" min="5" max="45" value="10" style="padding:6px 4px;text-align:center;" onchange="saveV6PrayerPrefs()"></div>
+        <div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">العشاء</div><input class="input" id="iqInIsha" type="number" min="5" max="45" value="15" style="padding:6px 4px;text-align:center;" onchange="saveV6PrayerPrefs()"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== V6.0 SMART KHATMAH PLANNER MODAL ==================== -->
+<div class="modal-backdrop" id="khatmahModal" onclick="if(event.target===this)closeKhatmahModal()">
+  <div class="modal-box" style="max-height:86vh;overflow-y:auto;">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div class="card-title">📅 مخطط الختمة الذكي</div>
+      <button class="icon-btn" onclick="closeKhatmahModal()">✕</button>
+    </div>
+    <div style="background:linear-gradient(135deg,#0F252F,#1A3D4C);color:#F8F7F4;border-radius:18px;padding:14px;margin-bottom:10px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span style="font-size:12px;color:#E7D3AD;font-weight:700;">تقدمك في الختمة الحالية</span>
+        <span id="khPctBadge" style="font-size:14px;font-weight:900;color:#F6DE8B;">0%</span>
+      </div>
+      <div style="height:9px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin-bottom:8px;">
+        <div id="khProgBar" style="height:100%;width:0%;background:linear-gradient(90deg,#B8935A,#F6DE8B);transition:width .3s;"></div>
+      </div>
+      <div id="khHeadline" style="font-size:15px;font-weight:900;margin-bottom:4px;">وردك: 4 صفحات بعد كل صلاة</div>
+      <div id="khSubline" style="font-size:12px;color:#D6E2E6;">الصفحة الحالية 1 من 604 • تاريخ الختم المتوقع: ...</div>
+    </div>
+
+    <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">اختر مدة الختمة (أيام):</div>
+    <div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+      <button class="btn btn-xs" onclick="setKhatmahDays(7)">7 أيام</button>
+      <button class="btn btn-xs" onclick="setKhatmahDays(15)">15 يوم</button>
+      <button class="btn btn-xs" onclick="setKhatmahDays(30)">30 يوم (شهر)</button>
+      <button class="btn btn-xs" onclick="setKhatmahDays(60)">60 يوم</button>
+      <input class="input" id="khCustomDays" type="number" min="3" max="365" value="30" style="width:74px;padding:5px 8px;text-align:center;" onchange="setKhatmahDays(this.value)">
+    </div>
+
+    <div class="row-between" style="margin-bottom:10px;gap:8px;">
+      <span style="font-size:12.5px;font-weight:700;">الصفحة الحالية (1 - 604):</span>
+      <input class="input" id="khPageInput" type="number" min="1" max="604" value="1" style="width:92px;padding:6px 8px;text-align:center;" onchange="setKhatmahPage(this.value)">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%;margin-bottom:8px;" id="khCompleteWirdBtn" onclick="completePrayerWird()">✓ أتممت ورد هذه الصلاة</button>
+    <div class="row" style="gap:6px;">
+      <button class="btn btn-emerald btn-sm grow" onclick="openKhatmahPageInMushaf()">📖 افتح صفحة الورد الآن</button>
+      <button class="btn btn-sm" onclick="resetKhatmahPlan()">🔄 ختمة جديدة</button>
+    </div>
+  </div>
+</div>
+
 <audio id="adhanAudio" src="adhan.mp3" preload="auto"></audio>
 
 
@@ -2563,7 +2726,7 @@ function updatePrayerDashboard() {
   }).join('');
 
   // Iqamah Countdown Pill after Adhan
-  const iqMap = { fajr:20, dhuhr:15, asr:15, maghrib:10, isha:15 };
+  const iqMap = (typeof getV6Prefs === 'function' && getV6Prefs().iqMap) ? getV6Prefs().iqMap : { fajr:20, dhuhr:15, asr:15, maghrib:10, isha:15 };
   const iqEl = document.getElementById('iqamahPill');
   if (iqEl) {
     let iqShown = false;
@@ -5978,6 +6141,563 @@ initApp();
     try { vrRecog.start(); } catch (e) { vrListening = false; if (btn) btn.classList.remove('rec'); }
   };
 })();
+
+
+
+// ==================== NOOR AL WAHY V6.0 COMPLETE FEATURES ENGINE ====================
+const V6_MUEZZINS = [
+  { id:'bundled', name:'الأذان المدمج الأصلي', sub:'يعمل أوفلاين بالكامل بدون نت', url:'' },
+  { id:'alafasy', name:'الشيخ مشاري راشد العفاسي', sub:'أذان عذب ومميز • يُحفظ أوفلاين', url:'https://cdn.aladhan.com/audio/adhans/a9.mp3' },
+  { id:'haram', name:'أذان الحرم الشريف', sub:'نبرة مكة الروحانية • يُحفظ أوفلاين', url:'https://cdn.aladhan.com/audio/adhans/a4.mp3' },
+  { id:'nafees', name:'الشيخ أحمد النفيس', sub:'صوت هادئ وخاشع • يُحفظ أوفلاين', url:'https://cdn.aladhan.com/audio/adhans/a1.mp3' },
+  { id:'zahrani', name:'الشيخ منصور الزهراني', sub:'أذان حجازي أصيل • يُحفظ أوفلاين', url:'https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3' },
+  { id:'ozcan', name:'الحافظ مصطفى أوزجان', sub:'مقام تركي كلاسيكي • يُحفظ أوفلاين', url:'https://cdn.aladhan.com/audio/adhans/a2.mp3' }
+];
+
+const V6_TAFSIR_PACKS = [
+  { id:'ar.muyassar', name:'التفسير الميسّر (مجمع الملك فهد)', mode:'alquran', note:'مختصر وواضح جداً لكل الآيات' },
+  { id:'ar.jalalayn', name:'تفسير الجلالين', mode:'alquran', note:'وجيز ودقيق لطلاب القرآن' },
+  { id:'ar.qurtubi', name:'تفسير القرطبي (الجامع لأحكام القرآن)', mode:'alquran', note:'غني بالأحكام والفوائد الفقهية' },
+  { id:'ar-tafsir-al-tabari', name:'تفسير الطبري (جامع البيان)', mode:'cdn', note:'شيخ المفسرين بالمأثور' }
+];
+
+function getV6Prefs() {
+  if (!S.v6) {
+    S.v6 = {
+      quietMode: false, quietDuration: 15,
+      muezzinId: 'bundled', muezzinUrl: '',
+      iqamahAlert: true,
+      iqMap: { fajr:20, dhuhr:15, asr:15, maghrib:10, isha:15 },
+      khatmah: { days:30, page:1, startTs:Date.now(), completedCount:0 },
+      tafsirPacksDone: {},
+      family: {
+        activeId: 'me',
+        weekKey: getIsoWeekKey(),
+        members: [
+          { id:'me', name:'أنا', icon:'🌙', pts:0, pages:0, wins:0 }
+        ]
+      }
+    };
+  }
+  if (!S.v6.iqMap) S.v6.iqMap = { fajr:20, dhuhr:15, asr:15, maghrib:10, isha:15 };
+  if (!S.v6.khatmah) S.v6.khatmah = { days:30, page:1, startTs:Date.now(), completedCount:0 };
+  if (!S.v6.tafsirPacksDone) S.v6.tafsirPacksDone = {};
+  if (!S.v6.family) S.v6.family = { activeId:'me', weekKey:getIsoWeekKey(), members:[{ id:'me', name:'أنا', icon:'🌙', pts:0, pages:0, wins:0 }] };
+  return S.v6;
+}
+
+function getIsoWeekKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const oneJan = new Date(y, 0, 1);
+  const w = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
+  return y + '-W' + w;
+}
+
+// --- 1 & 3: Smart Quiet Mode + Custom Muezzin + Iqamah ---
+function openSmartPrayerModal() {
+  const v6 = getV6Prefs();
+  const qChk = document.getElementById('quietModeCheck');
+  if (qChk) qChk.checked = !!v6.quietMode;
+  const qSel = document.getElementById('quietDurationSel');
+  if (qSel) qSel.value = String(v6.quietDuration || 15);
+  const iqChk = document.getElementById('iqamahAlertCheck');
+  if (iqChk) iqChk.checked = v6.iqamahAlert !== false;
+  const mapIds = { fajr:'iqInFajr', dhuhr:'iqInDhuhr', asr:'iqInAsr', maghrib:'iqInMaghrib', isha:'iqInIsha' };
+  Object.entries(mapIds).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = v6.iqMap[k] || 15;
+  });
+  const dndBtn = document.getElementById('dndPermBtn');
+  if (dndBtn) {
+    if (hasNative() && window.AndroidAudio.hasDndPermission) {
+      const granted = window.AndroidAudio.hasDndPermission();
+      dndBtn.textContent = granted ? '✓ إذن عدم الإزعاج مفعل' : '🔓 تفعيل إذن عدم الإزعاج';
+    } else {
+      dndBtn.textContent = '💻 كتم صوت التطبيق تلقائياً';
+    }
+  }
+  renderMuezzinList();
+  document.getElementById('smartPrayerModal').classList.add('open');
+}
+function closeSmartPrayerModal() { document.getElementById('smartPrayerModal').classList.remove('open'); }
+
+function renderMuezzinList() {
+  const box = document.getElementById('muezzinListBox');
+  if (!box) return;
+  const v6 = getV6Prefs();
+  box.innerHTML = V6_MUEZZINS.map(m => {
+    const active = (v6.muezzinId || 'bundled') === m.id;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:14px;border:1.5px solid ${active ? 'var(--gold)' : 'var(--border-soft)'};background:${active ? 'rgba(184,147,90,0.12)' : 'var(--bg)'};">
+      <div style="flex:1;min-width:0;cursor:pointer;" onclick="selectMuezzinVoice('${m.id}')">
+        <div style="font-weight:800;font-size:13px;color:var(--text);">${active ? '✓ ' : ''}${m.name}</div>
+        <div style="font-size:11px;color:var(--muted);">${m.sub}</div>
+      </div>
+      <button class="btn btn-xs ${active ? 'btn-primary' : ''}" onclick="previewMuezzinVoice('${m.id}')">▶ تجربة</button>
+    </div>`;
+  }).join('');
+}
+
+function selectMuezzinVoice(id) {
+  const v6 = getV6Prefs();
+  const found = V6_MUEZZINS.find(x => x.id === id) || V6_MUEZZINS[0];
+  v6.muezzinId = found.id;
+  v6.muezzinUrl = found.url;
+  saveSettings();
+  pushAllNativePrefsV6();
+  renderMuezzinList();
+  showToast('🕌 تم اختيار المؤذن: ' + found.name);
+}
+
+function previewMuezzinVoice(id) {
+  const found = V6_MUEZZINS.find(x => x.id === id) || V6_MUEZZINS[0];
+  selectMuezzinVoice(found.id);
+  playAdhan(false);
+}
+
+function requestDndAccess() {
+  if (hasNative() && window.AndroidAudio.requestDndPermission) {
+    window.AndroidAudio.requestDndPermission();
+  } else {
+    showToast('على الكمبيوتر يتم كتم صوت التلاوة والراديو تلقائياً وقت الصلاة');
+  }
+}
+
+function testQuietModeNow() {
+  if (hasNative() && window.AndroidAudio.testQuietMode) {
+    const ok = window.AndroidAudio.testQuietMode(10);
+    showToast(ok ? '🔇 تم تفعيل الصمت الذكي لمدة 10 ثوانٍ وسيعود الصوت تلقائياً' : '⚠ يرجى تفعيل إذن عدم الإزعاج أولاً');
+  } else {
+    try { if (typeof stopAllAudio === 'function') stopAllAudio(); } catch (e) {}
+    showToast('🔇 تم كتم صوت التطبيق — وضع الصمت الذكي جاهز');
+  }
+}
+
+function saveV6PrayerPrefs() {
+  const v6 = getV6Prefs();
+  const qChk = document.getElementById('quietModeCheck');
+  if (qChk) v6.quietMode = qChk.checked;
+  const qSel = document.getElementById('quietDurationSel');
+  if (qSel) v6.quietDuration = parseInt(qSel.value || '15', 10);
+  const iqChk = document.getElementById('iqamahAlertCheck');
+  if (iqChk) v6.iqamahAlert = iqChk.checked;
+  const clamp = (v, d) => Math.max(5, Math.min(45, parseInt(v, 10) || d));
+  const f = document.getElementById('iqInFajr'); if (f) v6.iqMap.fajr = clamp(f.value, 20);
+  const dh = document.getElementById('iqInDhuhr'); if (dh) v6.iqMap.dhuhr = clamp(dh.value, 15);
+  const as = document.getElementById('iqInAsr'); if (as) v6.iqMap.asr = clamp(as.value, 15);
+  const mg = document.getElementById('iqInMaghrib'); if (mg) v6.iqMap.maghrib = clamp(mg.value, 10);
+  const is = document.getElementById('iqInIsha'); if (is) v6.iqMap.isha = clamp(is.value, 15);
+  saveSettings();
+  pushAllNativePrefsV6();
+  showToast('✓ تم حفظ إعدادات الصمت الذكي والإقامة');
+}
+
+function pushAllNativePrefsV6() {
+  const v6 = getV6Prefs();
+  if (hasNative() && window.AndroidAudio.setOverlayPrefs) {
+    try {
+      window.AndroidAudio.setOverlayPrefs(JSON.stringify({
+        floating_azkar: !!S.floatingAzkar,
+        azkar_interval_min: parseInt(S.azkarInterval || 5, 10),
+        floating_ayah: S.floatingAyah !== false,
+        unlock_ayah: S.unlockAyah !== false,
+        auto_adhan: S.autoAdhan !== false,
+        prayer_notif: S.prayerNotif !== false,
+        pre_prayer_15: S.prePrayer15 !== false,
+        pre_prayer_5: S.prePrayer5 !== false,
+        quiet_mode: !!v6.quietMode,
+        quiet_duration_min: v6.quietDuration || 15,
+        iqamah_alert: v6.iqamahAlert !== false,
+        iq_fajr: v6.iqMap.fajr || 20,
+        iq_dhuhr: v6.iqMap.dhuhr || 15,
+        iq_asr: v6.iqMap.asr || 15,
+        iq_maghrib: v6.iqMap.maghrib || 10,
+        iq_isha: v6.iqMap.isha || 15,
+        muezzin_id: v6.muezzinId || 'bundled',
+        muezzin_url: v6.muezzinUrl || ''
+      }));
+    } catch (e) {}
+  }
+}
+
+// Override playAdhan to honor chosen Muezzin voice on both Android & PC
+const _origPlayAdhanV5 = typeof playAdhan === 'function' ? playAdhan : null;
+playAdhan = function(auto) {
+  const v6 = getV6Prefs();
+  const mId = v6.muezzinId || 'bundled';
+  const mUrl = v6.muezzinUrl || '';
+  if (hasNative()) {
+    nativeMode = 'adhan'; nativePlaying = true; nativeLoadedUrl = '';
+    if (mId !== 'bundled' && mUrl && window.AndroidAudio.playSelectedAdhan) {
+      window.AndroidAudio.playSelectedAdhan(mUrl, 'adhan_' + mId + '.mp3');
+    } else {
+      window.AndroidAudio.playAsset('adhan.mp3');
+    }
+    const b = document.getElementById('adhanBtn'); if (b) b.textContent = '⏹ إيقاف الأذان';
+    return;
+  }
+  const el = document.getElementById('adhanAudio');
+  if (el) {
+    const targetSrc = (mId !== 'bundled' && mUrl) ? mUrl : 'adhan.mp3';
+    if (el.getAttribute('data-cur-src') !== targetSrc) {
+      el.src = targetSrc;
+      el.setAttribute('data-cur-src', targetSrc);
+    }
+    el.currentTime = 0;
+    el.play().then(() => {
+      const b = document.getElementById('adhanBtn'); if (b) b.textContent = '⏹ إيقاف الأذان';
+    }).catch(() => {
+      if (targetSrc !== 'adhan.mp3') { el.src = 'adhan.mp3'; el.setAttribute('data-cur-src', 'adhan.mp3'); el.play().catch(()=>{}); }
+    });
+  } else if (_origPlayAdhanV5) {
+    _origPlayAdhanV5(auto);
+  }
+};
+
+// Patch onNativePrefChange to keep v6 prefs synced
+const _origOnNativePrefChange = typeof onNativePrefChange === 'function' ? onNativePrefChange : null;
+onNativePrefChange = function() {
+  if (_origOnNativePrefChange) _origOnNativePrefChange();
+  pushAllNativePrefsV6();
+};
+
+// --- 2: Smart Khatmah Planner ---
+function openKhatmahModal() {
+  renderKhatmahModal();
+  document.getElementById('khatmahModal').classList.add('open');
+}
+function closeKhatmahModal() { document.getElementById('khatmahModal').classList.remove('open'); }
+
+function getKhatmahCalc() {
+  const kh = getV6Prefs().khatmah;
+  const days = Math.max(3, Math.min(365, parseInt(kh.days, 10) || 30));
+  const page = Math.max(1, Math.min(604, parseInt(kh.page, 10) || 1));
+  const remPages = Math.max(0, 604 - page + 1);
+  const dailyPages = Math.max(1, Math.ceil(604 / days));
+  const perPrayer = Math.max(1, Math.ceil(dailyPages / 5));
+  const daysLeft = Math.ceil(remPages / dailyPages);
+  const finishDate = new Date(Date.now() + daysLeft * 86400000);
+  const pct = Math.min(100, Math.round(((page - 1) / 604) * 100));
+  const dateStr = finishDate.toLocaleDateString('ar-EG', { day:'numeric', month:'long', year:'numeric' });
+  return { days, page, remPages, dailyPages, perPrayer, daysLeft, pct, dateStr };
+}
+
+function renderKhatmahModal() {
+  const c = getKhatmahCalc();
+  const elPct = document.getElementById('khPctBadge'); if (elPct) elPct.textContent = c.pct + '%';
+  const elBar = document.getElementById('khProgBar'); if (elBar) elBar.style.width = c.pct + '%';
+  const elHead = document.getElementById('khHeadline');
+  if (elHead) elHead.textContent = `وردك: ${c.perPrayer} صفحات بعد كل صلاة (${c.dailyPages} صفحة يومياً)`;
+  const elSub = document.getElementById('khSubline');
+  if (elSub) elSub.textContent = `الصفحة الحالية ${c.page} من 604 • متبقي ${c.daysLeft} يوم (الختم المتوقع: ${c.dateStr})`;
+  const elDays = document.getElementById('khCustomDays'); if (elDays) elDays.value = c.days;
+  const elPg = document.getElementById('khPageInput'); if (elPg) elPg.value = c.page;
+  const elBtn = document.getElementById('khCompleteWirdBtn');
+  if (elBtn) elBtn.textContent = `✓ أتممت ورد هذه الصلاة (+${c.perPrayer} صفحات)`;
+  const mini = document.getElementById('bentoKhatmahMini');
+  if (mini) mini.textContent = `📅 ورد الختمة: ${c.perPrayer} ص بعد كل صلاة (${c.pct}%)`;
+}
+
+function setKhatmahDays(d) {
+  const v = Math.max(3, Math.min(365, parseInt(d, 10) || 30));
+  getV6Prefs().khatmah.days = v;
+  saveSettings();
+  renderKhatmahModal();
+}
+
+function setKhatmahPage(p) {
+  const v = Math.max(1, Math.min(604, parseInt(p, 10) || 1));
+  getV6Prefs().khatmah.page = v;
+  saveSettings();
+  renderKhatmahModal();
+}
+
+function completePrayerWird() {
+  const kh = getV6Prefs().khatmah;
+  const c = getKhatmahCalc();
+  const nextPage = Math.min(604, c.page + c.perPrayer);
+  kh.page = nextPage;
+  addFamilyMemberPoints(c.perPrayer * 10, c.perPrayer, 0);
+  if (nextPage >= 604) {
+    kh.completedCount = (kh.completedCount || 0) + 1;
+    showToast('🎉 مبارك! أتممت ختمة كاملة للقرآن الكريم — تقبل الله منك!');
+  } else {
+    showToast(`✓ ما شاء الله! تم تسجيل ${c.perPrayer} صفحات — الصفحة القادمة: ${nextPage}`);
+  }
+  saveSettings();
+  renderKhatmahModal();
+}
+
+function resetKhatmahPlan() {
+  const kh = getV6Prefs().khatmah;
+  kh.page = 1;
+  kh.startTs = Date.now();
+  saveSettings();
+  renderKhatmahModal();
+  showToast('🔄 تم بدء خطة ختمة جديدة من الصفحة 1');
+}
+
+function openKhatmahPageInMushaf() {
+  const page = getKhatmahCalc().page;
+  closeKhatmahModal();
+  switchTab('quran');
+  if (typeof openMushafPage === 'function') {
+    openMushafPage(page);
+  } else {
+    // Approximate surah for page if page-mode helper unavailable
+    const approxSurah = Math.max(1, Math.min(114, Math.ceil((page / 604) * 114)));
+    if (typeof loadSurah === 'function') loadSurah(approxSurah);
+  }
+}
+
+// --- 4: Full 114-Surah Offline Tafsir Packs Downloader (IndexedDB) ---
+let _v6TafsirDlCancel = false;
+let _v6TafsirDlRunning = false;
+
+function renderTafsirPacksUI() {
+  const box = document.getElementById('tafsirPacksList');
+  if (!box) return;
+  const doneMap = getV6Prefs().tafsirPacksDone || {};
+  box.innerHTML = V6_TAFSIR_PACKS.map(pk => {
+    const done = !!doneMap[pk.id];
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--border-soft);background:var(--bg);">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--text);">${done ? '✅ ' : '📘 '}${pk.name}</div>
+        <div style="font-size:11px;color:var(--muted);">${done ? 'محفوظ كاملاً للعمل أوفلاين (114 سورة)' : pk.note}</div>
+      </div>
+      <button class="btn btn-xs ${done ? 'btn-emerald' : 'btn-primary'}" onclick="downloadFullTafsirPack('${pk.id}')">${done ? 'تحديث' : '⬇ تحميل كامل'}</button>
+    </div>`;
+  }).join('');
+}
+
+function cancelFullTafsirDownload() {
+  _v6TafsirDlCancel = true;
+}
+
+async function downloadFullTafsirPack(packId) {
+  if (_v6TafsirDlRunning) { showToast('يوجد تحميل قيد التنفيذ حالياً...'); return; }
+  const pk = V6_TAFSIR_PACKS.find(x => x.id === packId);
+  if (!pk) return;
+  _v6TafsirDlRunning = true;
+  _v6TafsirDlCancel = false;
+  const wrap = document.getElementById('offTafsirPackBarWrap');
+  const bar = document.getElementById('offTafsirPackBar');
+  const txt = document.getElementById('offTafsirPackText');
+  if (wrap) wrap.style.display = 'block';
+  let doneSurahs = 0;
+  let savedAyahs = 0;
+
+  try {
+    for (let s = 1; s <= 114; s += 3) {
+      if (_v6TafsirDlCancel) break;
+      const batch = [];
+      for (let b = s; b < s + 3 && b <= 114; b++) batch.push(b);
+      await Promise.all(batch.map(async sNum => {
+        try {
+          if (pk.mode === 'alquran') {
+            const r = await fetch(ALQURAN_V1_BASE + '/surah/' + sNum + '/' + pk.id);
+            if (!r.ok) return;
+            const j = await r.json();
+            const ayahs = (j && j.data && Array.isArray(j.data.ayahs)) ? j.data.ayahs : [];
+            for (const a of ayahs) {
+              const key = sNum + ':' + a.numberInSurah;
+              const prev = (await offlineDBGet('tafsir:' + key)) || {};
+              prev[pk.id] = a.text;
+              await offlineDBSet('tafsir:' + key, prev);
+              savedAyahs++;
+            }
+          } else {
+            const r = await fetch(TAFSIR_CDN_BASE + '/' + pk.id + '/' + sNum + '.json');
+            if (!r.ok) return;
+            const j = await r.json();
+            const ayahs = (j && Array.isArray(j.ayahs)) ? j.ayahs : [];
+            for (const a of ayahs) {
+              const aNum = a.ayah || a.numberInSurah || 1;
+              const key = sNum + ':' + aNum;
+              const prev = (await offlineDBGet('tafsir:' + key)) || {};
+              prev[pk.id] = (a.text || '').replace(/<[^>]+>/g, ' ').trim();
+              await offlineDBSet('tafsir:' + key, prev);
+              savedAyahs++;
+            }
+          }
+          doneSurahs++;
+        } catch (e) {}
+      }));
+      const pct = Math.round((doneSurahs / 114) * 100);
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = `جاري تنزيل ${pk.name}: ${doneSurahs} / 114 سورة (${savedAyahs} آية)`;
+    }
+    if (!_v6TafsirDlCancel && doneSurahs >= 110) {
+      getV6Prefs().tafsirPacksDone[pk.id] = true;
+      saveSettings();
+      showToast(`✅ تم تنزيل ${pk.name} كاملاً للعمل أوفلاين!`);
+    } else if (_v6TafsirDlCancel) {
+      showToast(`تم إيقاف التحميل بعد حفظ ${doneSurahs} سورة`);
+    }
+  } finally {
+    _v6TafsirDlRunning = false;
+    if (wrap) wrap.style.display = 'none';
+    renderTafsirPacksUI();
+    if (typeof updateOfflineCenterStats === 'function') updateOfflineCenterStats();
+  }
+}
+
+// --- 5: Family Honor Leaderboard & Sync ---
+function openFamilyLeaderboardTab() {
+  switchTab('hifz');
+  if (typeof switchHubSub === 'function') switchHubSub('game');
+  switchGameSubTab('board');
+}
+
+const _origSwitchGameSubTab = typeof switchGameSubTab === 'function' ? switchGameSubTab : null;
+switchGameSubTab = function(sub) {
+  if (_origSwitchGameSubTab && sub !== 'board') _origSwitchGameSubTab(sub);
+  const sWrap = document.getElementById('gameSoloWrap');
+  const fWrap = document.getElementById('gameFamilyWrap');
+  const bWrap = document.getElementById('gameBoardWrap');
+  const tSolo = document.getElementById('gSub-solo');
+  const tFam = document.getElementById('gSub-family');
+  const tBrd = document.getElementById('gSub-board');
+  if (sWrap) sWrap.style.display = sub === 'solo' ? 'block' : 'none';
+  if (fWrap) fWrap.style.display = sub === 'family' ? 'block' : 'none';
+  if (bWrap) bWrap.style.display = sub === 'board' ? 'block' : 'none';
+  if (tSolo) tSolo.classList.toggle('active', sub === 'solo');
+  if (tFam) tFam.classList.toggle('active', sub === 'family');
+  if (tBrd) tBrd.classList.toggle('active', sub === 'board');
+  if (sub === 'board') renderFamilyLeaderboard();
+};
+
+function addFamilyMemberPoints(pts, pages, wins) {
+  const fam = getV6Prefs().family;
+  const curWeek = getIsoWeekKey();
+  if (fam.weekKey !== curWeek) {
+    fam.weekKey = curWeek;
+    fam.members.forEach(m => { m.pts = 0; m.pages = 0; m.wins = 0; });
+  }
+  let me = fam.members.find(m => m.id === fam.activeId) || fam.members[0];
+  if (!me) { me = { id:'me', name:'أنا', icon:'🌙', pts:0, pages:0, wins:0 }; fam.members.push(me); }
+  me.pts = (me.pts || 0) + (pts || 0);
+  me.pages = (me.pages || 0) + (pages || 0);
+  me.wins = (me.wins || 0) + (wins || 0);
+  saveSettings();
+}
+
+function addFamilyMember() {
+  const nameIn = document.getElementById('famNewMemberName');
+  const iconIn = document.getElementById('famNewMemberIcon');
+  const name = (nameIn ? nameIn.value : '').trim();
+  if (!name) { showToast('اكتب اسم الفرد أولاً'); return; }
+  const fam = getV6Prefs().family;
+  const id = 'm_' + Date.now();
+  fam.members.push({ id, name, icon:(iconIn ? iconIn.value : '🌙'), pts:0, pages:0, wins:0 });
+  fam.activeId = id;
+  if (nameIn) nameIn.value = '';
+  saveSettings();
+  renderFamilyLeaderboard();
+  showToast('✓ تم إضافة ' + name + ' وتعيينه كالفرد النشط');
+}
+
+function setActiveFamilyMember(id) {
+  const fam = getV6Prefs().family;
+  fam.activeId = id;
+  saveSettings();
+  renderFamilyLeaderboard();
+}
+
+function renderFamilyLeaderboard() {
+  const fam = getV6Prefs().family;
+  const sorted = [...fam.members].sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  const pod = document.getElementById('famPodiumBox');
+  const lst = document.getElementById('famBoardList');
+  if (pod) {
+    const medals = ['🥇', '🥈', '🥉'];
+    const orderIdx = [1, 0, 2];
+    pod.innerHTML = orderIdx.map(rank => {
+      const m = sorted[rank];
+      if (!m) return `<div style="text-align:center;padding:10px 6px;border-radius:14px;background:var(--bg);border:1px dashed var(--border-soft);opacity:.55;font-size:11px;">مركز ${rank + 1}</div>`;
+      const isFirst = rank === 0;
+      return `<div style="text-align:center;padding:${isFirst ? '14px 6px' : '10px 6px'};border-radius:16px;background:${isFirst ? 'linear-gradient(135deg,#0F252F,#1C3F4F)' : 'var(--bg)'};color:${isFirst ? '#F8F7F4' : 'var(--text)'};border:1.5px solid ${isFirst ? '#B8935A' : 'var(--border-soft)'};">
+        <div style="font-size:20px;">${medals[rank]}</div>
+        <div style="font-size:13px;font-weight:900;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.icon || '🌙'} ${m.name}</div>
+        <div style="font-size:12px;font-weight:800;color:${isFirst ? '#F6DE8B' : 'var(--gold2)'};margin-top:3px;">${m.pts || 0} نقطة</div>
+      </div>`;
+    }).join('');
+  }
+  if (lst) {
+    lst.innerHTML = sorted.map((m, i) => {
+      const isAct = m.id === fam.activeId;
+      return `<div onclick="setActiveFamilyMember('${m.id}')" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;border:1.5px solid ${isAct ? 'var(--gold)' : 'var(--border-soft)'};background:${isAct ? 'rgba(184,147,90,0.11)' : 'var(--bg)'};cursor:pointer;">
+        <div class="row" style="gap:8px;">
+          <span style="font-weight:900;font-size:13px;color:var(--muted);width:20px;">#${i + 1}</span>
+          <span style="font-size:18px;">${m.icon || '🌙'}</span>
+          <div>
+            <div style="font-weight:800;font-size:13.5px;">${m.name} ${isAct ? '<span style="font-size:10.5px;color:var(--gold2);">(نشط)</span>' : ''}</div>
+            <div style="font-size:11px;color:var(--muted);">📖 ${m.pages || 0} صفحة • 🏆 ${m.wins || 0} فوز</div>
+          </div>
+        </div>
+        <div style="font-weight:900;font-size:14px;color:var(--gold2);">${m.pts || 0} ⚡</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function exportFamilySyncCode() {
+  const fam = getV6Prefs().family;
+  const me = fam.members.find(m => m.id === fam.activeId) || fam.members[0];
+  const payload = { n: me.name, i: me.icon || '🌙', p: me.pts || 0, g: me.pages || 0, w: me.wins || 0, wk: fam.weekKey };
+  const code = 'NOORFAM:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const msg = `🏅 نقاطي في لوحة شرف عائلة «نور الوحي»:\n${me.icon || '🌙'} ${me.name}: ${me.pts || 0} نقطة (${me.pages || 0} صفحة)\nكود المزامنة:\n${code}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+  if (navigator.share) {
+    navigator.share({ title:'لوحة شرف العائلة — نور الوحي', text: msg }).catch(() => {});
+  }
+  showToast('📤 تم نسخ كود المزامنة — أرسله لباقي العائلة!');
+}
+
+function toggleFamilyImportBox() {
+  const b = document.getElementById('famImportBox');
+  if (b) b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+function importFamilySyncCode() {
+  const inp = document.getElementById('famImportInput');
+  const raw = (inp ? inp.value : '').trim();
+  const idx = raw.indexOf('NOORFAM:');
+  if (idx < 0) { showToast('⚠ الكود غير صحيح — يجب أن يحتوي على NOORFAM:'); return; }
+  try {
+    const b64 = raw.slice(idx + 8).split(/\s+/)[0];
+    const obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (!obj || !obj.n) throw new Error('bad');
+    const fam = getV6Prefs().family;
+    let existing = fam.members.find(m => m.name === obj.n);
+    if (existing) {
+      existing.pts = Math.max(existing.pts || 0, obj.p || 0);
+      existing.pages = Math.max(existing.pages || 0, obj.g || 0);
+      existing.wins = Math.max(existing.wins || 0, obj.w || 0);
+      existing.icon = obj.i || existing.icon;
+    } else {
+      fam.members.push({ id:'imp_' + Date.now(), name:obj.n, icon:obj.i || '⭐', pts:obj.p || 0, pages:obj.g || 0, wins:obj.w || 0 });
+    }
+    saveSettings();
+    if (inp) inp.value = '';
+    toggleFamilyImportBox();
+    renderFamilyLeaderboard();
+    showToast('✅ تم دمج نقاط ' + obj.n + ' في لوحة شرف العائلة!');
+  } catch (e) {
+    showToast('⚠ تعذر قراءة كود المزامنة — تأكد من نسخه كاملاً');
+  }
+}
+
+// Sync custom Iqamah map into live iqamahPill countdown & initialize v6 UI on load
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    try {
+      renderKhatmahModal();
+      renderTafsirPacksUI();
+      pushAllNativePrefsV6();
+    } catch (e) {}
+  }, 450);
+});
 
 </script>
 </body>
